@@ -72,10 +72,340 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
+    },
+    "nw_benefits_LiDkBX": {
+      "type": "nw-benefits",
+      "blocks": {
+        "benefit_k9Jybr": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Frame.svg",
+            "title": "Sleep & Calm",
+            "description": "<p>Magnesium bound to glycine, an amino acid your body already uses to quiet nerve signalling. Two calming compounds in one molecule, gentle enough to take every night.</p>",
+            "subtitle": "Bisglycinate · Glycine",
+            "open_by_default": false
+          }
+        },
+        "benefit_wn4tnk": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_1.svg",
+            "title": "Muscle & Recovery",
+            "description": "<p>Relaxation is an active process, not the absence of contraction. Magnesium is what muscle fibres use to let go, which is why cramps and twitching ease as stores refill.</p>",
+            "subtitle": "Cramps · Night Twitching",
+            "open_by_default": false
+          }
+        },
+        "benefit_XmLG7t": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_3.svg",
+            "title": "Energy & Focus",
+            "description": "<p>Magnesium bound to glycine, an amino acid your body already uses to support energy production and mental clarity. Two supportive compounds in one molecule, gentle enough for daily use.</p>",
+            "subtitle": "Energy Production · Mental Clarity",
+            "open_by_default": false
+          }
+        },
+        "benefit_y4mTdc": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_2.svg",
+            "title": "Stress Response",
+            "description": "<p>Magnesium has a stabilising role in the nervous system. That is the mechanism behind the clenched jaw easing and the shoulders finally dropping.</p>",
+            "subtitle": "Nervous System · Tension",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "benefit_k9Jybr",
+        "benefit_wn4tnk",
+        "benefit_XmLG7t",
+        "benefit_y4mTdc"
+      ],
+      "name": "NW Benefits",
+      "settings": {
+        "heading": "Dead Sea Magnesium Glycinate",
+        "subtitle": "One mineral, fully chelated. We obsess over what goes in, and what stays out.",
+        "capsule_image": "shopify://shop_images/Pill_Image.png",
+        "enable_float": true,
+        "float_distance": 16,
+        "float_duration": 2,
+        "button_label": "View Supplements Facts",
+        "button_link": "",
+        "button_style": "light",
+        "guarantee_text": "",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_results_yFQTdL": {
+      "type": "nw-results",
+      "blocks": {
+        "stat_Cc7g46": {
+          "type": "stat",
+          "settings": {
+            "number": "67%",
+            "number_color": "#1d7879",
+            "text": "<p>of the adults may lack enough magnesium for optimal daily function.</p>",
+            "text_color": "#000000"
+          }
+        },
+        "stat_JebdJk": {
+          "type": "stat",
+          "settings": {
+            "number": "50%",
+            "number_color": "#1d7879",
+            "text": "<p>of the body’s all magnesium is stored in bones for mineral balance.</p>",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "stat_Cc7g46",
+        "stat_JebdJk"
+      ],
+      "name": "NW Results",
+      "settings": {
+        "image": "shopify://shop_images/img-13.png",
+        "image_position": "right",
+        "heading": "Built on research, made for real people.",
+        "heading_color": "#000000",
+        "subtitle": "",
+        "subtitle_color": "#000000",
+        "button_label": "BASED Supports both",
+        "button_link": "",
+        "button_style": "dark",
+        "guarantee_text": "",
+        "guarantee_color": "#000000",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_sourced_HFaeYR": {
+      "type": "nw-sourced",
+      "blocks": {
+        "accordion_nHmYaj": {
+          "type": "accordion",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_4.svg",
+            "title": "The Magnesium",
+            "title_color": "#000000",
+            "subtitle": "Fully chelated bisglycinate",
+            "subtitle_color": "#000000",
+            "description": "<p><strong>Magnesium Bisglycinate:</strong> magnesium bound to two molecules of glycine. Because it is absorbed through amino acid transport pathways rather than the mineral pathways that oxide and citrate rely on, it does not compete with other minerals for uptake and does not draw water into the bowel the way citrate does.</p><p><strong>Fully chelated</strong> means there is no unbound magnesium salt added to bulk out the weight. Many products described as glycinate are buffered with cheap magnesium oxide to raise the milligram figure, and the ratio is almost never disclosed. Ours has no oxide fraction.</p><p><strong>160mg elemental magnesium</strong> per 2-capsule serving.</p>",
+            "description_color": "#000000",
+            "open_by_default": true
+          }
+        },
+        "accordion_LHjpPP": {
+          "type": "accordion",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_5.svg",
+            "title": "The Glycine",
+            "title_color": "#000000",
+            "subtitle": "Not filler, an active carrier",
+            "subtitle_color": "#000000",
+            "description": "<p>Glycine&nbsp;is the smallest amino acid and an inhibitory neurotransmitter in its own right, meaning your body already uses it to quiet nerve signalling. It is the reason glycinate is the form associated with sleep while citrate is the form associated with the bathroom.  </p><p>In a fully chelated bisglycinate you are taking two calming compounds bound into one molecule, which is why the carrier matters as much as the mineral.<br/><br/></p>",
+            "description_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "accordion_KwAYah": {
+          "type": "accordion",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_6.svg",
+            "title": "The Source",
+            "title_color": "#000000",
+            "subtitle": "Dead Sea, named on the box",
+            "subtitle_color": "#000000",
+            "description": "<p>The&nbsp;Dead Sea&nbsp;is the most mineral-dense body of water on earth, sitting at the lowest land elevation on the planet, and it has been a magnesium source for a very long time.  </p><p>Most magnesium on the shelf is produced industrially from commodity feedstock and has no origin worth printing, which is why almost no label prints one. A named deposit is a sourcing claim that can actually be checked, rather than a mood.<br/><br/></p>",
+            "description_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "accordion_aTfgnN": {
+          "type": "accordion",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_7.svg",
+            "title": "What's Not In It",
+            "title_color": "#000000",
+            "subtitle": "The short list is the point",
+            "subtitle_color": "#000000",
+            "description": "<p><strong>No magnesium oxide:</strong>&nbsp;the cheap salt most brands blend in to raise the milligram count without disclosing the ratio.  </p><p><strong>No buffering agents:</strong>&nbsp;\"buffered\" on a panel means part of what you swallow barely absorbs.  </p><p><strong>No fillers or binders:</strong>&nbsp;the other-ingredients line is short enough to read in one glance.</p><p><strong>No proprietary blend:</strong>&nbsp;one ingredient, one dose, stated plainly.<br/><br/></p>",
+            "description_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "accordion_4E4DJc": {
+          "type": "accordion",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_8.svg",
+            "title": "The Testing",
+            "title_color": "#000000",
+            "subtitle": "Published, not promised",
+            "subtitle_color": "#000000",
+            "description": "<p>Every batch is run through an accredited third-party laboratory and tested for heavy metals: arsenic, cadmium, lead and mercury.  </p><p><strong>\"Third-party tested\"</strong> is a sentence until you can open the document. A real certificate names the lab, cites a batch number, and prints the actual values. Ours is published on our site.<br/><br/></p>",
+            "description_color": "#000000",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "accordion_nHmYaj",
+        "accordion_LHjpPP",
+        "accordion_KwAYah",
+        "accordion_aTfgnN",
+        "accordion_4E4DJc"
+      ],
+      "name": "NW Sourced",
+      "settings": {
+        "image_position": "left",
+        "label": "Sourced from...",
+        "label_color": "#000000",
+        "image": "shopify://shop_images/img-11.png",
+        "overlay_text": "THE DEAD SEA",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 0,
+        "heading": "What's actually in it?",
+        "heading_color": "#000000",
+        "button_label": "View the Certificate Analysis",
+        "button_link": "",
+        "button_style": "light",
+        "guarantee_text": "",
+        "guarantee_color": "#000000",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_tabs_reviews_r3Q7dq": {
+      "type": "nw-tabs-reviews",
+      "blocks": {
+        "tab_pdzTJk": {
+          "type": "tab",
+          "settings": {
+            "label": "Sleep",
+            "reviews": [
+              "surprisingly-easy-to-add-to-my-nightly-routine",
+              "i-skipped-the-melatonin-and-still-slept-great",
+              "im-waking-up-feeling-more-refreshed-nowadays"
+            ]
+          }
+        },
+        "tab_MRmtxw": {
+          "type": "tab",
+          "settings": {
+            "label": "Recovery",
+            "reviews": [
+              "i-feel-less-sore-after-my-workouts-lately",
+              "my-body-feels-better-between-workouts-lately",
+              "less-soreness-makes-staying-active-much-easier"
+            ]
+          }
+        },
+        "tab_fNB9fJ": {
+          "type": "tab",
+          "settings": {
+            "label": "Purity",
+            "reviews": [
+              "i-love-how-clean-the-formula-feels",
+              "a-simple-formula-without-unnecessary-ingredients",
+              "finally-a-magnesium-formula-i-actually-understand"
+            ]
+          }
+        },
+        "tab_Q87U7B": {
+          "type": "tab",
+          "settings": {
+            "label": "Value",
+            "reviews": [
+              "the-quality-makes-it-worth-every-dollar",
+              "great-value-for-my-everyday-wellness-routine",
+              "im-really-happy-with-what-im-getting"
+            ]
+          }
+        },
+        "tab_LLkgWf": {
+          "type": "tab",
+          "settings": {
+            "label": "Tolerability",
+            "reviews": [
+              "its-been-incredibly-gentle-on-my-stomach",
+              "easy-to-take-and-gentle-every-day",
+              "no-discomfort-makes-staying-consistent-so-much-easier"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "tab_pdzTJk",
+        "tab_MRmtxw",
+        "tab_fNB9fJ",
+        "tab_Q87U7B",
+        "tab_LLkgWf"
+      ],
+      "name": "NW Tabs Reviews",
+      "settings": {
+        "star_count": 5,
+        "star_color": "#d7a718",
+        "rating_text": "<strong>4.8/5</strong> stars",
+        "rating_text_color": "#000000",
+        "heading": "Join 100,000+ others",
+        "heading_color": "#000000",
+        "avatar_1": "shopify://shop_images/Ellipse_10.png",
+        "avatar_2": "shopify://shop_images/Ellipse_7_2.png",
+        "avatar_3": "shopify://shop_images/Ellipse_8_1.png",
+        "avatar_4": "shopify://shop_images/Ellipse_9.png",
+        "avatar_5": "shopify://shop_images/Ellipse_11.png",
+        "avatar_6": "shopify://shop_images/Ellipse_6_1.png",
+        "subtitle": "Find out why thousands of people end their day with BASED Dead Sea Magnesium.",
+        "subtitle_color": "#000000",
+        "default_tab": 1,
+        "tab_text_color": "#000000",
+        "tab_border_color": "#000000",
+        "tab_active_bg": "#1d7879",
+        "tab_active_text": "#ffffff",
+        "verified_text": "- Verified Customer",
+        "review_title_color": "#000000",
+        "review_quote_color": "#000000",
+        "review_author_color": "#000000",
+        "check_color": "#1d7879",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "dark",
+        "guarantee_text": "",
+        "guarantee_color": "#000000",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
     "featured_collection",
-    "nw_hero_FrxmgK"
+    "nw_hero_FrxmgK",
+    "nw_benefits_LiDkBX",
+    "nw_results_yFQTdL",
+    "nw_sourced_HFaeYR",
+    "nw_tabs_reviews_r3Q7dq"
   ]
 }

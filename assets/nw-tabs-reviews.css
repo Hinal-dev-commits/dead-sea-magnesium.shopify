@@ -1,0 +1,249 @@
+/* ============ NW Tabs Reviews ============ */
+
+/* ---------- Header ---------- */
+.nw-reviews__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 617px;
+    margin-inline: auto;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* header snippet is called twice (title, subtitle): reset its spacing here */
+.nw-reviews .nw-section-header {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.nw-reviews .nw-section-header__text {
+    max-width: 617px;
+}
+
+.nw-reviews__rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nw-reviews .nw-reviews__rating-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: var(--nw-reviews-rating-text, var(--color-black));
+}
+
+.nw-reviews__rating-text strong,
+.nw-reviews__rating-text b {
+    font-weight: 600;
+}
+
+/* ---------- Stars ---------- */
+.nw-reviews__stars {
+    display: flex;
+    color: var(--nw-reviews-star, var(--color-gold));
+}
+
+.nw-reviews__stars svg {
+    flex: none;
+}
+
+.nw-reviews__stars--sm svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nw-reviews__stars--lg svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ---------- Avatars (Figma: 42px circles, 12px overlap) ---------- */
+.nw-reviews__avatars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nw-reviews__avatar {
+    display: block;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-white);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-muted-teal);
+}
+
+.nw-reviews__avatar+.nw-reviews__avatar {
+    margin-left: -12px;
+}
+
+.nw-reviews .nw-reviews__avatar img,
+.nw-reviews .nw-reviews__avatar svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Tabs (wrap on mobile) ---------- */
+.nw-reviews__tabs-wrap {
+    display: block;
+}
+
+.nw-reviews__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.nw-reviews__tab {
+    appearance: none;
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 0.5px solid var(--nw-reviews-tab-border, var(--color-black));
+    border-radius: 4px;
+    background: transparent;
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 27px;
+    color: var(--nw-reviews-tab-text, var(--color-black));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nw-reviews__tab:hover:not(.is-active) {
+    background: var(--color-white);
+}
+
+.nw-reviews__tab.is-active {
+    border-width: 0.8px;
+    border-color: var(--nw-reviews-tab-active-bg, var(--color-teal));
+    background: var(--nw-reviews-tab-active-bg, var(--color-teal));
+    font-weight: 500;
+    color: var(--nw-reviews-tab-active-text, var(--color-white));
+}
+
+.nw-reviews__tab:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+}
+
+/* ---------- Panels / review cards ---------- */
+.nw-reviews__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    max-width: 480px;
+    margin-inline: auto;
+}
+
+.nw-reviews__panel[hidden] {
+    display: none;
+}
+
+.nw-reviews__panel:not([hidden]) {
+    animation: nw-reviews-fade 0.4s ease;
+}
+
+@keyframes nw-reviews-fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.nw-reviews__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.nw-reviews .nw-reviews__title {
+    max-width: 260px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 27px;
+    color: var(--nw-reviews-title, var(--color-black));
+    text-wrap: balance;
+}
+
+.nw-reviews .nw-reviews__quote {
+    width: 100%;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--nw-reviews-quote, var(--color-black));
+}
+
+.nw-reviews .nw-reviews__author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 26px;
+    color: var(--nw-reviews-author, var(--color-black));
+}
+
+.nw-reviews__check {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--nw-reviews-check, var(--color-teal));
+}
+
+/* ---------- Footer (optional button) ---------- */
+.nw-reviews__footer {
+    margin-top: 32px;
+}
+
+.nw-reviews .nw-section-footer {
+    margin-top: 0;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 990px) {
+    .nw-reviews__tabs {
+        gap: 16px;
+    }
+
+    .nw-reviews__tab {
+        padding-inline: 48px;
+        font-size: 18px;
+    }
+
+    .nw-reviews__panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px 8px;
+        max-width: 1200px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .nw-reviews__panel:not([hidden]) {
+        animation: none;
+    }
+
+    .nw-reviews__tab {
+        transition: none;
+    }
+}

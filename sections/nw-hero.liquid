@@ -1,12 +1,7 @@
-{%- comment -%}
-  NW Hero Product
-  Uses: nw-section-style, nw-section-header, nw-section-footer
-  Root classes: nw nw-section nw-hero
-{%- endcomment -%}
-
 {{ 'nw-hero.css' | asset_url | stylesheet_tag }}
 
 {%- assign s = section.settings -%}
+{%- assign animate = settings.animations_reveal_on_scroll -%}
 
 {%- render 'nw-section-style' -%}
 
@@ -62,7 +57,7 @@
 <section class="nw nw-section nw-hero nw-hero--image-{{ s.image_position }}">
   <div class="nw-container">
     <div class="nw-hero__inner">
-      <div class="nw-hero__media">
+      <div class="nw-hero__media{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         {%- assign desktop_image = s.image | default: s.image_mobile -%}
 
         {%- if desktop_image != blank -%}
@@ -100,7 +95,12 @@
 
       <div class="nw-hero__content">
         {%- if avatars_html != blank or s.review_text != blank -%}
-          <div class="nw-hero__review">
+          <div
+            class="nw-hero__review{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+            {% if animate %}
+              data-cascade style="--animation-order: 1;"
+            {% endif %}
+          >
             {%- if avatars_html != blank -%}
               <div class="nw-hero__avatars">{{ avatars_html }}</div>
             {%- endif -%}
@@ -119,14 +119,27 @@
             </div>
           </div>
         {%- endif -%}
-        {%- render 'nw-section-header', heading: s.heading, heading_tag: s.heading_tag -%}
-
-        {%- render 'nw-section-footer',
-          button_label: s.button_label,
-          button_link: s.button_link,
-          button_style: s.button_style,
-          guarantee_text: s.guarantee_text
-        -%}
+        <div
+          class="nw-hero__heading{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+          {% if animate %}
+            data-cascade style="--animation-order: 2;"
+          {% endif %}
+        >
+          {%- render 'nw-section-header', heading: s.heading, heading_tag: s.heading_tag -%}
+        </div>
+        <div
+          class="nw-hero__footer{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+          {% if animate %}
+            data-cascade style="--animation-order: 3;"
+          {% endif %}
+        >
+          {%- render 'nw-section-footer',
+            button_label: s.button_label,
+            button_link: s.button_link,
+            button_style: s.button_style,
+            guarantee_text: s.guarantee_text
+          -%}
+        </div>
       </div>
     </div>
   </div>

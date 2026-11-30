@@ -1,0 +1,266 @@
+/* ============ NW Benefits ============ */
+
+.nw-benefits__header {
+    width: 100%;
+}
+
+/* Figma: 32px between header and content (token gives 48px on desktop) */
+.nw-benefits .nw-section-header {
+    margin-bottom: 32px;
+}
+
+/* ---------- Layout ---------- */
+.nw-benefits__details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 1090px;
+    margin-inline: auto;
+}
+
+.nw-benefits__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.nw-benefits__middle {
+    display: contents;
+}
+
+.nw-benefits__capsule {
+    width: 100%;
+    max-width: 350px;
+}
+
+.nw-benefits__footer {
+    width: 100%;
+    max-width: 350px;
+}
+
+/* Mobile order: capsule, left cards, right cards, button */
+@media (max-width: 989px) {
+    .nw-benefits__capsule {
+        order: 1;
+    }
+
+    .nw-benefits__col--left {
+        order: 2;
+    }
+
+    .nw-benefits__col--right {
+        order: 3;
+    }
+
+    .nw-benefits__footer {
+        order: 4;
+    }
+}
+
+@media (min-width: 990px) {
+    .nw-benefits__details {
+        flex-direction: row;
+        justify-content: center;
+        gap: clamp(24px, calc((100vw - 930px) / 2), 120px);
+    }
+
+    .nw-benefits__col {
+        flex: 0 1 250px;
+        gap: 46px;
+        max-width: 250px;
+        min-width: 0;
+    }
+
+    .nw-benefits__middle {
+        display: flex;
+        flex: 0 1 350px;
+        flex-direction: column;
+        align-items: center;
+        gap: 46px;
+        min-width: 0;
+    }
+}
+
+/* ---------- Capsule image ---------- */
+.nw-benefits__capsule-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 350 / 311.55;
+}
+
+.nw-benefits .nw-benefits__capsule-inner img,
+.nw-benefits .nw-benefits__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-benefits .nw-benefits__placeholder {
+    background: var(--color-light-teal);
+    color: var(--color-gray-500);
+    fill: currentColor;
+}
+
+/* Infinite top / bottom float */
+@keyframes nw-benefits-float {
+    from {
+        transform: translateY(calc(var(--nw-benefits-float-distance, 16px) * -1));
+    }
+
+    to {
+        transform: translateY(var(--nw-benefits-float-distance, 16px));
+    }
+}
+
+.nw-benefits__capsule-inner--float {
+    animation: nw-benefits-float var(--nw-benefits-float-duration, 4s) ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* ---------- Card ---------- */
+.nw-benefits__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.nw-benefits__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: 0 0 18px rgb(29 120 121 / 30%);
+}
+
+.nw-benefits .nw-benefits__icon img,
+.nw-benefits .nw-benefits__icon-placeholder {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.nw-benefits .nw-benefits__icon-placeholder {
+    color: var(--color-teal);
+    fill: currentColor;
+    opacity: 0.35;
+}
+
+.nw-benefits__info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ---------- Accordion (details / summary) ---------- */
+.nw-benefits__summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nw-benefits__summary::-webkit-details-marker {
+    display: none;
+}
+
+.nw-benefits__summary::marker {
+    content: "";
+}
+
+.nw-benefits__summary:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.nw-benefits__title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+    color: var(--color-black);
+}
+
+.nw-benefits__toggle {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--color-black);
+}
+
+.nw-benefits__toggle-v {
+    transform-origin: center;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nw-benefits__item[open] .nw-benefits__toggle-v {
+    opacity: 0;
+    transform: scaleY(0);
+}
+
+.nw-benefits__desc {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-black);
+}
+
+.nw-benefits__item[open] .nw-benefits__desc {
+    animation: nw-benefits-reveal 0.35s ease;
+}
+
+@keyframes nw-benefits-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.nw-benefits__line {
+    width: 100%;
+    height: 2px;
+    background: var(--color-black);
+}
+
+.nw-benefits__subtitle {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-black);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    .nw-benefits__capsule-inner--float,
+    .nw-benefits__item[open] .nw-benefits__desc {
+        animation: none;
+    }
+
+    .nw-benefits__toggle-v {
+        transition: none;
+    }
+}
+
+.nw-benefits .nw-benefits__line {
+    display: block;
+}
