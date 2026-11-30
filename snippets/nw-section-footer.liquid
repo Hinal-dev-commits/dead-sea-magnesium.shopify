@@ -1,0 +1,21 @@
+{%- assign style = button_style | default: 'dark' -%}
+
+{%- if button_label != blank or guarantee_text != blank -%}
+  <div class="nw-section-footer">
+    {%- if button_label != blank -%}
+      <a href="{{ button_link | default: '#' }}" class="nw-btn nw-btn--{{ style }}">
+        <span>{{ button_label }}</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    {%- endif -%}
+
+    {%- if guarantee_text != blank -%}
+      <p class="nw-section-footer__guarantee">
+        <img src="{{ 'nw-icon-guarantee.svg' | asset_url }}" alt="" width="20" height="20" loading="lazy">
+        <span>{{ guarantee_text }}</span>
+      </p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

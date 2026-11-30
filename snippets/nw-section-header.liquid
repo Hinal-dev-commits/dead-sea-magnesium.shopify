@@ -1,0 +1,12 @@
+{%- assign tag = heading_tag | default: 'h2' -%}
+
+{%- if heading != blank or text != blank -%}
+  <div class="nw-section-header">
+    {%- if heading != blank -%}
+      <{{ tag }} class="nw-h2">{{ heading }}</{{ tag }}>
+    {%- endif -%}
+    {%- if text != blank -%}
+      <p class="nw-body nw-section-header__text">{{ text }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

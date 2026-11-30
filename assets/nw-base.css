@@ -1,0 +1,235 @@
+/* ============ Tokens ============ */
+:root {
+    /* Font families */
+    --font-primary: "Poppins", sans-serif;
+    --font-secondary: "Cochin", Georgia, "Times New Roman", serif;
+
+    /* Main colors */
+    --color-teal: #1D7879;
+    --color-gold: #D7A718;
+    --color-red: #E73434;
+    --color-light-green: #AEF0A8;
+
+    /* Backgrounds */
+    --color-white: #FFFFFF;
+    --color-light-teal: #F4F8F8;
+    --color-muted-teal: #D5E4E4;
+
+    /* Neutrals */
+    --color-black: #000000;
+    --color-gray-900: #212121;
+    --color-gray-800: #444444;
+    --color-gray-700: #4E4E4E;
+    --color-gray-600: #555555;
+    --color-gray-500: #757575;
+    --color-gray-200: #E1E1E1;
+    --color-gray-100: #E3E3E3;
+
+    /* Transparent colors */
+    --color-text-muted: rgb(0 0 0 / 70%);
+    --color-border-subtle: rgb(0 0 0 / 12%);
+    --color-overlay-black: rgb(0 0 0 / 40%);
+    --color-overlay-gray: rgb(102 102 102 / 40%);
+
+    /* Layout and type: mobile values (confirm the mobile numbers in Figma) */
+    --nw-container: 1280px;
+    --nw-gutter: 16px;
+    --nw-section-py: 48px;
+    --nw-header-gap: 32px;
+    --nw-radius: 12px;
+    --nw-h2-size: 28px;
+    --nw-h2-lh: 1.25;
+    --nw-body-size: 16px;
+    --nw-body-lh: 1.5;
+}
+
+@media (min-width: 990px) {
+    :root {
+        --nw-gutter: 40px;
+        --nw-section-py: 80px;
+        --nw-header-gap: 48px;
+        --nw-h2-size: 40px;
+    }
+}
+
+/* ============ Cochin font file (only if you have the font license) ============
+   Cochin is not on Google Fonts. Upload the file to assets and remove the comment.
+
+@font-face {
+    font-family: "Cochin";
+    src: url("nw-cochin-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+*/
+
+/* ============ Scoped base (add class "nw" on each section root) ============ */
+.nw {
+    font-family: var(--font-primary);
+    font-size: var(--nw-body-size);
+    font-weight: 400;
+    line-height: var(--nw-body-lh);
+    color: var(--color-black);
+    -webkit-font-smoothing: antialiased;
+}
+
+.nw *,
+.nw *::before,
+.nw *::after {
+    box-sizing: border-box;
+}
+
+.nw h1,
+.nw h2,
+.nw h3,
+.nw p,
+.nw figure {
+    margin: 0;
+}
+
+.nw img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+:where(.nw) a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nw a:focus-visible,
+.nw-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ============ Typography ============ */
+.nw-h1,
+.nw-h2 {
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    font-size: var(--nw-h2-size);
+    line-height: var(--nw-h2-lh);
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-black);
+    text-wrap: balance;
+}
+
+.nw-body {
+    font-size: var(--nw-body-size);
+    line-height: var(--nw-body-lh);
+}
+
+/* ============ Layout ============ */
+.nw-container {
+    width: 100%;
+    max-width: calc(var(--nw-container) + var(--nw-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--nw-gutter);
+}
+
+.nw-section {
+    padding-block: var(--nw-section-py);
+}
+
+/* ============ Buttons ============ */
+.nw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 100%;
+    min-height: 64px;
+    padding: 20px 24px;
+    border: 1px solid transparent;
+    border-radius: var(--nw-radius);
+    font: 500 16px/24px var(--font-primary);
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+
+@media (min-width: 990px) {
+    .nw-btn {
+        padding-inline: 80px;
+    }
+}
+
+.nw-btn svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+/* dark = filled teal */
+.nw-btn--dark {
+    background: var(--color-teal);
+    border-color: var(--color-teal);
+    color: var(--color-white);
+}
+
+.nw-btn--dark:hover {
+    opacity: 0.9;
+}
+
+/* light = teal outline */
+.nw-btn--light {
+    min-height: 66px;
+    background: transparent;
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+}
+
+.nw-btn--light:hover {
+    background: var(--color-light-teal);
+}
+
+/* ============ Section header (snippet) ============ */
+.nw-section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 529px;
+    margin-inline: auto;
+    margin-bottom: var(--nw-header-gap);
+    text-align: center;
+}
+
+.nw-section-header__text {
+    max-width: 391px;
+    text-align: center;
+}
+
+/* ============ Section footer (snippet) ============ */
+.nw-section-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: var(--nw-header-gap);
+}
+
+.nw-section-footer .nw-btn {
+    width: 100%;
+    max-width: 425px;
+}
+
+.nw-section-footer__guarantee {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-black);
+}
+
+.nw-section-footer__guarantee img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}

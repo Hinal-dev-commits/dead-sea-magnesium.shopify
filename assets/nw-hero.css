@@ -1,0 +1,184 @@
+/* ---------- Layout ---------- */
+.nw-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.nw-hero__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 560 / 450;
+    background: var(--nw-hero-card-bg, #fff);
+    border-radius: var(--nw-radius);
+    overflow: hidden;
+}
+
+.nw-hero .nw-hero__media img,
+.nw-hero .nw-hero__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-hero .nw-hero__placeholder {
+    background: var(--color-light-teal);
+    color: var(--color-gray-500);
+    fill: currentColor;
+}
+
+.nw-hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+@media screen and (min-width: 990px) {
+    .nw-hero__inner {
+        flex-direction: row;
+        gap: 80px;
+    }
+
+    .nw-hero--image-right .nw-hero__inner {
+        flex-direction: row-reverse;
+    }
+
+    .nw-hero__media {
+        flex: 0 1 560px;
+        width: auto;
+    }
+
+    .nw-hero__content {
+        flex: 1 1 603px;
+        /* max-width: 603px; */
+    }
+}
+
+/* ---------- Dosage badge ---------- */
+.nw-hero__badge {
+    position: absolute;
+    top: 13.1%;
+    left: 17.4%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 52px;
+    border: 0.67px solid var(--nw-hero-badge-border, var(--color-teal));
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: 0 0 4px rgb(0 0 0 / 31%);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--nw-hero-badge-text, var(--color-teal));
+}
+
+@media screen and (min-width: 990px) {
+    .nw-hero__badge {
+        width: 83.57px;
+        height: 62px;
+        font-size: 21.56px;
+    }
+}
+
+/* ---------- Reviews ---------- */
+.nw-hero__review {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.nw-hero__avatars {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-inline: 12px;
+}
+
+.nw-hero__avatar {
+    display: block;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    margin-inline: -5px;
+    border: 1px solid var(--color-white);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-muted-teal);
+}
+
+.nw-hero .nw-hero__avatar img,
+.nw-hero .nw-hero__avatar svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nw-hero__rating {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    max-width: 272px;
+    text-align: left;
+}
+
+.nw-hero__stars {
+    display: flex;
+    color: var(--nw-hero-star-color, var(--color-gold));
+}
+
+.nw-hero__stars svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+.nw-hero .nw-hero__review-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--nw-hero-text-color, var(--color-black));
+}
+
+.nw-hero__review-text strong,
+.nw-hero__review-text b {
+    font-weight: 600;
+}
+
+/* ---------- Heading / footer overrides (scoped to this section) ---------- */
+.nw-hero .nw-section-header {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 0;
+}
+
+.nw-hero .nw-hero__content .nw-h2 {
+    font-size: var(--nw-hero-heading-size);
+    line-height: 1.16;
+    color: var(--nw-hero-heading-color, var(--color-black));
+}
+
+.nw-hero .nw-section-footer {
+    width: 100%;
+    margin-top: 0;
+}
+
+.nw-hero .nw-section-footer__guarantee {
+    color: var(--nw-hero-text-color, var(--color-black));
+}
+
+.nw-hero .nw-hero__content .nw-h2 em {
+    display: block;
+    font-style: normal;
+}

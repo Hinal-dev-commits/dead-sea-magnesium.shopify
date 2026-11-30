@@ -1,61 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "button"
-      ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
     "featured_collection": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
+        "collection": "all",
+        "products_to_show": 8,
         "title": "Featured products",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
+        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": true,
@@ -63,13 +33,49 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 44,
         "padding_bottom": 36
+      }
+    },
+    "nw_hero_FrxmgK": {
+      "type": "nw-hero",
+      "name": "NW Hero Product",
+      "settings": {
+        "image": "shopify://shop_images/Product_Image_Container.png",
+        "image_position": "left",
+        "image_bg_color": "#ffffff",
+        "badge_text": "",
+        "badge_text_color": "#1d7879",
+        "badge_border_color": "#1d7879",
+        "avatar_1": "shopify://shop_images/Ellipse_6.png",
+        "avatar_2": "shopify://shop_images/Ellipse_8.png",
+        "avatar_3": "shopify://shop_images/Ellipse_7_1.png",
+        "star_count": 5,
+        "star_color": "#d7a718",
+        "review_text": "<strong>5/5 </strong>stars |<strong> 1,229+ </strong>reviews | <strong>100,000+</strong> customers served",
+        "text_color": "#000000",
+        "heading": "<em>Sleep's hard.</em> Based makes it easy.",
+        "heading_tag": "h1",
+        "heading_color": "#000000",
+        "heading_size": 50,
+        "heading_size_mobile": 32,
+        "button_label": "Get 49% off + Free Delivery",
+        "button_link": "",
+        "button_style": "dark",
+        "guarantee_text": "Try It Risk-Free for 30 Days",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "featured_collection",
+    "nw_hero_FrxmgK"
   ]
 }
