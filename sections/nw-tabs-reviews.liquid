@@ -148,10 +148,20 @@
 
                 {%- if review.author.value != blank -%}
                   <p class="nw-reviews__author">
-                    <svg class="nw-reviews__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                      <circle cx="10" cy="10" r="8.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                      <path d="M6.4 10.2l2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                    {% comment %}
+                      <svg class="nw-reviews__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                        <circle cx="10" cy="10" r="8.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M6.4 10.2l2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    {% endcomment %}
+                    <img
+                      class="nw-compare__icon"
+                      src="{{ 'green-check.svg' | asset_url }}"
+                      alt="Yes"
+                      width="20"
+                      height="20"
+                      loading="lazy"
+                    >
                     <span>
                       {{- review.author.value | escape }}
                       {{ s.verified_text -}}

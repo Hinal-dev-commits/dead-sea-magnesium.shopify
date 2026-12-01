@@ -1,0 +1,228 @@
+{%- render 'nw-section-style' -%}
+{{ 'nw-research.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = section.settings -%}
+{%- assign animate = settings.animations_reveal_on_scroll -%}
+{%- assign desktop_image = s.image | default: s.image_mobile -%}
+
+<section
+  class="nw nw-section nw-research nw-research--image-{{ s.image_position }}"
+  style="--nw-heading-color: {{ s.heading_color }}; --nw-guarantee-color: {{ s.guarantee_color }}; --nw-research-text-color: {{ s.description_color }};"
+>
+  <div class="nw-container">
+    <div class="nw-research__inner">
+      <div class="nw-research__media{% if animate %} scroll-trigger animate--fade-in{% endif %}">
+        {%- if desktop_image != blank -%}
+          <picture>
+            {%- if s.image_mobile != blank and s.image != blank -%}
+              <source
+                media="(max-width: 989px)"
+                srcset="
+                  {{ s.image_mobile | image_url: width: 375 }} 375w,
+                  {{ s.image_mobile | image_url: width: 750 }} 750w,
+                  {{ s.image_mobile | image_url: width: 924 }} 924w
+                "
+                sizes="100vw"
+              >
+            {%- endif -%}
+            {{
+              desktop_image
+              | image_url: width: 924
+              | image_tag:
+                widths: '231, 462, 693, 924',
+                sizes: '(min-width: 990px) 462px, 100vw',
+                loading: 'lazy',
+                alt: desktop_image.alt
+            }}
+          </picture>
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'nw-research__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="nw-research__content">
+        <div
+          class="nw-research__header{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+          {% if animate %}
+            data-cascade style="--animation-order: 1;"
+          {% endif %}
+        >
+          {%- render 'nw-section-header', heading: s.heading, heading_tag: 'h2' -%}
+        </div>
+
+        {%- if s.description != blank -%}
+          <div
+            class="nw-research__text{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+            {% if animate %}
+              data-cascade style="--animation-order: 2;"
+            {% endif %}
+          >
+            {{ s.description }}
+          </div>
+        {%- endif -%}
+
+        {%- if s.button_label != blank or s.guarantee_text != blank -%}
+          <div
+            class="nw-research__footer{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+            {% if animate %}
+              data-cascade style="--animation-order: 3;"
+            {% endif %}
+          >
+            {%- render 'nw-section-footer',
+              button_label: s.button_label,
+              button_link: s.button_link,
+              button_style: s.button_style,
+              guarantee_text: s.guarantee_text
+            -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NW Research",
+  "settings": [
+    { "type": "header", "content": "Image" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (desktop)",
+      "info": "A placeholder shows until an image is selected."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image (mobile)",
+      "info": "Shown below 990px. Falls back to the desktop image if empty."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+
+    { "type": "header", "content": "Heading" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tested for those who test themselves."
+    },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#000000" },
+
+    { "type": "header", "content": "Description" },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We set the bar for quality. From sourcing and chelation through to manufacturing and batch testing, every capsule is backed by protocols designed to make the label claim checkable rather than trusted.</p><p>Every batch is tested by an accredited third-party lab for heavy metals, and the certificate is published in full.</p>"
+    },
+    { "type": "color", "id": "description_color", "label": "Description color", "default": "#000000" },
+
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our Certificate of Analysis" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "dark", "label": "Filled" },
+        { "value": "light", "label": "Outline" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee text",
+      "info": "Optional small text under the button."
+    },
+    { "type": "color", "id": "guarantee_color", "label": "Guarantee text color", "default": "#000000" },
+
+    { "type": "header", "content": "Background" },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background type",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "color", "label": "Color" },
+        { "value": "gradient", "label": "Gradient" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFFFF",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+
+    { "type": "header", "content": "Spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [{ "name": "NW Research", "category": "NW Sections" }]
+}
+{% endschema %}

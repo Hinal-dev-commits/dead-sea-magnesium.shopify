@@ -243,8 +243,8 @@
 
 .nw-sourced__desc {
     margin-top: 12px;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 13px;
+    /* font-weight: 500; */
     line-height: 18px;
     color: var(--nw-sourced-desc-color, var(--color-black));
 }

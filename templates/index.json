@@ -125,7 +125,7 @@
       ],
       "name": "NW Benefits",
       "settings": {
-        "heading": "Dead Sea Magnesium Glycinate",
+        "heading": "Dead Sea[br]Magnesium Glycinate",
         "subtitle": "One mineral, fully chelated. We obsess over what goes in, and what stays out.",
         "capsule_image": "shopify://shop_images/Pill_Image.png",
         "enable_float": true,
@@ -398,6 +398,343 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
+    },
+    "nw_research_LqJYHH": {
+      "type": "nw-research",
+      "name": "NW Research",
+      "settings": {
+        "image": "shopify://shop_images/Product_Image.png",
+        "image_position": "left",
+        "heading": "Tested for those who test themselves.",
+        "heading_color": "#000000",
+        "description": "<p>We set the bar for quality. From sourcing and chelation through to manufacturing and batch testing, every capsule is backed by protocols designed to make the label claim checkable rather than trusted.</p><p>Every batch is tested by an accredited third-party lab for heavy metals, and the certificate is published in full.</p>",
+        "description_color": "#000000",
+        "button_label": "Our Certificate of Analysis",
+        "button_link": "",
+        "button_style": "light",
+        "guarantee_text": "",
+        "guarantee_color": "#000000",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_compare_cWL6Wf": {
+      "type": "nw-compare",
+      "blocks": {
+        "row_HyaRXg": {
+          "type": "row",
+          "settings": {
+            "label": "Cost per night",
+            "price_row": true,
+            "col1_type": "text",
+            "col1_text": "$1.20",
+            "col1_stars": 5,
+            "col2_type": "text",
+            "col2_text": "$3.20",
+            "col2_stars": 5,
+            "col3_type": "text",
+            "col3_text": "$1.52",
+            "col3_stars": 5
+          }
+        },
+        "row_Jf3qQn": {
+          "type": "row",
+          "settings": {
+            "label": "Gentle nightly?",
+            "price_row": false,
+            "col1_type": "stars",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "stars",
+            "col2_text": "add text",
+            "col2_stars": 3,
+            "col3_type": "stars",
+            "col3_text": "add text",
+            "col3_stars": 2
+          }
+        },
+        "row_d4qXwG": {
+          "type": "row",
+          "settings": {
+            "label": "Fully chelated?",
+            "price_row": false,
+            "col1_type": "check",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "text",
+            "col2_text": "Partial",
+            "col2_stars": 5,
+            "col3_type": "cross",
+            "col3_text": "add text",
+            "col3_stars": 5
+          }
+        },
+        "row_xT36hX": {
+          "type": "row",
+          "settings": {
+            "label": "Named source?",
+            "price_row": false,
+            "col1_type": "check",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "cross",
+            "col2_text": "add text",
+            "col2_stars": 5,
+            "col3_type": "cross",
+            "col3_text": "add text",
+            "col3_stars": 5
+          }
+        },
+        "row_iKTTgN": {
+          "type": "row",
+          "settings": {
+            "label": "Elemental magnesium",
+            "price_row": false,
+            "col1_type": "text",
+            "col1_text": "160mg",
+            "col1_stars": 5,
+            "col2_type": "text",
+            "col2_text": "Not stated",
+            "col2_stars": 5,
+            "col3_type": "text",
+            "col3_text": "Poorly absorbed",
+            "col3_stars": 5
+          }
+        },
+        "row_EifwHQ": {
+          "type": "row",
+          "settings": {
+            "label": "COA published?",
+            "price_row": false,
+            "col1_type": "check",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "cross",
+            "col2_text": "add text",
+            "col2_stars": 5,
+            "col3_type": "cross",
+            "col3_text": "add text",
+            "col3_stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "row_HyaRXg",
+        "row_Jf3qQn",
+        "row_d4qXwG",
+        "row_xT36hX",
+        "row_iKTTgN",
+        "row_EifwHQ"
+      ],
+      "name": "NW Compare",
+      "settings": {
+        "heading": "US VS. THEM",
+        "subtitle": "How we stack up against the alternatives.",
+        "product_1_image": "shopify://shop_images/img-61.png",
+        "product_1_name": "BASED DEAD SEA",
+        "product_2_image": "shopify://shop_images/Product_Image_1.png",
+        "product_2_name": "BUFFERED GLYCINATE",
+        "product_3_image": "shopify://shop_images/Product_Image_2.png",
+        "product_3_name": "OXIDE BLEND",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_testimonials_HriNpX": {
+      "type": "nw-testimonials",
+      "blocks": {
+        "testimonial_gXhYiG": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Reviewer_Image.png",
+            "star_count": 5,
+            "title": "My sleep routine is completely different now.",
+            "quote": "“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been every night.”",
+            "author": "Oliver M."
+          }
+        },
+        "testimonial_b6ERh7": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Reviewer_Image_1.png",
+            "star_count": 5,
+            "title": "Finally found a magnesium that suits me.",
+            "quote": "“Most magnesium I’ve tried before was hard to take consistently. This one feels very much gentler.”",
+            "author": "Erin M."
+          }
+        },
+        "testimonial_RgAi7K": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/img-49.png",
+            "star_count": 5,
+            "title": "This Replaced Three Different Bottles for me",
+            "quote": "“I was taking magnesium with a few other supplements. Now I’ve got one less bottle to remember every day.”",
+            "author": "Dylan S."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_gXhYiG",
+        "testimonial_b6ERh7",
+        "testimonial_RgAi7K"
+      ],
+      "name": "NW Testimonials",
+      "settings": {
+        "verified_text": "- Verified Customer",
+        "image_bg_color": "#e1e1e1",
+        "star_color": "#d7a718",
+        "title_color": "#000000",
+        "quote_color": "#000000",
+        "author_color": "#000000",
+        "check_color": "#1d7879",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_faq_media_meMR7X": {
+      "type": "nw-faq-media",
+      "blocks": {
+        "icon_QPEHy8": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_3.svg",
+            "text": "Energy & Focus",
+            "text_color": "#ffffff"
+          }
+        },
+        "icon_YpbKJY": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_4.svg",
+            "text": "Heart & Circulation",
+            "text_color": "#ffffff"
+          }
+        },
+        "icon_8Eke7a": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_9.svg",
+            "text": "Muscle & Mobility",
+            "text_color": "#ffffff"
+          }
+        },
+        "icon_nJzAdj": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_5.svg",
+            "text": "Bone & Joint Health",
+            "text_color": "#ffffff"
+          }
+        },
+        "faq_ThA3eH": {
+          "type": "faq",
+          "settings": {
+            "question": "When will I feel something?",
+            "question_color": "#000000",
+            "answer": "<p>Most people notice the first shift <strong>within the first week</strong>, usually in how easily they settle at night. The calming effect of glycine can be noticeable early, while magnesium's effects tend to build more gradually.</p><p>A clearer difference is often reported by <strong>2–4 weeks</strong> as magnesium stores replenish. Individual responses vary, and magnesium won't fix underlying issues like sleep apnea.</p>",
+            "answer_color": "#000000",
+            "open_by_default": true
+          }
+        },
+        "faq_KKgxYj": {
+          "type": "faq",
+          "settings": {
+            "question": "What does fully chelated actually mean?",
+            "question_color": "#000000",
+            "answer": "<p>Every magnesium ion in the serving is bound to glycine, with no unbound magnesium&nbsp;<br/>salt added to bulk out the weight. Your small intestine absorbs the chelate through&nbsp;<br/>amino acid transport pathways rather than the mineral pathways that oxide&nbsp;<br/>and citrate rely on.</p>",
+            "answer_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "faq_jAyULa": {
+          "type": "faq",
+          "settings": {
+            "question": "I already take magnesium glycinate. Is this different?",
+            "question_color": "#000000",
+            "answer": "<p>Check your panel for the word&nbsp;buffered, or for magnesium oxide anywhere in the ingredients. If either appears, you are taking a blend and the chelate share is undisclosed. If your current product is genuinely fully chelated, you are already doing the main thing right, and the remaining differences are source and whether the&nbsp;<br/>batch certificate is published.</p>",
+            "answer_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "faq_4KPRL9": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it third-party tested?",
+            "question_color": "#000000",
+            "answer": "<p>Yes. Every batch is tested by an accredited third-party laboratory for heavy metals&nbsp;<br/>including arsenic, cadmium, lead and mercury, and the certificate of analysis is&nbsp;<br/>published in full rather than summarised.</p>",
+            "answer_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "faq_ADyqxK": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does shipping take?",
+            "question_color": "#000000",
+            "answer": "<p>Orders typically arrive in 3 to 5 days within the US. Free shipping on orders over $100.&nbsp;<br/>You will get tracking updates at packing and dispatch.</p>",
+            "answer_color": "#000000",
+            "open_by_default": false
+          }
+        },
+        "faq_a7gKep": {
+          "type": "faq",
+          "settings": {
+            "question": "Why subscribe?",
+            "question_color": "#000000",
+            "answer": "<p>Magnesium repletion is cumulative, so the greatest benefit comes from consistent&nbsp;<br/>long-term use. Subscribing saves 10%, adds free gifts from month 2, and can be&nbsp;<br/>delayed, paused or cancelled anytime.</p>",
+            "answer_color": "#000000",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "icon_QPEHy8",
+        "icon_YpbKJY",
+        "icon_8Eke7a",
+        "icon_nJzAdj",
+        "faq_ThA3eH",
+        "faq_KKgxYj",
+        "faq_jAyULa",
+        "faq_4KPRL9",
+        "faq_ADyqxK",
+        "faq_a7gKep"
+      ],
+      "name": "NW FAQ Media",
+      "settings": {
+        "image_position": "left",
+        "image": "shopify://shop_images/Product_image_3.png",
+        "heading": "Our FAQs",
+        "heading_color": "#000000",
+        "heading_align": "left",
+        "line_color": "#555555",
+        "button_label": "Sleeping Badly? Try BASED tonight",
+        "button_link": "",
+        "button_style": "dark",
+        "guarantee_text": "",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
@@ -406,6 +743,10 @@
     "nw_benefits_LiDkBX",
     "nw_results_yFQTdL",
     "nw_sourced_HFaeYR",
-    "nw_tabs_reviews_r3Q7dq"
+    "nw_tabs_reviews_r3Q7dq",
+    "nw_research_LqJYHH",
+    "nw_compare_cWL6Wf",
+    "nw_testimonials_HriNpX",
+    "nw_faq_media_meMR7X"
   ]
 }

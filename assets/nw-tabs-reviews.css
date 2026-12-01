@@ -21,7 +21,7 @@
 }
 
 .nw-reviews .nw-section-header__text {
-    max-width: 617px;
+    max-width: 400px;
 }
 
 .nw-reviews__rating {
@@ -176,7 +176,7 @@
 }
 
 .nw-reviews .nw-reviews__title {
-    max-width: 260px;
+    /* max-width: 260px; */
     font-size: 18px;
     font-weight: 500;
     line-height: 27px;
@@ -232,8 +232,9 @@
 
     .nw-reviews__panel {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 32px 8px;
-        max-width: 1200px;
+        /* gap: 32px 8px; */
+        gap: 18px;
+        max-width: 1280px;
     }
 }
 

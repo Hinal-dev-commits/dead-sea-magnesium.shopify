@@ -182,3 +182,7 @@
     display: block;
     font-style: normal;
 }
+
+.nw-hero__footer .nw-section-footer .nw-btn {
+    padding: 20px 80px;
+}

@@ -67,9 +67,9 @@
 >
   <div class="nw-container">
     <div class="nw-benefits__header{% if animate %} scroll-trigger animate--slide-in{% endif %}">
-      {%- render 'nw-section-header', heading: s.heading, text: s.subtitle, heading_tag: 'h2' -%}
+      {%- assign heading_html = s.heading | replace: '[br]', '<br>' -%}
+      {%- render 'nw-section-header', heading: heading_html, text: s.subtitle, heading_tag: 'h2' -%}
     </div>
-
     <div class="nw-benefits__details">
       <div class="nw-benefits__col nw-benefits__col--left">
         {{ left_cards }}
@@ -117,7 +117,12 @@
   "max_blocks": 4,
   "settings": [
     { "type": "header", "content": "Heading" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Dead Sea Magnesium Glycinate" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Dead Sea <em>Magnesium</em> Glycinate"
+    },
     {
       "type": "inline_richtext",
       "id": "subtitle",

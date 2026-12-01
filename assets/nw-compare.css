@@ -1,0 +1,244 @@
+/* ============ NW Compare ============ */
+
+.nw-compare {
+    --nw-compare-teal: #1d7879;
+    --nw-compare-red: #e73434;
+    --nw-compare-extend-top: 12px;
+    --nw-compare-extend-bottom: 12px;
+    --nw-compare-cols: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- Layout ---------- */
+.nw-compare__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+}
+
+.nw-compare__header {
+    width: 100%;
+}
+
+/* header text stays centered, as in Figma */
+.nw-compare .nw-section-header {
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.nw-compare__table {
+    width: min(100%, 692px);
+    color: var(--color-black, #000);
+}
+
+@media (min-width: 1200px) {
+    .nw-compare {
+        --nw-compare-extend-top: 26px;
+        --nw-compare-extend-bottom: 27px;
+    }
+
+    .nw-compare__inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 142px;
+    }
+
+    /* flex-basis keeps the Figma widths without max-width */
+    .nw-compare__header {
+        flex: 0 1 332px;
+        width: auto;
+        min-width: 0;
+    }
+
+    .nw-compare__table {
+        flex: 0 1 692px;
+        width: auto;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .nw-compare {
+        --nw-compare-cols: minmax(0, 200fr) repeat(3, minmax(0, 164fr));
+        --nw-compare-extend-top: 26px;
+        --nw-compare-extend-bottom: 27px;
+    }
+}
+
+/* ---------- Rows / cells ---------- */
+.nw-compare .nw-compare__row {
+    display: grid;
+    grid-template-columns: var(--nw-compare-cols);
+}
+
+.nw-compare .nw-compare__cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px 4px;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+    border-bottom: 1px solid #000;
+}
+
+.nw-compare .nw-compare__cell--label {
+    justify-content: flex-start;
+    padding: 16px 8px;
+    font-weight: 500;
+    text-align: left;
+}
+
+@media (min-width: 768px) {
+    .nw-compare .nw-compare__cell {
+        padding: 24px 11px;
+        font-size: 16px;
+        /* line-height: 26px; */
+    }
+
+    .nw-compare .nw-compare__cell--label {
+        padding: 24px 16px;
+    }
+}
+
+.nw-compare__value {
+    font-weight: 500;
+}
+
+/* ---------- Header row (products) ---------- */
+.nw-compare .nw-compare__row--head .nw-compare__cell {
+    border-bottom: 0;
+}
+
+.nw-compare .nw-compare__cell--product {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 4px;
+    min-height: 96px;
+}
+
+@media (min-width: 768px) {
+    .nw-compare .nw-compare__cell--product {
+        gap: 8px;
+        padding: 10px 12px;
+        min-height: 120px;
+    }
+}
+
+.nw-compare__product-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+}
+
+@media (min-width: 768px) {
+    .nw-compare__product-image {
+        height: 57px;
+    }
+}
+
+.nw-compare .nw-compare__product-image img {
+    display: block;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-compare .nw-compare__placeholder {
+    width: 40px;
+    height: 100%;
+    background: var(--color-gray-200, #e5e5e5);
+    fill: var(--color-gray-500, #888);
+}
+
+.nw-compare__product-name {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    .nw-compare__product-name {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+/* ---------- Icons / stars ---------- */
+.nw-compare .nw-compare__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.nw-compare__stars {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 75%;
+}
+
+.nw-compare .nw-compare__star {
+    display: block;
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+}
+
+@media (min-width: 768px) {
+    .nw-compare .nw-compare__icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .nw-compare .nw-compare__star {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ---------- Highlighted column (product 1) ---------- */
+.nw-compare .nw-compare__cell.nw-compare__col-1 {
+    background: var(--nw-compare-teal);
+    color: #fff;
+    border-bottom-color: transparent;
+}
+
+/* teal extends above the header and below the last row */
+.nw-compare .nw-compare__row--head .nw-compare__col-1::before,
+.nw-compare .nw-compare__row:last-child .nw-compare__col-1::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--nw-compare-teal);
+}
+
+.nw-compare .nw-compare__row--head .nw-compare__col-1::before {
+    bottom: 100%;
+    height: var(--nw-compare-extend-top);
+    border-radius: 12px 12px 0 0;
+}
+
+.nw-compare .nw-compare__row:last-child .nw-compare__col-1::after {
+    top: 100%;
+    height: var(--nw-compare-extend-bottom);
+    border-radius: 0 0 12px 12px;
+}
+
+/* ---------- Competitor values ---------- */
+.nw-compare .nw-compare__row--price .nw-compare__col-2 .nw-compare__value,
+.nw-compare .nw-compare__row--price .nw-compare__col-3 .nw-compare__value {
+    color: var(--nw-compare-red);
+}
+
+.nw-compare__header .nw-section-header .nw-body {
+    font-size: 14px !important;
+}

@@ -264,3 +264,7 @@
 .nw-benefits .nw-benefits__line {
     display: block;
 }
+
+.nw-benefits__footer .nw-section-footer {
+    margin-top: 0;
+}

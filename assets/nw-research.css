@@ -1,0 +1,101 @@
+/* ============ NW Research ============ */
+
+/* ---------- Layout ---------- */
+.nw-research__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* image card: square, same size as Figma (462px) */
+.nw-research__media {
+    position: relative;
+    width: 100%;
+    max-width: 462px;
+    aspect-ratio: 1 / 1;
+    background: var(--color-gray-200);
+    border-radius: var(--nw-radius);
+    overflow: hidden;
+}
+
+.nw-research .nw-research__media img,
+.nw-research .nw-research__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nw-research .nw-research__placeholder {
+    color: var(--color-gray-500);
+    fill: currentColor;
+}
+
+.nw-research__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+}
+
+@media (min-width: 990px) {
+    .nw-research__inner {
+        flex-direction: row;
+        justify-content: center;
+        gap: 72px;
+    }
+
+    .nw-research--image-right .nw-research__inner {
+        flex-direction: row-reverse;
+    }
+
+    /* flex-basis keeps the Figma widths, no max-width needed */
+    .nw-research__media {
+        flex: 0 1 462px;
+        width: auto;
+        min-width: 0;
+    }
+
+    .nw-research__content {
+        flex: 0 1 585px;
+        min-width: 0;
+    }
+}
+
+/* ---------- Header / footer (scoped overrides) ---------- */
+.nw-research__header,
+.nw-research__footer {
+    width: 100%;
+}
+
+/* left-aligned heading, snippet defaults are centered and narrow */
+.nw-research .nw-section-header {
+    align-items: flex-start;
+    max-width: none;
+    margin-bottom: 0;
+}
+
+.nw-research .nw-section-header .nw-h2 {
+    text-align: left;
+}
+
+/* left-aligned button */
+.nw-research .nw-section-footer {
+    align-items: flex-start;
+    margin-top: 0;
+}
+
+/* ---------- Description ---------- */
+.nw-research__text {
+    width: 100%;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--nw-research-text-color, var(--color-black));
+}
+
+.nw-research .nw-research__text p+p {
+    margin-top: 12px;
+}

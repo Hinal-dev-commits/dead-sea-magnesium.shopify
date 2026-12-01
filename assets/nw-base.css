@@ -52,26 +52,6 @@
     }
 }
 
-/* ============ Cochin font file (only if you have the font license) ============
-   Cochin is not on Google Fonts. Upload the file to assets and remove the comment.
-*/
-@font-face {
-    font-family: "Cochin";
-    src: url("nw-cochin-bold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-
-@font-face {
-    font-family: "Poppins";
-    src: url("nw-poppins-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-
 /* ============ Scoped base (add class "nw" on each section root) ============ */
 .nw {
     font-family: var(--font-primary);
@@ -202,14 +182,14 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    max-width: 529px;
+    /* max-width: 529px; */
     margin-inline: auto;
     margin-bottom: var(--nw-header-gap);
     text-align: center;
 }
 
 .nw-section-header__text {
-    max-width: 391px;
+    /* max-width: 391px; */
     text-align: center;
 }
 
@@ -240,10 +220,4 @@
     flex: none;
     width: 20px;
     height: 20px;
-}
-
-/* Global NW heading typography */
-.nw .nw-h1,
-.nw .nw-h2 {
-    font-weight: 500;
 }

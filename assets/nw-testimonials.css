@@ -1,0 +1,130 @@
+/* ============ NW Testimonials ============ */
+
+/* ---------- Layout ---------- */
+/* mobile: swipeable row, no JS */
+.nw-testimonials__list {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nw-testimonials__list::-webkit-scrollbar {
+    display: none;
+}
+
+.nw-testimonials .nw-testimonials__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    flex: 0 0 82%;
+    min-width: 0;
+    scroll-snap-align: center;
+}
+
+@media (min-width: 750px) {
+    .nw-testimonials__list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 48px 40px;
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    /* flex-basis keeps the Figma card width, no max-width needed */
+    .nw-testimonials .nw-testimonials__card {
+        flex: 0 1 320px;
+    }
+}
+
+@media (min-width: 990px) {
+    .nw-testimonials__list {
+        flex-wrap: nowrap;
+        gap: 72px;
+    }
+}
+
+/* ---------- Image ---------- */
+.nw-testimonials__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 320 / 352;
+    background: var(--nw-testimonials-image-bg, #e1e1e1);
+    border-radius: var(--nw-radius, 12px);
+    overflow: hidden;
+}
+
+.nw-testimonials .nw-testimonials__media img,
+.nw-testimonials .nw-testimonials__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nw-testimonials .nw-testimonials__placeholder {
+    color: var(--color-gray-500, #888);
+    fill: currentColor;
+}
+
+/* ---------- Content ---------- */
+.nw-testimonials__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+.nw-testimonials__stars {
+    display: flex;
+    color: var(--nw-testimonials-star, #d7a718);
+}
+
+.nw-testimonials .nw-testimonials__stars svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.nw-testimonials .nw-testimonials__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 27px;
+    color: var(--nw-testimonials-title, var(--color-black));
+    max-width: 260px;
+}
+
+.nw-testimonials .nw-testimonials__quote {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--nw-testimonials-quote, var(--color-black));
+}
+
+.nw-testimonials .nw-testimonials__author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 26px;
+    color: var(--nw-testimonials-author, var(--color-black));
+}
+
+.nw-testimonials .nw-testimonials__check {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    color: var(--nw-testimonials-check, var(--color-teal, #1d7879));
+}
