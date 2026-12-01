@@ -1,6 +1,4 @@
-/* ============ NW Research ============ */
 
-/* ---------- Layout ---------- */
 .nw-research__inner {
     display: flex;
     flex-direction: column;
@@ -8,7 +6,6 @@
     gap: 40px;
 }
 
-/* image card: square, same size as Figma (462px) */
 .nw-research__media {
     position: relative;
     width: 100%;
@@ -52,7 +49,6 @@
         flex-direction: row-reverse;
     }
 
-    /* flex-basis keeps the Figma widths, no max-width needed */
     .nw-research__media {
         flex: 0 1 462px;
         width: auto;
@@ -65,13 +61,11 @@
     }
 }
 
-/* ---------- Header / footer (scoped overrides) ---------- */
 .nw-research__header,
 .nw-research__footer {
     width: 100%;
 }
 
-/* left-aligned heading, snippet defaults are centered and narrow */
 .nw-research .nw-section-header {
     align-items: flex-start;
     max-width: none;
@@ -82,13 +76,11 @@
     text-align: left;
 }
 
-/* left-aligned button */
 .nw-research .nw-section-footer {
     align-items: flex-start;
     margin-top: 0;
 }
 
-/* ---------- Description ---------- */
 .nw-research__text {
     width: 100%;
     font-size: 16px;
@@ -100,7 +92,6 @@
     margin-top: 12px;
 }
 
-/* tablet: keep the content the same width as the image */
 @media (max-width: 989px) {
     .nw-research__content {
         max-width: 462px;

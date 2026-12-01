@@ -1,9 +1,3 @@
-{%- comment -%}
-  NW Benefits
-  Uses: nw-section-style, nw-section-header, nw-section-footer
-  CSS:  assets/nw-benefits.css
-  Dawn animation: works when Theme settings > Animations > "Reveal sections on scroll" is on.
-{%- endcomment -%}
 
 {%- render 'nw-section-style' -%}
 {{ 'nw-benefits.css' | asset_url | stylesheet_tag }}
@@ -11,7 +5,6 @@
 {%- assign s = section.settings -%}
 {%- assign animate = settings.animations_reveal_on_scroll -%}
 
-{%- comment -%} Build card markup once, first 2 blocks go left, next 2 go right {%- endcomment -%}
 {%- assign left_cards = '' -%}
 {%- assign right_cards = '' -%}
 

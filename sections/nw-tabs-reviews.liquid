@@ -1,12 +1,3 @@
-{%- comment -%}
-  NW Tabs Reviews
-  Uses: nw-section-style, nw-section-header, nw-section-footer
-  CSS:  assets/nw-tabs-reviews.css
-  JS:   assets/nw-tabs-reviews.js
-  Data: metaobject type "customer_review" (fields: title, quote, author, rating)
-  Needs in nw-base.css: --nw-heading-color, --nw-subtitle-color, --nw-guarantee-color hooks
-  Dawn animation: works when Theme settings > Animations > "Reveal sections on scroll" is on.
-{%- endcomment -%}
 
 {%- render 'nw-section-style' -%}
 {{ 'nw-tabs-reviews.css' | asset_url | stylesheet_tag }}
@@ -50,7 +41,6 @@
   "
 >
   <div class="nw-container">
-    {%- comment -%} Header: rating, title, avatars, subtitle {%- endcomment -%}
     <div
       class="nw-reviews__header{% if animate %} scroll-trigger animate--slide-in{% endif %}"
       {% if animate %}

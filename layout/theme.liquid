@@ -482,10 +482,9 @@
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
       <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
       <script>
-        // do not run for people who turned on "reduce motion"
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const lenis = new Lenis({
-            duration: 1.2, // higher number = slower, softer scroll
+            duration: 1.2,
             smoothWheel: true,
           });
 

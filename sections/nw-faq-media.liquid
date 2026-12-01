@@ -12,7 +12,6 @@
 >
   <div class="nw-container">
     <div class="nw-faq-media__inner">
-      {%- comment -%} Left: image with icons on top {%- endcomment -%}
       <div class="nw-faq-media__left{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         <div class="nw-faq-media__image">
           {%- if desktop_image != blank -%}
@@ -41,7 +40,6 @@
             {{ 'lifestyle-1' | placeholder_svg_tag: 'nw-faq-media__placeholder' }}
           {%- endif -%}
 
-          {%- comment -%} Icon items (blocks of type "icon") {%- endcomment -%}
           <div class="nw-faq-media__icons">
             {%- for block in section.blocks -%}
               {%- if block.type == 'icon' -%}
@@ -69,7 +67,6 @@
         </div>
       </div>
 
-      {%- comment -%} Right: heading + questions + button {%- endcomment -%}
       <div class="nw-faq-media__right">
         <div
           class="nw-faq-media__header nw-faq-media__header--{{ s.heading_align }}{% if animate %} scroll-trigger animate--slide-in{% endif %}"

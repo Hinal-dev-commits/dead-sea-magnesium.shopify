@@ -31,6 +31,9 @@
     --nw-hero-card-bg: {{ s.image_bg_color }};
     --nw-hero-badge-text: {{ s.badge_text_color }};
     --nw-hero-badge-border: {{ s.badge_border_color }};
+    --nw-hero-purchase-bg: {{ s.purchase_bg_color }};
+    --nw-hero-purchase-text: {{ s.purchase_text_color }};
+    --nw-hero-purchase-dot: {{ s.purchase_dot_color }};
   }
 
   @media screen and (min-width: 990px) {
@@ -127,6 +130,17 @@
         >
           {%- render 'nw-section-header', heading: s.heading, heading_tag: s.heading_tag -%}
         </div>
+        {%- if s.purchase_text != blank -%}
+          <div
+            class="nw-hero__purchase{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+            {% if animate %}
+              data-cascade style="--animation-order: 3;"
+            {% endif %}
+          >
+            <span class="nw-hero__purchase-dot" aria-hidden="true"></span>
+            <span class="nw-hero__purchase-text">{{ s.purchase_text }}</span>
+          </div>
+        {%- endif -%}
         <div
           class="nw-hero__footer{% if animate %} scroll-trigger animate--slide-in{% endif %}"
           {% if animate %}
@@ -237,6 +251,17 @@
       "unit": "px",
       "default": 32
     },
+    { "type": "header", "content": "Recent purchases" },
+    {
+      "type": "inline_richtext",
+      "id": "purchase_text",
+      "label": "Text",
+      "default": "<strong>329+</strong> purchased in the last 24 hours",
+      "info": "Leave empty to hide."
+    },
+    { "type": "color", "id": "purchase_text_color", "label": "Text color", "default": "#000000" },
+    { "type": "color", "id": "purchase_bg_color", "label": "Background color", "default": "#D5E4E4" },
+    { "type": "color", "id": "purchase_dot_color", "label": "Dot color", "default": "#1D7879" },
 
     { "type": "header", "content": "Button" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Get 49% off + Free Delivery" },

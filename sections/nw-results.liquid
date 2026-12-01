@@ -1,11 +1,3 @@
-{%- comment -%}
-  NW Results
-  Uses: nw-section-style, nw-section-header, nw-section-footer
-  CSS:  assets/nw-results.css
-  Needs in nw-base.css: --nw-heading-color, --nw-subtitle-color, --nw-guarantee-color hooks
-  Dawn animation: works when Theme settings > Animations > "Reveal sections on scroll" is on.
-{%- endcomment -%}
-
 {%- render 'nw-section-style' -%}
 {{ 'nw-results.css' | asset_url | stylesheet_tag }}
 

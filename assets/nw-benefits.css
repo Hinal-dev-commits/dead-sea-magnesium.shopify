@@ -1,15 +1,12 @@
-/* ============ NW Benefits ============ */
 
 .nw-benefits__header {
     width: 100%;
 }
 
-/* Figma: 32px between header and content (token gives 48px on desktop) */
 .nw-benefits .nw-section-header {
     margin-bottom: 32px;
 }
 
-/* ---------- Layout ---------- */
 .nw-benefits__details {
     display: flex;
     flex-direction: column;
@@ -42,7 +39,6 @@
     max-width: 350px;
 }
 
-/* Mobile order: capsule, left cards, right cards, button */
 @media (max-width: 989px) {
     .nw-benefits__capsule {
         order: 1;
@@ -85,7 +81,6 @@
     }
 }
 
-/* ---------- Capsule image ---------- */
 .nw-benefits__capsule-inner {
     position: relative;
     width: 100%;
@@ -107,7 +102,6 @@
     fill: currentColor;
 }
 
-/* Infinite top / bottom float */
 @keyframes nw-benefits-float {
     from {
         transform: translateY(calc(var(--nw-benefits-float-distance, 16px) * -1));
@@ -123,7 +117,6 @@
     will-change: transform;
 }
 
-/* ---------- Card ---------- */
 .nw-benefits__card {
     display: flex;
     flex-direction: column;
@@ -165,7 +158,6 @@
     text-align: center;
 }
 
-/* ---------- Accordion (details / summary) ---------- */
 .nw-benefits__summary {
     display: flex;
     align-items: center;
@@ -248,7 +240,6 @@
     color: var(--color-black);
 }
 
-/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
 
     .nw-benefits__capsule-inner--float,

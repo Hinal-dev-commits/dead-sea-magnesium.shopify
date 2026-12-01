@@ -1,6 +1,4 @@
-/* ============ NW Tabs Reviews ============ */
 
-/* ---------- Header ---------- */
 .nw-reviews__header {
     display: flex;
     flex-direction: column;
@@ -13,7 +11,6 @@
     text-align: center;
 }
 
-/* header snippet is called twice (title, subtitle): reset its spacing here */
 .nw-reviews .nw-section-header {
     width: 100%;
     max-width: none;
@@ -42,7 +39,6 @@
     font-weight: 600;
 }
 
-/* ---------- Stars ---------- */
 .nw-reviews__stars {
     display: flex;
     color: var(--nw-reviews-star, var(--color-gold));
@@ -62,7 +58,6 @@
     height: 24px;
 }
 
-/* ---------- Avatars (Figma: 42px circles, 12px overlap) ---------- */
 .nw-reviews__avatars {
     display: flex;
     align-items: center;
@@ -91,7 +86,6 @@
     object-fit: cover;
 }
 
-/* ---------- Tabs (wrap on mobile) ---------- */
 .nw-reviews__tabs-wrap {
     display: block;
 }
@@ -138,7 +132,6 @@
     outline-offset: 2px;
 }
 
-/* ---------- Panels / review cards ---------- */
 .nw-reviews__panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -210,7 +203,6 @@
     color: var(--nw-reviews-check, var(--color-teal));
 }
 
-/* ---------- Footer (optional button) ---------- */
 .nw-reviews__footer {
     margin-top: 32px;
 }
@@ -219,7 +211,6 @@
     margin-top: 0;
 }
 
-/* ---------- Desktop ---------- */
 @media (min-width: 990px) {
     .nw-reviews__tabs {
         gap: 16px;
@@ -238,7 +229,6 @@
     }
 }
 
-/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .nw-reviews__panel:not([hidden]) {
         animation: none;

@@ -1,6 +1,4 @@
-/* ============ NW Sourced ============ */
 
-/* ---------- Layout ---------- */
 .nw-sourced__inner {
     display: flex;
     flex-direction: column;
@@ -49,7 +47,6 @@
     }
 }
 
-/* ---------- Left: label + image card ---------- */
 .nw-sourced .nw-sourced__label {
     font-family: var(--font-secondary);
     font-size: 28px;
@@ -82,7 +79,6 @@
     fill: currentColor;
 }
 
-/* optional dark overlay so white text stays readable */
 .nw-sourced__image::after {
     content: "";
     position: absolute;
@@ -115,13 +111,11 @@
     }
 }
 
-/* ---------- Right: header / footer (scoped overrides) ---------- */
 .nw-sourced__header,
 .nw-sourced__footer {
     width: 100%;
 }
 
-/* left-aligned heading */
 .nw-sourced .nw-section-header {
     align-items: flex-start;
     max-width: none;
@@ -132,13 +126,11 @@
     text-align: left;
 }
 
-/* left-aligned button */
 .nw-sourced .nw-section-footer {
     align-items: flex-start;
     margin-top: 0;
 }
 
-/* ---------- Accordion list ---------- */
 .nw-sourced__list {
     width: 100%;
 }
@@ -228,7 +220,6 @@
     transition: transform 0.25s ease;
 }
 
-/* open state: chevron points up, row aligns to top like Figma */
 .nw-sourced__details[open] .nw-sourced__chevron {
     transform: rotate(180deg);
 }
@@ -248,7 +239,6 @@
     line-height: 18px;
     color: var(--nw-sourced-desc-color, var(--color-black));
 }
-
 .nw-sourced .nw-sourced__desc p+p {
     margin-top: 18px;
 }
@@ -276,7 +266,6 @@
 
 @media (min-width: 990px) {
 
-    /* align description under the title, past the icon (64px + 12px gap) */
     .nw-sourced__desc {
         margin-top: 4px;
         padding-left: 76px;
@@ -284,7 +273,6 @@
     }
 }
 
-/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .nw-sourced__details[open] .nw-sourced__desc {
         animation: none;

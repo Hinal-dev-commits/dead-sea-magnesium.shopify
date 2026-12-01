@@ -12,7 +12,6 @@
 >
   <div class="nw-container">
     <div class="nw-sourced__inner">
-      {%- comment -%} Left: label + image card {%- endcomment -%}
       <div class="nw-sourced__left{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         {%- if s.label != blank -%}
           <p class="nw-sourced__label" style="color: {{ s.label_color }};">{{ s.label }}</p>
@@ -51,7 +50,6 @@
         </div>
       </div>
 
-      {%- comment -%} Right: heading + accordions + button {%- endcomment -%}
       <div class="nw-sourced__right">
         <div
           class="nw-sourced__header{% if animate %} scroll-trigger animate--slide-in{% endif %}"
@@ -308,7 +306,7 @@
   "presets": [
     {
       "name": "NW Sourced",
-      "category": "NW Sections",
+      "category": "NW Sections"
       "blocks": [
         {
           "type": "accordion",

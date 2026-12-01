@@ -1,4 +1,3 @@
-/* ---------- Layout ---------- */
 .nw-faq-media__inner {
     display: flex;
     flex-direction: column;
@@ -16,7 +15,6 @@
     width: 100%;
 }
 
-/* ---------- Image card ---------- */
 .nw-faq-media__image {
     position: relative;
     width: 100%;
@@ -37,7 +35,6 @@
     object-fit: cover;
 }
 
-/* dark gradient on top of the image (from Figma) */
 .nw-faq-media__image::after {
     content: '';
     position: absolute;
@@ -46,7 +43,6 @@
     pointer-events: none;
 }
 
-/* ---------- Icons on the image ---------- */
 .nw-faq-media__icons {
     position: absolute;
     top: 50%;
@@ -96,7 +92,6 @@
     color: var(--nw-faq-media-icon-text, #ffffff);
 }
 
-/* ---------- Heading ---------- */
 .nw-faq-media__header h2,
 .nw-faq-media__header .nw-heading {
     margin: 0;
@@ -108,7 +103,6 @@
     color: var(--nw-heading-color, #000000);
 }
 
-/* heading alignment (chosen in the admin) */
 .nw.nw-faq-media .nw-faq-media__header--left,
 .nw.nw-faq-media .nw-faq-media__header--left * {
     text-align: left;
@@ -127,7 +121,6 @@
     margin-right: auto;
 }
 
-/* ---------- Accordion list ---------- */
 .nw-faq-media__list {
     display: flex;
     flex-direction: column;
@@ -142,7 +135,6 @@
     padding-top: 0;
 }
 
-/* remove the default arrow of <summary> */
 .nw-faq-media__summary {
     display: flex;
     align-items: center;
@@ -164,7 +156,6 @@
     color: var(--nw-faq-media-question, #000000);
 }
 
-/* plus / minus icon */
 .nw-faq-media__toggle {
     flex: none;
     width: 20px;
@@ -176,12 +167,10 @@
     transition: opacity 0.2s ease;
 }
 
-/* when open: hide the vertical line so the plus becomes a minus */
 .nw-faq-media__details[open] .nw-faq-media__toggle-line {
     opacity: 0;
 }
 
-/* ---------- Answer ---------- */
 .nw-faq-media__answer {
     margin-top: 8px;
     font-family: 'Poppins', sans-serif;
@@ -199,9 +188,6 @@
     font-weight: 600;
 }
 
-/* ==========================================================
-   Desktop (990px and up)
-   ========================================================== */
 @media (min-width: 990px) {
     .nw-faq-media__inner {
         flex-direction: row;
@@ -210,7 +196,6 @@
         gap: 72px;
     }
 
-    /* image on the right when chosen in the admin */
     .nw-faq-media--image-right .nw-faq-media__inner {
         flex-direction: row-reverse;
     }
@@ -260,7 +245,6 @@
     align-items: start;
 }
 
-/* tablet: keep the content the same width as the image */
 @media (max-width: 989px) {
     .nw-faq-media__right {
         max-width: 462px;

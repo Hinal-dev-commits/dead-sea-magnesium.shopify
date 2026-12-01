@@ -1,4 +1,3 @@
-/* ---------- Layout ---------- */
 .nw-hero__inner {
     display: flex;
     flex-direction: column;
@@ -56,11 +55,9 @@
 
     .nw-hero__content {
         flex: 1 1 603px;
-        /* max-width: 603px; */
     }
 }
 
-/* ---------- Dosage badge ---------- */
 .nw-hero__badge {
     position: absolute;
     top: 13.1%;
@@ -89,7 +86,6 @@
     }
 }
 
-/* ---------- Reviews ---------- */
 .nw-hero__review {
     display: flex;
     align-items: center;
@@ -156,7 +152,6 @@
     font-weight: 600;
 }
 
-/* ---------- Heading / footer overrides (scoped to this section) ---------- */
 .nw-hero .nw-section-header {
     width: 100%;
     max-width: none;
@@ -185,4 +180,56 @@
 
 .nw-hero__footer .nw-section-footer .nw-btn {
     padding: 20px 80px;
+}
+
+.nw-hero__purchase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 16px;
+    border-radius: 19px;
+    background: var(--nw-hero-purchase-bg, #d5e4e4);
+}
+
+.nw-hero__purchase-dot {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 0.2px solid var(--nw-hero-purchase-dot, #1d7879);
+    border-radius: 50%;
+}
+
+.nw-hero__purchase-dot::before,
+.nw-hero__purchase-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.nw-hero__purchase-dot::before {
+    width: 6px;
+    height: 6px;
+    border: 0.2px solid var(--nw-hero-purchase-dot, #1d7879);
+}
+
+.nw-hero__purchase-dot::after {
+    width: 4px;
+    height: 4px;
+    background: #000000;
+}
+
+.nw-hero .nw-hero__purchase-text {
+    margin: 0;
+    font-size: 12px;
+    /* font-weight: 600; */
+    line-height: 18px;
+    text-align: center;
+    color: var(--nw-hero-purchase-text, #000000);
 }
