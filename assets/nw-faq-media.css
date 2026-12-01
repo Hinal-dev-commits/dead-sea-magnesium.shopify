@@ -259,3 +259,11 @@
     margin-top: 0;
     align-items: start;
 }
+
+/* tablet: keep the content the same width as the image */
+@media (max-width: 989px) {
+    .nw-faq-media__right {
+        max-width: 462px;
+        margin: 0 auto;
+    }
+}

@@ -99,3 +99,11 @@
 .nw-research .nw-research__text p+p {
     margin-top: 12px;
 }
+
+/* tablet: keep the content the same width as the image */
+@media (max-width: 989px) {
+    .nw-research__content {
+        max-width: 462px;
+        margin: 0 auto;
+    }
+}
