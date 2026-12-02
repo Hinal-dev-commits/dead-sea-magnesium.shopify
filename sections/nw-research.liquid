@@ -9,7 +9,7 @@
   class="nw nw-section nw-research nw-research--image-{{ s.image_position }}"
   style="--nw-heading-color: {{ s.heading_color }}; --nw-guarantee-color: {{ s.guarantee_color }}; --nw-research-text-color: {{ s.description_color }};"
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-research__inner">
       <div class="nw-research__media{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         {%- if desktop_image != blank -%}
@@ -52,7 +52,7 @@
 
         {%- if s.description != blank -%}
           <div
-            class="nw-research__text{% if animate %} scroll-trigger animate--slide-in{% endif %}"
+            class="nw-research__text rte{% if animate %} scroll-trigger animate--slide-in{% endif %}"
             {% if animate %}
               data-cascade style="--animation-order: 2;"
             {% endif %}
@@ -128,7 +128,12 @@
     { "type": "color", "id": "description_color", "label": "Description color", "default": "#000000" },
 
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our Certificate of Analysis" },
+    {
+      "type": "richtext",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "<p>Our Certificate of Analysis</p>"
+    },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",

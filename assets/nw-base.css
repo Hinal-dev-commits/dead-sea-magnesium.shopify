@@ -109,7 +109,15 @@
     line-height: var(--nw-body-lh);
 }
 
-.nw-container {
+/* .nw-container {
+    width: 100%;
+    max-width: calc(var(--nw-container) + var(--nw-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--nw-gutter);
+} */
+
+.nw-container,
+.nw-container.page-width {
     width: 100%;
     max-width: calc(var(--nw-container) + var(--nw-gutter) * 2);
     margin-inline: auto;

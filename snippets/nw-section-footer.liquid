@@ -4,7 +4,7 @@
   <div class="nw-section-footer">
     {%- if button_label != blank -%}
       <a href="{{ button_link | default: '#' }}" class="nw-btn nw-btn--{{ style }}">
-        <span>{{ button_label }}</span>
+        <span class="rte">{{ button_label | remove: '<p>' | remove: '</p>' }}</span>
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
           <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>

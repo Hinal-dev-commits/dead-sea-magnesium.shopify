@@ -1,4 +1,3 @@
-
 {%- render 'nw-section-style' -%}
 {{ 'nw-tabs-reviews.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'nw-tabs-reviews.js' | asset_url }}" defer="defer"></script>
@@ -40,7 +39,7 @@
     --nw-reviews-check: {{ s.check_color }};
   "
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div
       class="nw-reviews__header{% if animate %} scroll-trigger animate--slide-in{% endif %}"
       {% if animate %}
@@ -213,10 +212,10 @@
 
     { "type": "header", "content": "Subtitle" },
     {
-      "type": "inline_richtext",
+      "type": "richtext",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "Find out why thousands of people end their day with BASED Dead Sea Magnesium."
+      "default": "<p>Find out why thousands of people end their day with BASED Dead Sea Magnesium.</p>"
     },
     { "type": "color", "id": "subtitle_color", "label": "Subtitle color", "default": "#000000" },
 
@@ -243,7 +242,7 @@
     { "type": "color", "id": "check_color", "label": "Verified icon color", "default": "#1D7879" },
 
     { "type": "header", "content": "Button (optional)" },
-    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty to hide the button." },
+    { "type": "richtext", "id": "button_label", "label": "Button label", "info": "Leave empty to hide the button." },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",

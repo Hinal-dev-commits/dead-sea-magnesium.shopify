@@ -16,7 +16,7 @@
     --nw-testimonials-image-bg: {{ s.image_bg_color }};
   "
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-testimonials__list">
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
@@ -72,7 +72,7 @@
             {%- endif -%}
 
             {%- if b.quote != blank -%}
-              <p class="nw-testimonials__quote">{{ b.quote | escape | newline_to_br }}</p>
+              <div class="nw-testimonials__quote rte">{{ b.quote | escape | newline_to_br }}</div>
             {%- endif -%}
 
             {%- if b.author != blank -%}
@@ -274,16 +274,16 @@
           "default": 5
         },
         {
-          "type": "text",
+          "type": "inline_richtext",
           "id": "title",
           "label": "Review title",
           "default": "My sleep routine is completely different now."
         },
         {
-          "type": "textarea",
+          "type": "richtext",
           "id": "quote",
           "label": "Review text",
-          "default": "“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been taking it every night.”"
+          "default": "<p>“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been taking it every night.”</p>"
         },
         {
           "type": "text",
@@ -303,7 +303,7 @@
           "type": "testimonial",
           "settings": {
             "title": "My sleep routine is completely different now.",
-            "quote": "“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been taking it every night.”",
+            "quote": "<p>“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been taking it every night.”</p>",
             "author": "Oliver M."
           }
         },
@@ -311,7 +311,7 @@
           "type": "testimonial",
           "settings": {
             "title": "Finally found a magnesium that suits me.",
-            "quote": "“Most magnesium I’ve tried before was hard to take consistently. This one feels very much gentler.”",
+            "quote": "<p>“Most magnesium I’ve tried before was hard to take consistently. This one feels very much gentler.”</p>",
             "author": "Erin M."
           }
         },
@@ -319,7 +319,7 @@
           "type": "testimonial",
           "settings": {
             "title": "This Replaced Three Different Bottles for me",
-            "quote": "“I was taking magnesium with a few other supplements. Now I’ve got one less bottle to remember every day.”",
+            "quote": "<p>“I was taking magnesium with a few other supplements. Now I’ve got one less bottle to remember every day.”</p>",
             "author": "Dylan S."
           }
         }

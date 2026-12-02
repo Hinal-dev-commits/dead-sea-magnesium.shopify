@@ -10,7 +10,7 @@
   class="nw nw-section nw-sourced nw-sourced--image-{{ s.image_position }}"
   style="--nw-heading-color: {{ s.heading_color }}; --nw-guarantee-color: {{ s.guarantee_color }}; --nw-sourced-overlay: {{ s.overlay_opacity | divided_by: 100.0 }};"
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-sourced__inner">
       <div class="nw-sourced__left{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         {%- if s.label != blank -%}
@@ -103,7 +103,7 @@
                   </summary>
 
                   {%- if block.settings.description != blank -%}
-                    <div class="nw-sourced__desc">{{ block.settings.description }}</div>
+                    <div class="nw-sourced__desc rte">{{ block.settings.description }}</div>
                   {%- endif -%}
                 </details>
               </div>
@@ -182,7 +182,12 @@
     { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#000000" },
 
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View the Certificate Analysis" },
+    {
+      "type": "richtext",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "<p>View the Certificate Analysis</p>"
+    },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",
@@ -306,7 +311,7 @@
   "presets": [
     {
       "name": "NW Sourced",
-      "category": "NW Sections"
+      "category": "NW Sections",
       "blocks": [
         {
           "type": "accordion",

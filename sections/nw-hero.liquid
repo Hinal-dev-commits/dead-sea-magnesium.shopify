@@ -58,7 +58,7 @@
 {%- endcapture -%}
 
 <section class="nw nw-section nw-hero nw-hero--image-{{ s.image_position }}">
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-hero__inner">
       <div class="nw-hero__media{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         {%- assign desktop_image = s.image | default: s.image_mobile -%}
@@ -264,7 +264,12 @@
     { "type": "color", "id": "purchase_dot_color", "label": "Dot color", "default": "#1D7879" },
 
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get 49% off + Free Delivery" },
+    {
+      "type": "richtext",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "<p>Get 49% off + Free Delivery</p>"
+    },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",

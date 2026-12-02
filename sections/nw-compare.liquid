@@ -5,7 +5,7 @@
 {%- assign animate = settings.animations_reveal_on_scroll -%}
 
 <section class="nw nw-section nw-compare">
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-compare__inner">
       <div
         class="nw-compare__header{% if animate %} scroll-trigger animate--slide-in{% endif %}"
@@ -132,10 +132,10 @@
       "default": "US VS. THEM"
     },
     {
-      "type": "inline_richtext",
+      "type": "richtext",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "How we stack up against the alternatives."
+      "default": "<p>How we stack up against the alternatives.</p>"
     },
     {
       "type": "header",

@@ -1,4 +1,3 @@
-
 {%- render 'nw-section-style' -%}
 {{ 'nw-benefits.css' | asset_url | stylesheet_tag }}
 
@@ -34,14 +33,14 @@
             </svg>
           </summary>
           {%- if block.settings.description != blank -%}
-            <div class="nw-benefits__desc">{{ block.settings.description }}</div>
+            <div class="nw-benefits__desc rte">{{ block.settings.description }}</div>
           {%- endif -%}
         </details>
 
         <div class="nw-benefits__line" role="presentation"></div>
 
         {%- if block.settings.subtitle != blank -%}
-          <p class="nw-benefits__subtitle">{{ block.settings.subtitle }}</p>
+          <div class="nw-benefits__subtitle">{{ block.settings.subtitle }}</div>
         {%- endif -%}
       </div>
     </div>
@@ -58,7 +57,7 @@
   class="nw nw-section nw-benefits"
   style="--nw-benefits-float-distance: {{ s.float_distance }}px; --nw-benefits-float-duration: {{ s.float_duration }}s;"
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-benefits__header{% if animate %} scroll-trigger animate--slide-in{% endif %}">
       {%- assign heading_html = s.heading | replace: '[br]', '<br>' -%}
       {%- render 'nw-section-header', heading: heading_html, text: s.subtitle, heading_tag: 'h2' -%}
@@ -117,10 +116,10 @@
       "default": "Dead Sea <em>Magnesium</em> Glycinate"
     },
     {
-      "type": "inline_richtext",
+      "type": "richtext",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "One mineral, fully chelated. We obsess over what goes in, and what stays out."
+      "default": "<p>One mineral, fully chelated. We obsess over what goes in, and what stays out.</p>"
     },
 
     { "type": "header", "content": "Capsule image" },
@@ -153,7 +152,7 @@
     },
 
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View Supplements Facts" },
+    { "type": "richtext", "id": "button_label", "label": "Button label", "default": "<p>View Supplements Facts</p>" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",

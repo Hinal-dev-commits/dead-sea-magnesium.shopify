@@ -10,7 +10,7 @@
   class="nw nw-section nw-results nw-results--image-{{ s.image_position }}"
   style="--nw-heading-color: {{ s.heading_color }}; --nw-subtitle-color: {{ s.subtitle_color }}; --nw-guarantee-color: {{ s.guarantee_color }};"
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-results__inner">
       <div class="nw-results__media{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         {%- if desktop_image != blank -%}
@@ -66,7 +66,7 @@
                   <p class="nw-results__number">{{ block.settings.number }}</p>
                 {%- endif -%}
                 {%- if block.settings.text != blank -%}
-                  <div class="nw-results__text">{{ block.settings.text }}</div>
+                  <div class="nw-results__text rte">{{ block.settings.text }}</div>
                 {%- endif -%}
               </div>
             {%- endfor -%}
@@ -127,11 +127,11 @@
       "default": "Built on research, made for real people."
     },
     { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#000000" },
-    { "type": "inline_richtext", "id": "subtitle", "label": "Subtitle", "info": "Optional." },
+    { "type": "richtext", "id": "subtitle", "label": "Subtitle", "info": "Optional." },
     { "type": "color", "id": "subtitle_color", "label": "Subtitle color", "default": "#000000" },
 
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "BASED Supports both" },
+    { "type": "richtext", "id": "button_label", "label": "Button label", "default": "<p>BASED Supports both</p>" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",

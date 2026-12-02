@@ -10,7 +10,7 @@
   class="nw nw-section nw-faq-media nw-faq-media--image-{{ s.image_position }}"
   style="--nw-heading-color: {{ s.heading_color }}; --nw-faq-media-line: {{ s.line_color }};"
 >
-  <div class="nw-container">
+  <div class="page-width nw-container">
     <div class="nw-faq-media__inner">
       <div class="nw-faq-media__left{% if animate %} scroll-trigger animate--fade-in{% endif %}">
         <div class="nw-faq-media__image">
@@ -111,7 +111,7 @@
                       | replace: '<br />', ' '
                       | replace: '&nbsp;', ' '
                     -%}
-                    <div class="nw-faq-media__answer">{{ clean_answer }}</div>
+                    <div class="nw-faq-media__answer rte">{{ clean_answer }}</div>
                   {%- endif -%}
                 </details>
               </div>
@@ -182,7 +182,12 @@
     { "type": "color", "id": "line_color", "label": "Divider line color", "default": "#555555" },
 
     { "type": "header", "content": "Button" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sleeping Badly? Try BASED tonight" },
+    {
+      "type": "richtext",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "<p>Sleeping Badly? Try BASED tonight</p>"
+    },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {
       "type": "select",
