@@ -1,4 +1,3 @@
-
 .nw-benefits__header {
     width: 100%;
 }
@@ -60,6 +59,7 @@
 @media (min-width: 990px) {
     .nw-benefits__details {
         flex-direction: row;
+        align-items: flex-start;
         justify-content: center;
         gap: clamp(24px, calc((100vw - 930px) / 2), 120px);
     }
@@ -258,4 +258,24 @@
 
 .nw-benefits__footer .nw-section-footer {
     margin-top: 0;
+}
+
+.nw-benefits__item {
+    interpolate-size: allow-keywords;
+}
+
+.nw-benefits__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.nw-benefits__item[open]::details-content {
+    block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nw-benefits__item::details-content {
+        transition: none;
+    }
 }

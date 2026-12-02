@@ -8,6 +8,7 @@
     --color-gold: #D7A718;
     --color-red: #E73434;
     --color-light-green: #AEF0A8;
+    --color-teal-dark: #16605F;
 
     /* Backgrounds */
     --color-white: #FFFFFF;
@@ -141,7 +142,8 @@
     font: 500 16px/24px var(--font-primary);
     text-align: center;
     cursor: pointer;
-    transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+    /* transition: opacity 0.2s, background-color 0.2s, color 0.2s; */
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* @media (min-width: 990px) {
@@ -156,14 +158,53 @@
     height: 16px;
 }
 
+.nw-btn svg {
+    transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .nw-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgb(29 120 121 / 25%);
+    }
+
+    .nw-btn:hover svg {
+        transform: translateX(4px);
+    }
+
+    .nw-btn--dark:hover {
+        background: var(--color-teal-dark);
+        border-color: var(--color-teal-dark);
+    }
+
+    .nw-btn--light:hover {
+        background: var(--color-teal);
+        color: var(--color-white);
+    }
+}
+
+.nw-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nw-btn,
+    .nw-btn svg {
+        transition: none;
+    }
+
+    .nw-btn:hover,
+    .nw-btn:hover svg {
+        transform: none;
+    }
+}
+
 .nw-btn--dark {
     background: var(--color-teal);
     border-color: var(--color-teal);
     color: var(--color-white);
-}
-
-.nw-btn--dark:hover {
-    opacity: 0.9;
 }
 
 .nw-btn--light {
@@ -171,10 +212,6 @@
     background: transparent;
     border-color: var(--color-teal);
     color: var(--color-teal);
-}
-
-.nw-btn--light:hover {
-    background: var(--color-light-teal);
 }
 
 .nw-section-header {

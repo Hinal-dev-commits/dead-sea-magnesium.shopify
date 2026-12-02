@@ -251,3 +251,23 @@
         margin: 0 auto;
     }
 }
+
+.nw-faq-media__details {
+    interpolate-size: allow-keywords;
+}
+
+.nw-faq-media__details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.nw-faq-media__details[open]::details-content {
+    block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nw-faq-media__details::details-content {
+        transition: none;
+    }
+}
