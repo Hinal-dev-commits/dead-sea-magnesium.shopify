@@ -42,7 +42,8 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": true,
+            "show_physical_stores": true
           }
         },
         "description": {
@@ -85,6 +86,10 @@
     "disclosures": {
       "type": "disclosures",
       "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 0
       }
@@ -106,11 +111,21 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "nw_metafield_practice_ihEkDN": {
+      "type": "nw-metafield-practice",
+      "name": "NW Metafield Practice",
+      "settings": {
+        "product": "",
+        "heading": "Metafield Practice",
+        "subtitle": "<p>One card for each metafield type.</p>"
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "nw_metafield_practice_ihEkDN"
   ]
 }

@@ -1,0 +1,106 @@
+{%- render 'nw-section-style' -%}
+{{ 'nw-variant-practice.css' | asset_url | stylesheet_tag }}
+
+{%- assign p = section.settings.product | default: product -%}
+
+<section class="nw nw-section nw-var-practice">
+  <div class="page-width nw-container">
+    {%- render 'nw-section-header',
+      heading: section.settings.heading,
+      heading_tag: 'h2',
+      text: section.settings.subtitle
+    -%}
+
+    {%- if p == blank -%}
+      <p class="nw-var-practice__empty">Pick a product in the section settings to see its variants.</p>
+    {%- else -%}
+      {%- comment -%} Way 1: get ONE variant (the selected one, or the first available) {%- endcomment -%}
+      {%- assign current = p.selected_or_first_available_variant -%}
+      {%- assign cm = current.metafields.custom -%}
+      <p class="nw-var-practice__current">
+        <strong>Selected variant:</strong> {{ current.title }}
+        {%- if cm.serving_note.value != blank %} – {{ cm.serving_note.value }}{% endif -%}
+      </p>
+
+      {%- comment -%} Way 2: loop through ALL variants {%- endcomment -%}
+      <div class="nw-var-practice__grid">
+        {%- for variant in p.variants -%}
+          {%- assign vm = variant.metafields.custom -%}
+
+          <div class="nw-var-practice__card">
+            <h3 class="nw-var-practice__title">{{ variant.title }}</h3>
+            <p class="nw-var-practice__price">{{ variant.price | money }}</p>
+
+            {%- comment -%} True or false {%- endcomment -%}
+            {%- if vm.is_popular.value -%}
+              <span class="nw-var-practice__badge">Most popular</span>
+            {%- endif -%}
+
+            {%- comment -%} File (image) {%- endcomment -%}
+            {%- if vm.pack_image.value != blank -%}
+              {{
+                vm.pack_image.value
+                | image_url: width: 300
+                | image_tag: loading: 'lazy', class: 'nw-var-practice__image'
+              }}
+            {%- endif -%}
+
+            <dl class="nw-var-practice__list">
+              <div>
+                <dt>Integer <code>custom.pack_capsules</code></dt>
+                <dd>{{ vm.pack_capsules.value }} capsules</dd>
+              </div>
+              <div>
+                <dt>Single line text <code>custom.serving_note</code></dt>
+                <dd>{{ vm.serving_note.value }}</dd>
+              </div>
+              <div>
+                <dt>Decimal <code>custom.price_per_capsule</code></dt>
+                <dd>{{ vm.price_per_capsule.value }} per capsule</dd>
+              </div>
+              <div>
+                <dt>Color <code>custom.pack_color</code></dt>
+                <dd>
+                  <span class="nw-var-practice__swatch" style="background: {{ vm.pack_color.value }};"></span>
+                  {{ vm.pack_color.value }}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NW Variant Practice",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty on a product page to use that page's product."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Variant Metafield Practice"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "<p>One card for each variant of the product.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Variant Practice",
+      "category": "NW Sections"
+    }
+  ]
+}
+{% endschema %}
