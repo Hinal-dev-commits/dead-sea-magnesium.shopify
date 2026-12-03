@@ -1,0 +1,183 @@
+{%- render 'nw-section-style' -%}
+{{ 'nw-metafield-practice.css' | asset_url | stylesheet_tag }}
+
+{%- assign p = section.settings.product | default: product -%}
+{%- assign m = p.metafields.custom -%}
+
+<section class="nw nw-section nw-mf-practice">
+  <div class="page-width nw-container">
+    {%- render 'nw-section-header',
+      heading: section.settings.heading,
+      heading_tag: 'h2',
+      text: section.settings.subtitle
+    -%}
+
+    {%- if p == blank -%}
+      <p class="nw-mf-practice__empty">Pick a product in the section settings to see its metafields.</p>
+    {%- else -%}
+      <div class="nw-mf-practice__grid">
+        {%- comment -%} 1. Single line text {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Single line text</h3>
+          <code class="nw-mf-practice__code">custom.subtitle</code>
+          <p class="nw-mf-practice__value">{{ m.subtitle.value }}</p>
+        </div>
+
+        {%- comment -%} 2. Multi-line text {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Multi-line text</h3>
+          <code class="nw-mf-practice__code">custom.ingredients</code>
+          <p class="nw-mf-practice__value">{{ m.ingredients.value | escape | newline_to_br }}</p>
+        </div>
+
+        {%- comment -%} 3. Rich text {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Rich text</h3>
+          <code class="nw-mf-practice__code">custom.story</code>
+          <div class="nw-mf-practice__value rte">{{ m.story | metafield_tag }}</div>
+        </div>
+
+        {%- comment -%} 4. Integer {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Integer</h3>
+          <code class="nw-mf-practice__code">custom.capsule_count</code>
+          <p class="nw-mf-practice__value">{{ m.capsule_count.value }} capsules</p>
+        </div>
+
+        {%- comment -%} 5. Weight (a number with a unit) {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Weight</h3>
+          <code class="nw-mf-practice__code">custom.dose</code>
+          <p class="nw-mf-practice__value">
+            {{ m.dose.value.value }}
+            {{ m.dose.value.unit }}
+          </p>
+        </div>
+
+        {%- comment -%} 6. Rating {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Rating</h3>
+          <code class="nw-mf-practice__code">custom.rating</code>
+          <p class="nw-mf-practice__value">{{ m.rating.value.rating }} / {{ m.rating.value.scale_max }}</p>
+        </div>
+
+        {%- comment -%} 7. True or false {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">True or false</h3>
+          <code class="nw-mf-practice__code">custom.is_best_seller</code>
+          <p class="nw-mf-practice__value">
+            {%- if m.is_best_seller.value -%}
+              Best seller
+            {%- else -%}
+              Not a best seller
+            {%- endif -%}
+          </p>
+        </div>
+
+        {%- comment -%} 8. Date {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Date</h3>
+          <code class="nw-mf-practice__code">custom.launch_date</code>
+          <p class="nw-mf-practice__value">{{ m.launch_date.value | date: '%d %B %Y' }}</p>
+        </div>
+
+        {%- comment -%} 9. Color {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Color</h3>
+          <code class="nw-mf-practice__code">custom.accent_color</code>
+          <p class="nw-mf-practice__value">
+            <span class="nw-mf-practice__swatch" style="background: {{ m.accent_color.value }};"></span>
+            {{ m.accent_color.value }}
+          </p>
+        </div>
+
+        {%- comment -%} 10. File reference (image) {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">File (image)</h3>
+          <code class="nw-mf-practice__code">custom.photo</code>
+          {%- if m.photo.value != blank -%}
+            {{ m.photo.value | image_url: width: 400 | image_tag: loading: 'lazy', class: 'nw-mf-practice__image' }}
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} 11. Link (text + URL) {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Link</h3>
+          <code class="nw-mf-practice__code">custom.cert_link</code>
+          {%- if m.cert_link.value != blank -%}
+            <p class="nw-mf-practice__value">
+              <a href="{{ m.cert_link.value.url }}">{{ m.cert_link.value.text }}</a>
+            </p>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} 12. List of single line text {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">List of single line text</h3>
+          <code class="nw-mf-practice__code">custom.benefits</code>
+          <ul class="nw-mf-practice__list">
+            {%- for benefit in m.benefits.value -%}
+              <li>{{ benefit }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        {%- comment -%} 13. Product reference {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">Product reference</h3>
+          <code class="nw-mf-practice__code">custom.related_product</code>
+          {%- if m.related_product.value != blank -%}
+            <p class="nw-mf-practice__value">
+              <a href="{{ m.related_product.value.url }}">{{ m.related_product.value.title }}</a>
+            </p>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} 14. JSON {%- endcomment -%}
+        <div class="nw-mf-practice__card">
+          <h3 class="nw-mf-practice__type">JSON</h3>
+          <code class="nw-mf-practice__code">custom.specs</code>
+          <ul class="nw-mf-practice__list">
+            {%- for spec in m.specs.value -%}
+              <li>
+                <strong>{{ spec[0] }}:</strong> {{ spec[1] }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NW Metafield Practice",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty on a product page to use that page's product."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Metafield Practice"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "<p>One card for each metafield type.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Metafield Practice",
+      "category": "NW Sections"
+    }
+  ]
+}
+{% endschema %}

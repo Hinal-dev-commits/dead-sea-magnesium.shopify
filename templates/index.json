@@ -60,7 +60,11 @@
         "heading_color": "#000000",
         "heading_size": 50,
         "heading_size_mobile": 32,
-        "button_label": "Get 49% off + Free Delivery",
+        "purchase_text": "<strong>329+</strong> purchased in the last 24 hours",
+        "purchase_text_color": "#000000",
+        "purchase_bg_color": "#d5e4e4",
+        "purchase_dot_color": "#1d7879",
+        "button_label": "<p>Get 49% off + Free Delivery</p>",
         "button_link": "",
         "button_style": "dark",
         "guarantee_text": "Try It Risk-Free for 30 Days",
@@ -126,12 +130,12 @@
       "name": "NW Benefits",
       "settings": {
         "heading": "Dead Sea[br]Magnesium Glycinate",
-        "subtitle": "One mineral, fully chelated. We obsess over what goes in, and what stays out.",
+        "subtitle": "<p>One mineral, fully chelated. We obsess over what goes in, and what stays out.</p>",
         "capsule_image": "shopify://shop_images/Pill_Image.png",
         "enable_float": true,
         "float_distance": 16,
         "float_duration": 2,
-        "button_label": "View Supplements Facts",
+        "button_label": "<p>View Supplements Facts</p>",
         "button_link": "",
         "button_style": "light",
         "guarantee_text": "",
@@ -178,7 +182,7 @@
         "heading_color": "#000000",
         "subtitle": "",
         "subtitle_color": "#000000",
-        "button_label": "BASED Supports both",
+        "button_label": "<p>BASED Supports both</p>",
         "button_link": "",
         "button_style": "dark",
         "guarantee_text": "",
@@ -279,7 +283,7 @@
         "overlay_opacity": 0,
         "heading": "What's actually in it?",
         "heading_color": "#000000",
-        "button_label": "View the Certificate Analysis",
+        "button_label": "<p>View the Certificate Analysis</p>",
         "button_link": "",
         "button_style": "light",
         "guarantee_text": "",
@@ -373,7 +377,7 @@
         "avatar_4": "shopify://shop_images/Ellipse_9.png",
         "avatar_5": "shopify://shop_images/Ellipse_11.png",
         "avatar_6": "shopify://shop_images/Ellipse_6_1.png",
-        "subtitle": "Find out why thousands of people end their day with BASED Dead Sea Magnesium.",
+        "subtitle": "<p>Find out why thousands of people end their day with BASED Dead Sea Magnesium.</p>",
         "subtitle_color": "#000000",
         "default_tab": 1,
         "tab_text_color": "#000000",
@@ -409,7 +413,7 @@
         "heading_color": "#000000",
         "description": "<p>We set the bar for quality. From sourcing and chelation through to manufacturing and batch testing, every capsule is backed by protocols designed to make the label claim checkable rather than trusted.</p><p>Every batch is tested by an accredited third-party lab for heavy metals, and the certificate is published in full.</p>",
         "description_color": "#000000",
-        "button_label": "Our Certificate of Analysis",
+        "button_label": "<p>Our Certificate of Analysis</p>",
         "button_link": "",
         "button_style": "light",
         "guarantee_text": "",
@@ -534,7 +538,7 @@
       "name": "NW Compare",
       "settings": {
         "heading": "US VS. THEM",
-        "subtitle": "How we stack up against the alternatives.",
+        "subtitle": "<p>How we stack up against the alternatives.</p>",
         "product_1_image": "shopify://shop_images/img-61.png",
         "product_1_name": "BASED DEAD SEA",
         "product_2_image": "shopify://shop_images/Product_Image_1.png",
@@ -559,7 +563,7 @@
             "image": "shopify://shop_images/Reviewer_Image.png",
             "star_count": 5,
             "title": "My sleep routine is completely different now.",
-            "quote": "“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been every night.”",
+            "quote": "<p>“I bought it during the launch offer and honestly forgot about it. A couple weeks later, I realized I’d been every night.”</p>",
             "author": "Oliver M."
           }
         },
@@ -569,7 +573,7 @@
             "image": "shopify://shop_images/Reviewer_Image_1.png",
             "star_count": 5,
             "title": "Finally found a magnesium that suits me.",
-            "quote": "“Most magnesium I’ve tried before was hard to take consistently. This one feels very much gentler.”",
+            "quote": "<p>“Most magnesium I’ve tried before was hard to take consistently. This one feels very much gentler.”</p>",
             "author": "Erin M."
           }
         },
@@ -579,7 +583,7 @@
             "image": "shopify://shop_images/img-49.png",
             "star_count": 5,
             "title": "This Replaced Three Different Bottles for me",
-            "quote": "“I was taking magnesium with a few other supplements. Now I’ve got one less bottle to remember every day.”",
+            "quote": "<p>“I was taking magnesium with a few other supplements. Now I’ve got one less bottle to remember every day.”</p>",
             "author": "Dylan S."
           }
         }
@@ -723,7 +727,7 @@
         "heading_color": "#000000",
         "heading_align": "left",
         "line_color": "#555555",
-        "button_label": "Sleeping Badly? Try BASED tonight",
+        "button_label": "<p>Sleeping Badly? Try BASED tonight</p>",
         "button_link": "",
         "button_style": "dark",
         "guarantee_text": "",
@@ -734,6 +738,15 @@
         "padding_bottom": 100,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
+      }
+    },
+    "nw_metafield_practice_mBkpKN": {
+      "type": "nw-metafield-practice",
+      "name": "NW Metafield Practice",
+      "settings": {
+        "product": "ceramic-coffee-mug",
+        "heading": "Metafield Practice",
+        "subtitle": "<p>One card for each metafield type.</p>"
       }
     }
   },
@@ -747,6 +760,7 @@
     "nw_research_LqJYHH",
     "nw_compare_cWL6Wf",
     "nw_testimonials_HriNpX",
-    "nw_faq_media_meMR7X"
+    "nw_faq_media_meMR7X",
+    "nw_metafield_practice_mBkpKN"
   ]
 }
