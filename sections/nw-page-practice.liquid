@@ -1,0 +1,77 @@
+{%- render 'nw-section-style' -%}
+{{ 'nw-page-practice.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} Picked page, or the page of the current template {%- endcomment -%}
+{%- assign p = section.settings.page | default: page -%}
+{%- assign m = p.metafields.custom -%}
+
+<section class="nw nw-section nw-page-practice">
+  <div class="nw-container">
+    {%- render 'nw-section-header', heading: section.settings.heading, heading_tag: 'h2' -%}
+
+    {%- if p == blank -%}
+      <p class="nw-page-practice__empty">Pick a page in the section settings.</p>
+    {%- else -%}
+      <div class="nw-page-practice__grid">
+        {%- comment -%} Normal page data, no metafield needed {%- endcomment -%}
+        <div class="nw-page-practice__card">
+          <h3 class="nw-page-practice__type">Page title</h3>
+          <code class="nw-page-practice__code">page.title</code>
+          <p class="nw-page-practice__value">{{ p.title }}</p>
+        </div>
+
+        {%- comment -%} 1. Single line text {%- endcomment -%}
+        <div class="nw-page-practice__card">
+          <h3 class="nw-page-practice__type">Single line text</h3>
+          <code class="nw-page-practice__code">custom.subtitle</code>
+          <p class="nw-page-practice__value">{{ m.subtitle.value }}</p>
+        </div>
+
+        {%- comment -%} 2. Rich text (note: metafield_tag on the metafield, not .value) {%- endcomment -%}
+        <div class="nw-page-practice__card">
+          <h3 class="nw-page-practice__type">Rich text</h3>
+          <code class="nw-page-practice__code">custom.intro</code>
+          <div class="nw-page-practice__value nw-page-practice__rte">{{ m.intro | metafield_tag }}</div>
+        </div>
+
+        {%- comment -%} 3. File (image) {%- endcomment -%}
+        <div class="nw-page-practice__card">
+          <h3 class="nw-page-practice__type">File (image)</h3>
+          <code class="nw-page-practice__code">custom.hero_image</code>
+          {%- if m.hero_image.value != blank -%}
+            {{
+              m.hero_image.value
+              | image_url: width: 600
+              | image_tag: loading: 'lazy', class: 'nw-page-practice__image'
+            }}
+          {%- else -%}
+            <p class="nw-page-practice__value">No hero image set on this page.</p>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} The page's own body from the Shopify editor {%- endcomment -%}
+        <div class="nw-page-practice__card">
+          <h3 class="nw-page-practice__type">Page body</h3>
+          <code class="nw-page-practice__code">page.content</code>
+          <div class="nw-page-practice__value nw-page-practice__rte">{{ p.content }}</div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NW Page Practice",
+  "settings": [
+    {
+      "type": "page",
+      "id": "page",
+      "label": "Page",
+      "info": "Leave empty on a page template to use that page."
+    },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Page Metafield Practice" }
+  ],
+  "presets": [{ "name": "NW Page Practice", "category": "NW Sections" }]
+}
+{% endschema %}

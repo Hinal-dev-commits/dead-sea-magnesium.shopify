@@ -1,0 +1,59 @@
+{%- render 'nw-section-style' -%}
+{{ 'nw-collection-practice.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} Picked collection, or the collection of the current page {%- endcomment -%}
+{%- assign c = section.settings.collection | default: collection -%}
+{%- assign m = c.metafields.custom -%}
+
+<section class="nw nw-section nw-col-practice">
+  <div class="nw-container">
+    {%- render 'nw-section-header', heading: section.settings.heading, heading_tag: 'h2' -%}
+
+    {%- if c == blank -%}
+      <p class="nw-col-practice__empty">Pick a collection in the section settings.</p>
+    {%- else -%}
+      <div class="nw-col-practice__grid">
+        {%- comment -%} Normal collection data, no metafield needed {%- endcomment -%}
+        <div class="nw-col-practice__card">
+          <h3 class="nw-col-practice__type">Collection title</h3>
+          <code class="nw-col-practice__code">collection.title</code>
+          <p class="nw-col-practice__value">{{ c.title }}</p>
+        </div>
+
+        {%- comment -%} 1. Single line text {%- endcomment -%}
+        <div class="nw-col-practice__card">
+          <h3 class="nw-col-practice__type">Single line text</h3>
+          <code class="nw-col-practice__code">custom.tagline</code>
+          <p class="nw-col-practice__value">{{ m.tagline.value }}</p>
+        </div>
+
+        {%- comment -%} 2. File (image) {%- endcomment -%}
+        <div class="nw-col-practice__card">
+          <h3 class="nw-col-practice__type">File (image)</h3>
+          <code class="nw-col-practice__code">custom.banner</code>
+          {%- if m.banner.value != blank -%}
+            {{ m.banner.value | image_url: width: 600 | image_tag: loading: 'lazy', class: 'nw-col-practice__image' }}
+          {%- else -%}
+            <p class="nw-col-practice__value">No banner set on this collection.</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NW Collection Practice",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty on a collection page to use that page's collection."
+    },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Collection Metafield Practice" }
+  ],
+  "presets": [{ "name": "NW Collection Practice", "category": "NW Sections" }]
+}
+{% endschema %}

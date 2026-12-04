@@ -1,0 +1,61 @@
+/* ============ NW Page Practice ============ */
+
+.nw-page-practice__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+@media (min-width: 750px) {
+    .nw-page-practice__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.nw-page-practice .nw-page-practice__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    background: #f4f8f8;
+    border-radius: 12px;
+}
+
+.nw-page-practice .nw-page-practice__type {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nw-page-practice__code {
+    align-self: flex-start;
+    padding: 2px 8px;
+    font-size: 12px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.nw-page-practice .nw-page-practice__value {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.nw-page-practice .nw-page-practice__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.nw-page-practice__empty {
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed currentColor;
+    border-radius: 12px;
+}
+
+.nw-page-practice .nw-page-practice__rte p {
+    margin: 0 0 8px;
+}

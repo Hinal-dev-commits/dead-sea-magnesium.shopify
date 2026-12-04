@@ -1,0 +1,119 @@
+/* ============ NW Ingredients (metaobject test) ============ */
+
+.nw-ingredients__header {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+/* ---------- Grid ---------- */
+.nw-ingredients__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 750px) {
+    .nw-ingredients__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 990px) {
+    .nw-ingredients__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+}
+
+/* ---------- Card ---------- */
+.nw-ingredients .nw-ingredients__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--nw-ingredients-card-bg, #f4f8f8);
+    border-radius: var(--nw-radius, 12px);
+}
+
+.nw-ingredients__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--color-gray-200, #e5e5e5);
+}
+
+.nw-ingredients .nw-ingredients__media img,
+.nw-ingredients .nw-ingredients__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nw-ingredients .nw-ingredients__placeholder {
+    color: var(--color-gray-500, #888);
+    fill: currentColor;
+}
+
+.nw-ingredients__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+}
+
+.nw-ingredients .nw-ingredients__name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+    color: var(--nw-ingredients-name, var(--color-black));
+}
+
+.nw-ingredients .nw-ingredients__description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--nw-ingredients-text, var(--color-black));
+}
+
+/* ---------- Benefits list (pill tags) ---------- */
+.nw-ingredients .nw-ingredients__benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nw-ingredients .nw-ingredients__benefit {
+    margin: 0;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--nw-ingredients-benefit, var(--color-teal, #1d7879));
+    background: var(--nw-ingredients-benefit-bg, #fff);
+    border-radius: 999px;
+}
+
+/* ---------- Product link (from product reference) ---------- */
+.nw-ingredients .nw-ingredients__link {
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+    color: var(--nw-ingredients-link, var(--color-teal, #1d7879));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nw-ingredients__empty {
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed currentColor;
+    border-radius: var(--nw-radius, 12px);
+}

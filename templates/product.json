@@ -120,12 +120,21 @@
         "heading": "Metafield Practice",
         "subtitle": "<p>One card for each metafield type.</p>"
       }
+    },
+    "nw_collection_practice_bfbLPf": {
+      "type": "nw-collection-practice",
+      "name": "NW Collection Practice",
+      "settings": {
+        "collection": "best-sellers",
+        "heading": "Collection Metafield Practice"
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
     "related-products",
-    "nw_metafield_practice_ihEkDN"
+    "nw_metafield_practice_ihEkDN",
+    "nw_collection_practice_bfbLPf"
   ]
 }
