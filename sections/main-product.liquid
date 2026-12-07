@@ -15,6 +15,7 @@
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {{ 'nw-product-info.css' | asset_url | stylesheet_tag }}
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -41,6 +42,7 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'nw-product-info.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -74,12 +76,13 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-    <div class="page-width">
+    {% comment %} <div class="page-width"> {% endcomment %}
+    <div class="page-width nw-container">
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
         </div>
-        <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
             id="ProductInfo-{{ section.id }}"
             class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
@@ -685,6 +688,130 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'nw_features' -%}
+                  {%- assign nw_features = product.metafields.custom.features.value -%}
+                  {%- if nw_features.size > 0 -%}
+                    <ul class="nw-features" {{ block.shopify_attributes }}>
+                      {%- for feature in nw_features -%}
+                        {%- assign feature_icon = feature.icon.value -%}
+                        <li class="nw-features__item">
+                          {%- if feature_icon != blank -%}
+                            <span class="nw-features__icon">
+                              {{
+                                feature_icon
+                                | image_url: width: 80
+                                | image_tag: loading: 'lazy', widths: '40, 80', sizes: '32px', alt: ''
+                              }}
+                            </span>
+                          {%- endif -%}
+                          <span class="nw-features__text">{{ feature.text.value | escape }}</span>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                {%- when 'nw_accordion' -%}
+                  {%- liquid
+                    assign acc_type = block.settings.content
+                    assign acc_included = product.metafields.custom.included_items.value
+                    assign acc_specs = product.metafields.custom.specifications.value
+                    assign acc_materials = product.metafields.custom.materials.value
+                    assign acc_sizes = product.metafields.custom.size_guide.value
+                    assign acc_faqs = product.metafields.custom.faqs.value
+
+                    assign acc_has_content = false
+                    case acc_type
+                      when 'included'
+                        if acc_included.size > 0
+                          assign acc_has_content = true
+                        endif
+                      when 'specifications'
+                        if acc_specs.size > 0
+                          assign acc_has_content = true
+                        endif
+                      when 'materials'
+                        if acc_materials != blank
+                          assign acc_has_content = true
+                        endif
+                      when 'size_guide'
+                        if acc_sizes.size > 0
+                          assign acc_has_content = true
+                        endif
+                      when 'faqs'
+                        if acc_faqs.size > 0
+                          assign acc_has_content = true
+                        endif
+                    endcase
+                  -%}
+                  {%- if acc_has_content -%}
+                    <div
+                      class="nw-accordion{% if block.settings.open_by_default %} is-open{% endif %}"
+                      {{ block.shopify_attributes }}
+                    >
+                      <button
+                        type="button"
+                        class="nw-accordion__button"
+                        aria-expanded="{{ block.settings.open_by_default }}"
+                        aria-controls="nw-accordion-{{ block.id }}"
+                      >
+                        <span>{{ block.settings.heading | escape }}</span>
+                        <span class="nw-accordion__icon" aria-hidden="true"></span>
+                      </button>
+                      <div class="nw-accordion__panel" id="nw-accordion-{{ block.id }}">
+                        <div class="nw-accordion__inner">
+                          <div class="nw-accordion__content">
+                            {%- case acc_type -%}
+                              {%- when 'included' -%}
+                                <ul class="nw-accordion__list">
+                                  {%- for item in acc_included -%}
+                                    <li>{{ item | escape }}</li>
+                                  {%- endfor -%}
+                                </ul>
+                              {%- when 'specifications' -%}
+                                <ul class="nw-accordion__list">
+                                  {%- for item in acc_specs -%}
+                                    <li>{{ item | escape }}</li>
+                                  {%- endfor -%}
+                                </ul>
+                              {%- when 'materials' -%}
+                                <p>{{ acc_materials | escape | newline_to_br }}</p>
+                              {%- when 'size_guide' -%}
+                                <div class="nw-size-table-wrap">
+                                  <table class="nw-size-table">
+                                    <thead>
+                                      <tr>
+                                        <th scope="col">Size</th>
+                                        <th scope="col">Volume</th>
+                                        <th scope="col">Serves</th>
+                                        <th scope="col">Best for</th>
+                                        <th scope="col">Included</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {%- for entry in acc_sizes -%}
+                                        <tr>
+                                          <th scope="row">{{ entry.size_name.value | escape }}</th>
+                                          <td>{{ entry.volume.value | escape }}</td>
+                                          <td>{{ entry.serves.value | escape }}</td>
+                                          <td>{{ entry.best_for.value | escape | newline_to_br }}</td>
+                                          <td>{{ entry.included.value | escape | newline_to_br }}</td>
+                                        </tr>
+                                      {%- endfor -%}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              {%- when 'faqs' -%}
+                                {%- for faq in acc_faqs -%}
+                                  <div class="nw-faq">
+                                    <p class="nw-faq__question">{{ faq.question.value | escape }}</p>
+                                    <p class="nw-faq__answer">{{ faq.answer.value | escape | newline_to_br }}</p>
+                                  </div>
+                                {%- endfor -%}
+                            {%- endcase -%}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endif -%}
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -2147,6 +2274,32 @@
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
+      ]
+    },
+    {
+      "type": "nw_features",
+      "name": "NW Features",
+      "limit": 1
+    },
+    {
+      "type": "nw_accordion",
+      "name": "NW Accordion",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+        {
+          "type": "select",
+          "id": "content",
+          "label": "Show",
+          "options": [
+            { "value": "included", "label": "What's included (Included items)" },
+            { "value": "specifications", "label": "Specifications" },
+            { "value": "materials", "label": "Materials" },
+            { "value": "size_guide", "label": "Size guide" },
+            { "value": "faqs", "label": "FAQs" }
+          ],
+          "default": "specifications"
+        },
+        { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false }
       ]
     }
   ],
