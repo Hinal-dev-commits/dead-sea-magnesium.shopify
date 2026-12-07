@@ -107,17 +107,6 @@
         "padding_bottom": 12
       }
     },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "heading": "Disclosures",
-        "heading_size": "h2",
-        "open_by_default": false,
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -135,30 +124,10 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
-    },
-    "nw_metafield_practice_ihEkDN": {
-      "type": "nw-metafield-practice",
-      "name": "NW Metafield Practice",
-      "settings": {
-        "product": "",
-        "heading": "Metafield Practice",
-        "subtitle": "<p>One card for each metafield type.</p>"
-      }
-    },
-    "nw_collection_practice_bfbLPf": {
-      "type": "nw-collection-practice",
-      "name": "NW Collection Practice",
-      "settings": {
-        "collection": "best-sellers",
-        "heading": "Collection Metafield Practice"
-      }
     }
   },
   "order": [
     "main",
-    "disclosures",
-    "related-products",
-    "nw_metafield_practice_ihEkDN",
-    "nw_collection_practice_bfbLPf"
+    "related-products"
   ]
 }
