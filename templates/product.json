@@ -12,10 +12,19 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "text_LH7MNc": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block{{ product.metafields.custom.features | metafield_text: field: 'text' }}",
+            "text_style": "body"
+          }
+        },
         "vendor": {
           "type": "text",
+          "disabled": true,
           "settings": {
-            "text": "{{ product.vendor }}",
+            "text": "{{ product.metafields.custom.faqs | metafield_text: field: 'question' }}",
             "text_style": "uppercase"
           }
         },
@@ -58,6 +67,7 @@
         }
       },
       "block_order": [
+        "text_LH7MNc",
         "vendor",
         "title",
         "price",
