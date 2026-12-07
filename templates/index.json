@@ -742,6 +742,7 @@
     },
     "nw_metafield_practice_mBkpKN": {
       "type": "nw-metafield-practice",
+      "disabled": true,
       "name": "NW Metafield Practice",
       "settings": {
         "product": "ceramic-coffee-mug",
@@ -751,6 +752,7 @@
     },
     "nw_variant_practice_BkGPJz": {
       "type": "nw-variant-practice",
+      "disabled": true,
       "name": "NW Variant Practice",
       "settings": {
         "product": "pour-over-starter-kit",
@@ -760,6 +762,7 @@
     },
     "nw_ingredients_test_EMF3BH": {
       "type": "nw-ingredients-test",
+      "disabled": true,
       "name": "NW Ingredients (test)",
       "settings": {
         "heading": "What's inside",
