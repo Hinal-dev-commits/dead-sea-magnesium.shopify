@@ -59,6 +59,18 @@
           "type": "description",
           "settings": {}
         },
+        "nw_features_tNtKKQ": {
+          "type": "nw_features",
+          "settings": {}
+        },
+        "nw_accordion_4mKAAP": {
+          "type": "nw_accordion",
+          "settings": {
+            "heading": "Details",
+            "content": "faqs",
+            "open_by_default": true
+          }
+        },
         "share": {
           "type": "share",
           "settings": {
@@ -75,6 +87,8 @@
         "quantity_selector",
         "buy_buttons",
         "description",
+        "nw_features_tNtKKQ",
+        "nw_accordion_4mKAAP",
         "share"
       ],
       "settings": {
