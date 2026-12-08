@@ -12,19 +12,10 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "text_LH7MNc": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Text block{{ product.metafields.custom.features | metafield_text: field: 'text' }}",
-            "text_style": "body"
-          }
-        },
         "vendor": {
           "type": "text",
-          "disabled": true,
           "settings": {
-            "text": "{{ product.metafields.custom.faqs | metafield_text: field: 'question' }}",
+            "text": "{{ product.vendor }}",
             "text_style": "uppercase"
           }
         },
@@ -36,16 +27,16 @@
           "type": "price",
           "settings": {}
         },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "variant_picker_MC7HCG": {
+        "variant_picker": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
             "swatch_shape": "circle"
           }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -59,18 +50,6 @@
           "type": "description",
           "settings": {}
         },
-        "nw_features_tNtKKQ": {
-          "type": "nw_features",
-          "settings": {}
-        },
-        "nw_accordion_4mKAAP": {
-          "type": "nw_accordion",
-          "settings": {
-            "heading": "Details",
-            "content": "faqs",
-            "open_by_default": true
-          }
-        },
         "share": {
           "type": "share",
           "settings": {
@@ -79,16 +58,13 @@
         }
       },
       "block_order": [
-        "text_LH7MNc",
         "vendor",
         "title",
         "price",
+        "variant_picker",
         "quantity_selector",
-        "variant_picker_MC7HCG",
         "buy_buttons",
         "description",
-        "nw_features_tNtKKQ",
-        "nw_accordion_4mKAAP",
         "share"
       ],
       "settings": {
@@ -105,6 +81,17 @@
         "enable_video_looping": false,
         "padding_top": 36,
         "padding_bottom": 12
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 0
       }
     },
     "related-products": {
@@ -124,10 +111,30 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "nw_metafield_practice_ihEkDN": {
+      "type": "nw-metafield-practice",
+      "name": "NW Metafield Practice",
+      "settings": {
+        "product": "",
+        "heading": "Metafield Practice",
+        "subtitle": "<p>One card for each metafield type.</p>"
+      }
+    },
+    "nw_collection_practice_bfbLPf": {
+      "type": "nw-collection-practice",
+      "name": "NW Collection Practice",
+      "settings": {
+        "collection": "best-sellers",
+        "heading": "Collection Metafield Practice"
+      }
     }
   },
   "order": [
     "main",
-    "related-products"
+    "disclosures",
+    "related-products",
+    "nw_metafield_practice_ihEkDN",
+    "nw_collection_practice_bfbLPf"
   ]
 }

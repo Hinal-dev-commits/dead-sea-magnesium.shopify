@@ -740,74 +740,48 @@
         "padding_bottom_mobile": 48
       }
     },
-    "featured_product_g8MmTr": {
-      "type": "featured-product",
-      "blocks": {
-        "text_UEK4qB": {
-          "type": "text",
-          "settings": {
-            "text": "{{ section.settings.product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
-        "title_ynQCdg": {
-          "type": "title",
-          "settings": {
-            "heading_size": "h1"
-          }
-        },
-        "price_yjzaki": {
-          "type": "price",
-          "settings": {}
-        },
-        "variant_picker_KqMLqr": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
-          }
-        },
-        "quantity_selector_ydAyzq": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons_kXEREb": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "share_VrRtjk": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
-          }
-        }
-      },
-      "block_order": [
-        "text_UEK4qB",
-        "title_ynQCdg",
-        "price_yjzaki",
-        "variant_picker_KqMLqr",
-        "quantity_selector_ydAyzq",
-        "buy_buttons_kXEREb",
-        "share_VrRtjk"
-      ],
-      "name": "t:sections.featured-product.presets.name",
+    "nw_metafield_practice_mBkpKN": {
+      "type": "nw-metafield-practice",
+      "name": "NW Metafield Practice",
       "settings": {
-        "product": "dead-sea-magnesium",
-        "color_scheme": "",
-        "secondary_background": false,
-        "media_size": "medium",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "media_position": "left",
-        "image_zoom": "lightbox",
-        "hide_variants": false,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "product": "ceramic-coffee-mug",
+        "heading": "Metafield Practice",
+        "subtitle": "<p>One card for each metafield type.</p>"
+      }
+    },
+    "nw_variant_practice_BkGPJz": {
+      "type": "nw-variant-practice",
+      "name": "NW Variant Practice",
+      "settings": {
+        "product": "pour-over-starter-kit",
+        "heading": "Variant Metafield Practice",
+        "subtitle": "<p>One card for each variant of the product.</p>"
+      }
+    },
+    "nw_ingredients_test_EMF3BH": {
+      "type": "nw-ingredients-test",
+      "name": "NW Ingredients (test)",
+      "settings": {
+        "heading": "What's inside",
+        "heading_color": "#000000",
+        "ingredients": [
+          "magnesium",
+          "glycine",
+          "dead-sea-salt"
+        ],
+        "card_bg": "#f4f8f8",
+        "name_color": "#000000",
+        "description_color": "#000000",
+        "benefit_color": "#1d7879",
+        "benefit_bg": "#ffffff",
+        "link_color": "#1d7879",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     }
   },
@@ -822,6 +796,8 @@
     "nw_compare_cWL6Wf",
     "nw_testimonials_HriNpX",
     "nw_faq_media_meMR7X",
-    "featured_product_g8MmTr"
+    "nw_metafield_practice_mBkpKN",
+    "nw_variant_practice_BkGPJz",
+    "nw_ingredients_test_EMF3BH"
   ]
 }
