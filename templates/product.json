@@ -36,16 +36,16 @@
           "type": "price",
           "settings": {}
         },
-        "variant_picker": {
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "variant_picker_MC7HCG": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
             "swatch_shape": "circle"
           }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -83,8 +83,8 @@
         "vendor",
         "title",
         "price",
-        "variant_picker",
         "quantity_selector",
+        "variant_picker_MC7HCG",
         "buy_buttons",
         "description",
         "nw_features_tNtKKQ",
