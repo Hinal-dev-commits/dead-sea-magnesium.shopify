@@ -91,6 +91,7 @@
         "nw_accordion_4mKAAP",
         "share"
       ],
+      "disabled": true,
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
@@ -109,6 +110,7 @@
     },
     "related-products": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "heading": "You may also like",
         "heading_size": "h2",
@@ -124,10 +126,81 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "featured_product_MfDYQa": {
+      "type": "featured-product",
+      "blocks": {
+        "text_qxVrjk": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_BeF8QF": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_APE37J": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_WyDdWc": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_i3BgAm": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_jerJBW": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_8dLJRw": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_qxVrjk",
+        "title_BeF8QF",
+        "price_APE37J",
+        "variant_picker_WyDdWc",
+        "quantity_selector_i3BgAm",
+        "buy_buttons_jerJBW",
+        "share_8dLJRw"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "dead-sea-magnesium",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
     "main",
-    "related-products"
+    "related-products",
+    "featured_product_MfDYQa"
   ]
 }
