@@ -123,13 +123,13 @@
 }
 
 /* Neutralise theme (Dawn) wrappers we reuse */
-.nw-product .product__media-wrapper,
+/* .nw-product .product__media-wrapper,
 .nw-product .product__info-wrapper {
     width: 100%;
     max-width: none;
     margin: 0;
     padding: 0;
-}
+} */
 
 .nw-product .product__info-container {
     display: flex;
@@ -151,11 +151,16 @@
     border-radius: 12px;
 }
 
-.nw-product .thumbnail-list {
+/* .nw-product .thumbnail-list {
     gap: 10px;
-}
+} */
 
-.nw-product .thumbnail {
+/* .nw-product .thumbnail {
+    border-radius: 5px;
+    overflow: hidden;
+} */
+
+.nw-product .product__media-wrapper .thumbnail {
     border-radius: 5px;
     overflow: hidden;
 }
@@ -485,7 +490,7 @@
 }
 
 .nw-plan__gift-title {
-    font-weight: 600;
+    /* font-weight: 600; */
     font-size: 12px;
     line-height: 14px;
     color: var(--nw-product-gift-text);
@@ -576,7 +581,7 @@
 }
 
 .nw-product__buy.loading>span:not(.loading__spinner) {
-    visibility: hidden;
+    visibility: visible;
 }
 
 .nw-purchase__dispatch {
@@ -676,6 +681,17 @@
     gap: 10px;
 }
 
-.nw-plan__tag{
+.nw-plan__tag {
     justify-content: center;
+}
+
+/* Gallery: stop Dawn's grid__item 50% cap (only :first-child escaped it) */
+.nw-product .product__media-list .product__media-item {
+    max-width: 100%;
+}
+
+@media (min-width: 750px) {
+    .nw-product .product__media-list .product__media-item {
+        width: 100%;
+    }
 }

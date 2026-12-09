@@ -20,6 +20,8 @@
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+  {{ 'component-loading-spinner.css' | asset_url | stylesheet_tag }}
   {{ 'nw-featured-product.css' | asset_url | stylesheet_tag }}
   {%- render 'nw-section-style' -%}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
@@ -1845,7 +1847,7 @@
         { "type": "image_picker", "id": "gift_image_2", "label": "Gift 2 image" },
         { "type": "inline_richtext", "id": "gift_title_2", "label": "Gift 2 title", "default": "MONTH 3|Shilajit" },
         { "type": "image_picker", "id": "gift_image_3", "label": "Gift 3 image" },
-        { "type": "text", "id": "gift_title_3", "label": "Gift 3 title", "default": "MONTH 4|Magnesium" },
+        { "type": "inline_richtext", "id": "gift_title_3", "label": "Gift 3 title", "default": "MONTH 4|Magnesium" },
         { "type": "header", "content": "Buy button" },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Buy now" },
         {
@@ -2078,8 +2080,8 @@
       "id": "gallery_layout",
       "label": "Gallery layout (desktop)",
       "options": [
-        { "value": "stacked", "label": "Stacked" },
-        { "value": "2_columns", "label": "2 columns" },
+        //{ "value": "stacked", "label": "Stacked" },
+        //{ "value": "2_columns", "label": "2 columns" },
         { "value": "thumbnail", "label": "Thumbnails" },
         { "value": "thumbnail_slider", "label": "Thumbnail carousel" }
       ],
