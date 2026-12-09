@@ -11,8 +11,56 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "blocks": {
+        "title_ebDiGE": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_HG9znm": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_yrfzrR": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "buy_buttons_GGFdJe": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_physical_stores": true
+          }
+        }
+      },
+      "block_order": [
+        "title_ebDiGE",
+        "price_HG9znm",
+        "variant_picker_yrfzrR",
+        "buy_buttons_GGFdJe"
+      ],
+      "settings": {
+        "product": "trimpod-3-0-the-ultimate-shaver-for-men",
+        "enable_sticky_info": true,
+        "color_scheme": "",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
