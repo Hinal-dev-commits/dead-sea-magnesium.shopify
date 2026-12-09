@@ -20,6 +20,8 @@
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {{ 'nw-featured-product.css' | asset_url | stylesheet_tag }}
+  {%- render 'nw-section-style' -%}
   {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
   {% unless section.settings.product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -27,23 +29,57 @@
     {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
   {% endunless %}
 
-  {%- style -%}
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-    }
-
-    @media screen and (min-width: 750px) {
+  {% comment %}
+    {%- style -%}
       .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
       }
+
+      @media screen and (min-width: 750px) {
+        .section-{{ section.id }}-padding {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+    {%- endstyle -%}
+  {% endcomment %}
+
+  {%- assign s = section.settings -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} .nw-product {
+      --nw-product-star: {{ s.star_color }};
+      --nw-product-review-text: {{ s.review_text_color }};
+      --nw-product-review-bg: {{ s.review_bg_color }};
+      --nw-product-heading: {{ s.heading_color }};
+      --nw-product-subtitle: {{ s.subtitle_color }};
+      --nw-product-trust-title: {{ s.trust_title_color }};
+      --nw-product-trust-text: {{ s.trust_text_color }};
+      --nw-product-spec-text: {{ s.spec_text_color }};
+      --nw-product-spec-icon: {{ s.spec_icon_color }};
+      --nw-product-accent: {{ s.accent_color }};
+      --nw-product-tag-bg: {{ s.tag_bg_color }};
+      --nw-product-tag-text: {{ s.tag_text_color }};
+      --nw-product-tag-active-text: {{ s.tag_active_text_color }};
+      --nw-product-plan-label: {{ s.plan_label_color }};
+      --nw-product-plan-price: {{ s.plan_price_color }};
+      --nw-product-plan-old-price: {{ s.plan_old_price_color }};
+      --nw-product-benefit: {{ s.benefit_color }};
+      --nw-product-gifts-title: {{ s.gifts_title_color }};
+      --nw-product-gift-text: {{ s.gift_text_color }};
+      --nw-product-btn-bg: {{ s.button_bg_color }};
+      --nw-product-btn-text: {{ s.button_text_color }};
+      --nw-product-dispatch: {{ s.dispatch_color }};
+      --nw-product-faq-bg: {{ s.faq_bg_color }};
+      --nw-product-faq-border: {{ s.faq_border_color }};
+      --nw-product-faq-title: {{ s.faq_title_color }};
+      --nw-product-faq-text: {{ s.faq_text_color }};
     }
   {%- endstyle -%}
-
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'nw-featured-product.js' | asset_url }}" defer="defer"></script>
 
   {% comment %} TODO: assign `product.selected_or_first_available_variant` to variable and replace usage to reduce verbosity {% endcomment %}
 
@@ -71,406 +107,769 @@
   {%- unless placeholder -%}
     <product-component view-event-payload="{{ product | standard_event_data: 'view' | escape }}">
   {%- endunless -%}
-  <section class="color-{{ section.settings.color_scheme }} {% if section.settings.secondary_background %}background-secondary{% else %}gradient{% endif %}">
-    <div class="page-width section-{{ section.id }}-padding{% if section.settings.secondary_background %} isolate{% endif %}">
-      <div class="featured-product product product--{{ section.settings.media_size }} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {% if product.media.size > 0 or section.settings.product == blank %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
-        <div class="grid__item product__media-wrapper">
-          {%- unless placeholder -%}
-            {% render 'product-media-gallery', product: product, variant_images: variant_images, limit: 1 %}
-          {%- else -%}
-            <div class="product__media-item">
-              <div
-                class="product-media-container global-media-settings gradient{% if section.settings.constrain_to_viewport %} constrain-height{% endif %}"
-                style="--ratio: 1.0; --preview-ratio: 1.0;"
-              >
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-              </div>
+  <section class="nw nw-section nw-product color-{{ section.settings.color_scheme }} {% if section.settings.secondary_background %}background-secondary{% else %}gradient{% endif %}">
+    <div class="page-width nw-container section-{{ section.id }}-padding{% if section.settings.secondary_background %} isolate{% endif %}">
+      <div class="featured-product product product--{{ section.settings.media_size }} gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }}{% if section.settings.secondary_background == false %} isolate{% endif %}{% unless product.media.size > 0 or section.settings.product == blank %} product--no-media{% endunless %}">
+        <div class="nw-product__header">
+          {%- if section.settings.star_count > 0 or section.settings.review_text != blank -%}
+            <div class="nw-product__rating">
+              {%- if section.settings.star_count > 0 -%}
+                <div class="nw-product__stars" role="img" aria-label="{{ section.settings.star_count }} out of 5 stars">
+                  {%- for i in (1..section.settings.star_count) -%}
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                      class="nw-product__star"
+                      style="color: var(--nw-product-star, #D7A718);"
+                    >
+                      <path d="M8 .8l2.2 4.7 5.1 .6-3.8 3.5 1 5.1L8 12.1l-4.5 2.6 1-5.1L.7 6.1l5.1-.6z" fill="currentColor"/>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              {%- if section.settings.review_text != blank -%}
+                <p class="nw-product__review">{{ section.settings.review_text }}</p>
+              {%- endif -%}
             </div>
-          {%- endunless -%}
+          {%- endif -%}
+          {%- render 'nw-section-header',
+            heading: section.settings.heading,
+            heading_tag: section.settings.heading_tag,
+            text: section.settings.subtitle
+          -%}
         </div>
-        <div class="product__info-wrapper grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          <section
-            id="ProductInfo-{{ section.id }}"
-            class="product__info-container"
-            data-section="{{ section.id }}"
-            data-url="{{ product.url }}"
-          >
-            {%- assign product_form_id = 'product-form-' | append: section.id -%}
-
-            {%- for block in section.blocks -%}
-              {%- case block.type -%}
-                {%- when '@app' -%}
-                  {% render block %}
-                {%- when 'text' -%}
-                  <p
-                    class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {{- block.settings.text -}}
-                  </p>
-                {%- when 'title' -%}
-                  <h2 class="product__title {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
-                    {%- unless placeholder -%}
-                      {{ product.title | escape }}
-                    {%- else -%}
-                      {{ 'onboarding.product_title' | t }}
-                    {%- endunless -%}
-                  </h2>
-                {%- when 'price' -%}
-                  <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-                    {%- render 'price',
-                      product: product,
-                      placeholder: placeholder,
-                      use_variant: true,
-                      show_badges: true,
-                      price_class: 'price--large'
-                    -%}
-                  </div>
-                  {%- if product.quantity_price_breaks_configured? -%}
-                    <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
-                      <span>{{ 'products.product.volume_pricing.note' | t }}</span>
-                    </div>
-                  {%- endif -%}
-                  {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                    <div class="product__tax caption rte">
-                      {%- if cart.duties_included and cart.taxes_included -%}
-                        {{ 'products.product.duties_and_taxes_included' | t }}
-                      {%- elsif cart.taxes_included -%}
-                        {{ 'products.product.taxes_included' | t }}
-                      {%- elsif cart.duties_included -%}
-                        {{ 'products.product.duties_included' | t }}
-                      {%- endif -%}
-                      {%- if shop.shipping_policy.body != blank -%}
-                        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                      {%- endif -%}
-                    </div>
-                  {%- endif -%}
-                  {%- unless placeholder -%}
-                    <div {{ block.shopify_attributes }}>
-                      {%- form 'product', product -%}
-                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                        {{ form | payment_terms }}
-                      {%- endform -%}
-                    </div>
-                  {%- endunless -%}
-                {%- when 'sku' -%}
-                  <p
-                    class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
-                    id="Sku-{{ section.id }}"
-                    role="status"
-                    {{ block.shopify_attributes }}
-                  >
-                    <span class="visually-hidden">{{ 'products.product.sku' | t }}:</span>
-                    {{- product.selected_or_first_available_variant.sku -}}
-                  </p>
-                {%- when 'quantity_selector' -%}
+        <div class="nw-product__inner">
+          <div class="nw-product__media-col">
+            <div class="product__media-wrapper">
+              {%- unless placeholder -%}
+                {% render 'product-media-gallery', product: product, variant_images: variant_images %}
+              {%- else -%}
+                <div class="product__media-item">
                   <div
-                    id="Quantity-Form-{{ section.id }}"
-                    class="product-form__input product-form__quantity{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}"
-                    {{ block.shopify_attributes }}
+                    class="product-media-container global-media-settings gradient{% if section.settings.constrain_to_viewport %} constrain-height{% endif %}"
+                    style="--ratio: 1.0; --preview-ratio: 1.0;"
                   >
-                    {%- assign cart_qty = cart
-                      | item_count_for_variant: product.selected_or_first_available_variant.id
-                    -%}
-                    <span class="visually-hidden" id="quantity-label-{{ section.id }}">
-                      {%- if cart_qty > 0 -%}
-                        {{- 'products.product.quantity.in_cart_aria_label' | t: quantity: cart_qty -}}
-                      {%- else -%}
-                        {{- 'products.product.quantity.label' | t -}}
+                    {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                </div>
+              {%- endunless -%}
+            </div>
+            {%- assign trust_items = product.metafields.custom.features.value -%}
+            {%- if trust_items != blank -%}
+              <ul class="nw-trust">
+                {%- for item in trust_items -%}
+                  {%- assign trust_icon = item.icon.value | default: item.image.value -%}
+                  {%- assign trust_title = item.title.value | default: item.text.value -%}
+                  <li class="nw-trust__item">
+                    {%- if trust_icon != blank -%}
+                      <span class="nw-trust__icon">
+                        {{-
+                          trust_icon
+                          | image_url: width: 64
+                          | image_tag: width: 32, height: 32, alt: '', loading: 'lazy'
+                        -}}
+                      </span>
+                    {%- endif -%}
+                    <span class="nw-trust__text">
+                      <span class="nw-trust__title">{{ trust_title }}</span>
+                      {%- if item.description.value != blank -%}
+                        <span class="nw-trust__sub">{{ item.description.value }}</span>
                       {%- endif -%}
                     </span>
-                    <label
-                      class="quantity__label form__label"
-                      for="Quantity-{{ section.id }}"
-                      aria-labelledby="quantity-label-{{ section.id }}"
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          <div class="product__info-wrapper nw-product__info-col{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            <section
+              id="ProductInfo-{{ section.id }}"
+              class="product__info-container"
+              data-section="{{ section.id }}"
+              data-url="{{ product.url }}"
+            >
+              {%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {% render block %}
+                  {%- when 'text' -%}
+                    <p
+                      class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
+                      {{ block.shopify_attributes }}
                     >
-                      <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
-                      <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
-                        {%- render 'loading-spinner' -%}
-                        <span
-                          >(
-                          {{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}}
-                          )</span
-                        >
-                      </span>
-                    </label>
-                    <div class="price-per-item__container">
-                      <quantity-input class="quantity">
-                        <button class="quantity__button" name="minus" type="button">
-                          <span class="visually-hidden">
-                            {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
-                          </span>
-                          <span class="svg-wrapper">
-                            {{- 'icon-minus.svg' | inline_asset_content -}}
-                          </span>
-                        </button>
-                        <input
-                          class="quantity__input"
-                          type="number"
-                          name="quantity"
-                          id="Quantity-{{ section.id }}"
-                          data-cart-quantity="{{ cart_qty }}"
-                          data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
-                          min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
-                          {% if product.selected_or_first_available_variant.quantity_rule.max != null %}
-                            data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
-                            max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
-                          {% endif %}
-                          step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
-                          value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
-                          form="{{ product_form_id }}"
-                        >
-                        <button class="quantity__button" name="plus" type="button">
-                          <span class="visually-hidden">
-                            {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
-                          </span>
-                          <span class="svg-wrapper">
-                            {{- 'icon-plus.svg' | inline_asset_content -}}
-                          </span>
-                        </button>
-                      </quantity-input>
-                      {%- liquid
-                        assign volume_pricing_array = product.selected_or_first_available_variant.quantity_price_breaks | sort: 'quantity' | reverse
-                        assign current_qty_for_volume_pricing = cart_qty | plus: product.selected_or_first_available_variant.quantity_rule.min
-                        if cart_qty > 0
-                          assign current_qty_for_volume_pricing = cart_qty | plus: product.selected_or_first_available_variant.quantity_rule.increment
-                        endif
+                      {{- block.settings.text -}}
+                    </p>
+                  {%- when 'title' -%}
+                    <h2 class="product__title {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                      {%- unless placeholder -%}
+                        {{ product.title | escape }}
+                      {%- else -%}
+                        {{ 'onboarding.product_title' | t }}
+                      {%- endunless -%}
+                    </h2>
+                  {%- when 'price' -%}
+                    <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                      {%- render 'price',
+                        product: product,
+                        placeholder: placeholder,
+                        use_variant: true,
+                        show_badges: true,
+                        price_class: 'price--large'
                       -%}
-                      {%- if product.quantity_price_breaks_configured? -%}
-                        <price-per-item
-                          id="Price-Per-Item-{{ section.id }}"
-                          data-section-id="{{ section.id }}"
-                          data-variant-id="{{ product.selected_or_first_available_variant.id }}"
-                        >
-                          {%- if product.selected_or_first_available_variant.quantity_price_breaks.size > 0 -%}
-                            {%- assign variant_price_compare = product.selected_or_first_available_variant.compare_at_price -%}
-                            <div class="price-per-item">
-                              {%- if variant_price_compare -%}
-                                <dl class="price-per-item--current">
-                                  <dt class="visually-hidden">
-                                    {{ 'products.product.price.regular_price' | t }}
-                                  </dt>
-                                  <dd>
-                                    <s class="variant-item__old-price">
-                                      {{ variant_price_compare | money_with_currency }}
-                                    </s>
-                                  </dd>
-                                </dl>
-                              {%- endif -%}
-                              {%- if current_qty_for_volume_pricing < volume_pricing_array.last.minimum_quantity -%}
-                                {%- assign variant_price = product.selected_or_first_available_variant.price
-                                  | money_with_currency
-                                -%}
-                                <span class="price-per-item--current">
-                                  {{- 'products.product.volume_pricing.price_at_each_html' | t: price: variant_price -}}
-                                </span>
-                              {%- else -%}
-                                {%- for price_break in volume_pricing_array -%}
-                                  {%- if current_qty_for_volume_pricing >= price_break.minimum_quantity -%}
-                                    {%- assign price_break_price = price_break.price | money_with_currency -%}
-                                    <span class="price-per-item--current">
-                                      {{-
-                                        'products.product.volume_pricing.price_at_each_html'
-                                        | t: price: price_break_price
-                                      -}}
-                                    </span>
-                                    {%- break -%}
-                                  {%- endif -%}
-                                {%- endfor -%}
-                              {%- endif -%}
-                            </div>
-                          {%- else -%}
-                            {%- assign variant_price = product.selected_or_first_available_variant.price
-                              | money_with_currency
-                            -%}
-                            {%- assign variant_price_compare = product.selected_or_first_available_variant.compare_at_price -%}
-                            <div class="price-per-item">
-                              {%- if variant_price_compare -%}
-                                <dl class="price-per-item--current">
-                                  <dt class="visually-hidden">
-                                    {{ 'products.product.price.regular_price' | t }}
-                                  </dt>
-                                  <dd>
-                                    <s class="variant-item__old-price">
-                                      {{ variant_price_compare | money_with_currency }}
-                                    </s>
-                                  </dd>
-                                  <dt class="visually-hidden">
-                                    {{ 'products.product.price.sale_price' | t }}
-                                  </dt>
-                                  <dd>
-                                    <span class="price-per-item--current">
-                                      {{-
-                                        'products.product.volume_pricing.price_at_each_html'
-                                        | t: price: variant_price
-                                      -}}
-                                    </span>
-                                  </dd>
-                                </dl>
-                              {%- else -%}
-                                <span class="price-per-item--current">
-                                  {{- 'products.product.volume_pricing.price_at_each_html' | t: price: variant_price -}}
-                                </span>
-                              {%- endif -%}
-                            </div>
-                          {%- endif -%}
-                        </price-per-item>
-                      {%- endif -%}
-                    </div>
-                    <div class="quantity__rules caption" id="Quantity-Rules-{{ section.id }}">
-                      {%- if product.selected_or_first_available_variant.quantity_rule.increment > 1 -%}
-                        <span class="divider">
-                          {{-
-                            'products.product.quantity.multiples_of'
-                            | t: quantity: product.selected_or_first_available_variant.quantity_rule.increment
-                          -}}
-                        </span>
-                      {%- endif -%}
-                      {%- if product.selected_or_first_available_variant.quantity_rule.min > 1 -%}
-                        <span class="divider">
-                          {{-
-                            'products.product.quantity.minimum_of'
-                            | t: quantity: product.selected_or_first_available_variant.quantity_rule.min
-                          -}}
-                        </span>
-                      {%- endif -%}
-                      {%- if product.selected_or_first_available_variant.quantity_rule.max != null -%}
-                        <span class="divider">
-                          {{-
-                            'products.product.quantity.maximum_of'
-                            | t: quantity: product.selected_or_first_available_variant.quantity_rule.max
-                          -}}
-                        </span>
-                      {%- endif -%}
                     </div>
                     {%- if product.quantity_price_breaks_configured? -%}
-                      <volume-pricing class="parent-display" id="Volume-{{ section.id }}">
-                        {%- if product.selected_or_first_available_variant.quantity_price_breaks.size > 0 -%}
-                          <span class="caption-large">{{ 'products.product.volume_pricing.title' | t }}</span>
-                          <ul class="list-unstyled">
-                            <li>
-                              <span>{{ product.selected_or_first_available_variant.quantity_rule.min }}+</span>
-                              {%- assign price = product.selected_or_first_available_variant.price
+                      <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
+                        <span>{{ 'products.product.volume_pricing.note' | t }}</span>
+                      </div>
+                    {%- endif -%}
+                    {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
+                      <div class="product__tax caption rte">
+                        {%- if cart.duties_included and cart.taxes_included -%}
+                          {{ 'products.product.duties_and_taxes_included' | t }}
+                        {%- elsif cart.taxes_included -%}
+                          {{ 'products.product.taxes_included' | t }}
+                        {%- elsif cart.duties_included -%}
+                          {{ 'products.product.duties_included' | t }}
+                        {%- endif -%}
+                        {%- if shop.shipping_policy.body != blank -%}
+                          {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                    {%- unless placeholder -%}
+                      <div {{ block.shopify_attributes }}>
+                        {%- form 'product', product -%}
+                          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                          {{ form | payment_terms }}
+                        {%- endform -%}
+                      </div>
+                    {%- endunless -%}
+                  {%- when 'sku' -%}
+                    <p
+                      class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
+                      id="Sku-{{ section.id }}"
+                      role="status"
+                      {{ block.shopify_attributes }}
+                    >
+                      <span class="visually-hidden">{{ 'products.product.sku' | t }}:</span>
+                      {{- product.selected_or_first_available_variant.sku -}}
+                    </p>
+                  {%- when 'quantity_selector' -%}
+                    <div
+                      id="Quantity-Form-{{ section.id }}"
+                      class="product-form__input product-form__quantity{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- assign cart_qty = cart
+                        | item_count_for_variant: product.selected_or_first_available_variant.id
+                      -%}
+                      <span class="visually-hidden" id="quantity-label-{{ section.id }}">
+                        {%- if cart_qty > 0 -%}
+                          {{- 'products.product.quantity.in_cart_aria_label' | t: quantity: cart_qty -}}
+                        {%- else -%}
+                          {{- 'products.product.quantity.label' | t -}}
+                        {%- endif -%}
+                      </span>
+                      <label
+                        class="quantity__label form__label"
+                        for="Quantity-{{ section.id }}"
+                        aria-labelledby="quantity-label-{{ section.id }}"
+                      >
+                        <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
+                        <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
+                          {%- render 'loading-spinner' -%}
+                          <span
+                            >(
+                            {{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}}
+                            )</span
+                          >
+                        </span>
+                      </label>
+                      <div class="price-per-item__container">
+                        <quantity-input class="quantity">
+                          <button class="quantity__button" name="minus" type="button">
+                            <span class="visually-hidden">
+                              {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+                            </span>
+                            <span class="svg-wrapper">
+                              {{- 'icon-minus.svg' | inline_asset_content -}}
+                            </span>
+                          </button>
+                          <input
+                            class="quantity__input"
+                            type="number"
+                            name="quantity"
+                            id="Quantity-{{ section.id }}"
+                            data-cart-quantity="{{ cart_qty }}"
+                            data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                            min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                            {% if product.selected_or_first_available_variant.quantity_rule.max != null %}
+                              data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                              max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                            {% endif %}
+                            step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+                            value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                            form="{{ product_form_id }}"
+                          >
+                          <button class="quantity__button" name="plus" type="button">
+                            <span class="visually-hidden">
+                              {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+                            </span>
+                            <span class="svg-wrapper">
+                              {{- 'icon-plus.svg' | inline_asset_content -}}
+                            </span>
+                          </button>
+                        </quantity-input>
+                        {%- liquid
+                          assign volume_pricing_array = product.selected_or_first_available_variant.quantity_price_breaks | sort: 'quantity' | reverse
+                          assign current_qty_for_volume_pricing = cart_qty | plus: product.selected_or_first_available_variant.quantity_rule.min
+                          if cart_qty > 0
+                            assign current_qty_for_volume_pricing = cart_qty | plus: product.selected_or_first_available_variant.quantity_rule.increment
+                          endif
+                        -%}
+                        {%- if product.quantity_price_breaks_configured? -%}
+                          <price-per-item
+                            id="Price-Per-Item-{{ section.id }}"
+                            data-section-id="{{ section.id }}"
+                            data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                          >
+                            {%- if product.selected_or_first_available_variant.quantity_price_breaks.size > 0 -%}
+                              {%- assign variant_price_compare = product.selected_or_first_available_variant.compare_at_price -%}
+                              <div class="price-per-item">
+                                {%- if variant_price_compare -%}
+                                  <dl class="price-per-item--current">
+                                    <dt class="visually-hidden">
+                                      {{ 'products.product.price.regular_price' | t }}
+                                    </dt>
+                                    <dd>
+                                      <s class="variant-item__old-price">
+                                        {{ variant_price_compare | money_with_currency }}
+                                      </s>
+                                    </dd>
+                                  </dl>
+                                {%- endif -%}
+                                {%- if current_qty_for_volume_pricing < volume_pricing_array.last.minimum_quantity -%}
+                                  {%- assign variant_price = product.selected_or_first_available_variant.price
+                                    | money_with_currency
+                                  -%}
+                                  <span class="price-per-item--current">
+                                    {{-
+                                      'products.product.volume_pricing.price_at_each_html'
+                                      | t: price: variant_price
+                                    -}}
+                                  </span>
+                                {%- else -%}
+                                  {%- for price_break in volume_pricing_array -%}
+                                    {%- if current_qty_for_volume_pricing >= price_break.minimum_quantity -%}
+                                      {%- assign price_break_price = price_break.price | money_with_currency -%}
+                                      <span class="price-per-item--current">
+                                        {{-
+                                          'products.product.volume_pricing.price_at_each_html'
+                                          | t: price: price_break_price
+                                        -}}
+                                      </span>
+                                      {%- break -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                {%- endif -%}
+                              </div>
+                            {%- else -%}
+                              {%- assign variant_price = product.selected_or_first_available_variant.price
                                 | money_with_currency
                               -%}
-                              <span data-text="{{ 'products.product.volume_pricing.price_at_each_html' | t: price: variant_price }}">
-                                {{ 'sections.quick_order_list.each' | t: money: price -}}
-                              </span>
-                            </li>
-                            {%- for price_break in product.selected_or_first_available_variant.quantity_price_breaks -%}
-                              {%- assign price_break_price = price_break.price | money_with_currency -%}
-                              <li class="{%- if forloop.index >= 3 -%}show-more-item hidden{%- endif -%}">
-                                <span>
-                                  {{- price_break.minimum_quantity -}}
-                                  <span aria-hidden="true">+</span></span
-                                >
-                                {%- assign price = price_break.price | money_with_currency -%}
-                                <span data-text="{{ 'products.product.volume_pricing.price_at_each_html' | t: price: price_break_price }}">
+                              {%- assign variant_price_compare = product.selected_or_first_available_variant.compare_at_price -%}
+                              <div class="price-per-item">
+                                {%- if variant_price_compare -%}
+                                  <dl class="price-per-item--current">
+                                    <dt class="visually-hidden">
+                                      {{ 'products.product.price.regular_price' | t }}
+                                    </dt>
+                                    <dd>
+                                      <s class="variant-item__old-price">
+                                        {{ variant_price_compare | money_with_currency }}
+                                      </s>
+                                    </dd>
+                                    <dt class="visually-hidden">
+                                      {{ 'products.product.price.sale_price' | t }}
+                                    </dt>
+                                    <dd>
+                                      <span class="price-per-item--current">
+                                        {{-
+                                          'products.product.volume_pricing.price_at_each_html'
+                                          | t: price: variant_price
+                                        -}}
+                                      </span>
+                                    </dd>
+                                  </dl>
+                                {%- else -%}
+                                  <span class="price-per-item--current">
+                                    {{-
+                                      'products.product.volume_pricing.price_at_each_html'
+                                      | t: price: variant_price
+                                    -}}
+                                  </span>
+                                {%- endif -%}
+                              </div>
+                            {%- endif -%}
+                          </price-per-item>
+                        {%- endif -%}
+                      </div>
+                      <div class="quantity__rules caption" id="Quantity-Rules-{{ section.id }}">
+                        {%- if product.selected_or_first_available_variant.quantity_rule.increment > 1 -%}
+                          <span class="divider">
+                            {{-
+                              'products.product.quantity.multiples_of'
+                              | t: quantity: product.selected_or_first_available_variant.quantity_rule.increment
+                            -}}
+                          </span>
+                        {%- endif -%}
+                        {%- if product.selected_or_first_available_variant.quantity_rule.min > 1 -%}
+                          <span class="divider">
+                            {{-
+                              'products.product.quantity.minimum_of'
+                              | t: quantity: product.selected_or_first_available_variant.quantity_rule.min
+                            -}}
+                          </span>
+                        {%- endif -%}
+                        {%- if product.selected_or_first_available_variant.quantity_rule.max != null -%}
+                          <span class="divider">
+                            {{-
+                              'products.product.quantity.maximum_of'
+                              | t: quantity: product.selected_or_first_available_variant.quantity_rule.max
+                            -}}
+                          </span>
+                        {%- endif -%}
+                      </div>
+                      {%- if product.quantity_price_breaks_configured? -%}
+                        <volume-pricing class="parent-display" id="Volume-{{ section.id }}">
+                          {%- if product.selected_or_first_available_variant.quantity_price_breaks.size > 0 -%}
+                            <span class="caption-large">{{ 'products.product.volume_pricing.title' | t }}</span>
+                            <ul class="list-unstyled">
+                              <li>
+                                <span>{{ product.selected_or_first_available_variant.quantity_rule.min }}+</span>
+                                {%- assign price = product.selected_or_first_available_variant.price
+                                  | money_with_currency
+                                -%}
+                                <span data-text="{{ 'products.product.volume_pricing.price_at_each_html' | t: price: variant_price }}">
                                   {{ 'sections.quick_order_list.each' | t: money: price -}}
                                 </span>
                               </li>
-                            {%- endfor -%}
-                          </ul>
-                          {%- if product.selected_or_first_available_variant.quantity_price_breaks.size >= 3 -%}
-                            <show-more-button>
-                              <button
-                                class="button-show-more link underlined-link"
-                                id="Show-More-{{ section.id }}"
-                                type="button"
-                              >
-                                <span class="label-show-more label-text"
-                                  ><span aria-hidden="true">+ </span>{{ 'products.facets.show_more' | t }}
-                                </span>
-                              </button>
-                            </show-more-button>
+                              {%- for price_break in product.selected_or_first_available_variant.quantity_price_breaks -%}
+                                {%- assign price_break_price = price_break.price | money_with_currency -%}
+                                <li class="{%- if forloop.index >= 3 -%}show-more-item hidden{%- endif -%}">
+                                  <span>
+                                    {{- price_break.minimum_quantity -}}
+                                    <span aria-hidden="true">+</span></span
+                                  >
+                                  {%- assign price = price_break.price | money_with_currency -%}
+                                  <span data-text="{{ 'products.product.volume_pricing.price_at_each_html' | t: price: price_break_price }}">
+                                    {{ 'sections.quick_order_list.each' | t: money: price -}}
+                                  </span>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                            {%- if product.selected_or_first_available_variant.quantity_price_breaks.size >= 3 -%}
+                              <show-more-button>
+                                <button
+                                  class="button-show-more link underlined-link"
+                                  id="Show-More-{{ section.id }}"
+                                  type="button"
+                                >
+                                  <span class="label-show-more label-text"
+                                    ><span aria-hidden="true">+ </span>{{ 'products.facets.show_more' | t }}
+                                  </span>
+                                </button>
+                              </show-more-button>
+                            {%- endif -%}
                           {%- endif -%}
-                        {%- endif -%}
-                      </volume-pricing>
-                    {%- endif -%}
-                  </div>
-                {%- when 'share' -%}
-                  {% liquid
-                    assign share_url = product.selected_variant.url | default: product.url | prepend: request.origin
-                    render 'share-button', block: block, share_link: share_url
-                  %}
-                {%- when 'disclosures' -%}
-                  {%- render 'product-disclosures',
-                    product: product,
-                    heading: block.settings.heading,
-                    heading_size: block.settings.heading_size,
-                    open_by_default: block.settings.open_by_default,
-                    block: block,
-                    surface: 'product_page'
-                  -%}
-                {%- when 'variant_picker' -%}
-                  {% render 'product-variant-picker',
-                    product: product,
-                    block: block,
-                    product_form_id: product_form_id
-                  %}
-                {%- when 'buy_buttons' -%}
-                  {%- render 'buy-buttons',
-                    block: block,
-                    product: product,
-                    product_form_id: product_form_id,
-                    section_id: section.id
-                  -%}
-                {%- when 'custom_liquid' -%}
-                  {{ block.settings.custom_liquid }}
-                {%- when 'rating' -%}
-                  {%- if product.metafields.reviews.rating.value != blank -%}
-                    <div class="rating-wrapper">
-                      {% liquid
-                        assign rating_decimal = 0
-                        assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
-                        if decimal >= 0.3 and decimal <= 0.7
-                          assign rating_decimal = 0.5
-                        elsif decimal > 0.7
-                          assign rating_decimal = 1
-                        endif
-                      %}
-                      <div
-                        class="rating"
-                        role="img"
-                        aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
-                      >
-                        <span
-                          aria-hidden="true"
-                          class="rating-star"
-                          style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
-                        ></span>
-                      </div>
-                      <p class="rating-text caption">
-                        <span aria-hidden="true">
-                          {{- product.metafields.reviews.rating.value }} /
-                          {{ product.metafields.reviews.rating.value.scale_max -}}
-                        </span>
-                      </p>
-                      <p class="rating-count caption">
-                        <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
-                        <span class="visually-hidden">
-                          {{- product.metafields.reviews.rating_count }}
-                          {{ 'accessibility.total_reviews' | t -}}
-                        </span>
-                      </p>
+                        </volume-pricing>
+                      {%- endif -%}
                     </div>
-                  {%- endif -%}
-                {%- when 'icon-with-text' -%}
-                  {% render 'icon-with-text', block: block %}
-              {%- endcase -%}
-            {%- endfor -%}
-            <a
-              {% if product == blank %}
-                role="link" aria-disabled="true"
-              {% else %}
-                href="{{ product.url }}"
-              {% endif %}
-              class="link product__view-details animate-arrow"
-            >
-              {{ 'products.product.view_full_details' | t }}
-              {{- 'icon-arrow.svg' | inline_asset_content -}}
-            </a>
-          </section>
+                  {%- when 'share' -%}
+                    {% liquid
+                      assign share_url = product.selected_variant.url | default: product.url | prepend: request.origin
+                      render 'share-button', block: block, share_link: share_url
+                    %}
+                  {%- when 'disclosures' -%}
+                    {%- render 'product-disclosures',
+                      product: product,
+                      heading: block.settings.heading,
+                      heading_size: block.settings.heading_size,
+                      open_by_default: block.settings.open_by_default,
+                      block: block,
+                      surface: 'product_page'
+                    -%}
+                  {%- when 'variant_picker' -%}
+                    {% render 'product-variant-picker',
+                      product: product,
+                      block: block,
+                      product_form_id: product_form_id
+                    %}
+                  {%- when 'buy_buttons' -%}
+                    {%- render 'buy-buttons',
+                      block: block,
+                      product: product,
+                      product_form_id: product_form_id,
+                      section_id: section.id
+                    -%}
+                  {%- when 'custom_liquid' -%}
+                    {{ block.settings.custom_liquid }}
+                  {%- when 'rating' -%}
+                    {%- if product.metafields.reviews.rating.value != blank -%}
+                      <div class="rating-wrapper">
+                        {% liquid
+                          assign rating_decimal = 0
+                          assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+                          if decimal >= 0.3 and decimal <= 0.7
+                            assign rating_decimal = 0.5
+                          elsif decimal > 0.7
+                            assign rating_decimal = 1
+                          endif
+                        %}
+                        <div
+                          class="rating"
+                          role="img"
+                          aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
+                        >
+                          <span
+                            aria-hidden="true"
+                            class="rating-star"
+                            style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+                          ></span>
+                        </div>
+                        <p class="rating-text caption">
+                          <span aria-hidden="true">
+                            {{- product.metafields.reviews.rating.value }} /
+                            {{ product.metafields.reviews.rating.value.scale_max -}}
+                          </span>
+                        </p>
+                        <p class="rating-count caption">
+                          <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
+                          <span class="visually-hidden">
+                            {{- product.metafields.reviews.rating_count }}
+                            {{ 'accessibility.total_reviews' | t -}}
+                          </span>
+                        </p>
+                      </div>
+                    {%- endif -%}
+                  {%- when 'icon-with-text' -%}
+                    {% render 'icon-with-text', block: block %}
+                  {%- when 'nw_specs' -%}
+                    {%- assign specs = product.metafields.custom.specification.value -%}
+                    {%- if specs != blank -%}
+                      <ul class="nw-specs" {{ block.shopify_attributes }}>
+                        {%- for spec in specs -%}
+                          <li class="nw-specs__item">
+                            {%- if spec.image.value != blank -%}
+                              {{
+                                spec.image.value
+                                | image_url: width: 40
+                                | image_tag: class: 'nw-specs__icon', width: 20, height: 20, alt: '', loading: 'lazy'
+                              }}
+                            {%- endif -%}
+                            <span>{{ spec.text.value }}</span>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+
+                  {%- when 'nw_faq' -%}
+                    {%- assign faqs = product.metafields.custom.faqs.value -%}
+                    {%- if faqs != blank -%}
+                      <div class="nw-faq" {{ block.shopify_attributes }}>
+                        {%- for item in faqs -%}
+                          <details
+                            class="nw-faq__item"
+                            name="nw-faq-{{ section.id }}"
+                            {% if forloop.first %}
+                              open
+                            {% endif %}
+                          >
+                            <summary class="nw-faq__summary">
+                              <span>{{ item.question.value }}</span>
+                              <svg class="nw-faq__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                                <circle cx="10" cy="10" r="8.35" fill="none" stroke="currentColor" stroke-width="1.1"/>
+                                <path d="M6.67 10h6.66" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                                <path class="nw-faq__icon-v" d="M10 6.67v6.66" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                              </svg>
+                            </summary>
+                            <div class="nw-faq__content">{{ item.answer | metafield_tag }}</div>
+                          </details>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+
+                  {%- when 'nw_purchase' -%}
+                    {%- if product.variants.size > 1 -%}
+                      {%- assign b = block.settings -%}
+                      {%- assign v_1m = product.variants[0] -%}
+                      {%- assign v_6m = product.variants[1] -%}
+                      {%- assign a_1m = v_1m.selling_plan_allocations.first -%}
+                      {%- assign a_6m = v_6m.selling_plan_allocations.first -%}
+                      {%- assign sub_price_1m = a_1m.price | default: v_1m.price -%}
+                      {%- assign sub_price_6m = a_6m.price | default: v_6m.price -%}
+
+                      <nw-purchase-options
+                        class="nw-purchase"
+                        data-form-id="{{ product_form_id }}"
+                        {{ block.shopify_attributes }}
+                      >
+                        {%- comment -%} 6-month card {%- endcomment -%}
+                        <div class="nw-plan">
+                          <input
+                            class="nw-plan__input"
+                            type="radio"
+                            name="nw-option-{{ section.id }}"
+                            aria-labelledby="nw-label-6m-{{ section.id }}"
+                            data-variant-id="{{ v_6m.id }}"
+                            data-selling-plan="{{ a_6m.selling_plan.id }}"
+                            data-price="{{ sub_price_6m | money | escape }}"
+                            {% unless v_6m.available %}
+                              disabled
+                            {% endunless %}
+                          >
+                          {%- if b.tag_6m != blank -%}
+                            <p class="nw-plan__tag">{{ b.tag_6m }}</p>
+                          {%- endif -%}
+                          <div class="nw-plan__main">
+                            <div class="nw-plan__head">
+                              <span class="nw-plan__radio" aria-hidden="true"></span>
+                              <span class="nw-plan__label" id="nw-label-6m-{{ section.id }}">{{ v_6m.title }}</span>
+                              <span class="nw-plan__price">
+                                <s class="nw-plan__old">{{ v_6m.price | money }}</s>
+                                <span class="nw-plan__new">{{ sub_price_6m | money }}</span>
+                              </span>
+                            </div>
+                            <div class="nw-plan__body">
+                              <ul class="nw-plan__benefits">
+                                {%- for i in (1..4) -%}
+                                  {%- assign text_key = 'benefit_6m_' | append: i -%}
+                                  {%- assign icon_key = 'benefit_icon_' | append: i -%}
+                                  {%- if b[text_key] != blank -%}
+                                    <li class="nw-plan__benefit">
+                                      {%- if b[icon_key] != blank -%}
+                                        {{
+                                          b[icon_key]
+                                          | image_url: width: 40
+                                          | image_tag: width: 20, height: 20, alt: '', loading: 'lazy'
+                                        }}
+                                      {%- endif -%}
+                                      <span>{{ b[text_key] }}</span>
+                                    </li>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </ul>
+                              <div class="nw-plan__gifts">
+                                <p class="nw-plan__gifts-title">
+                                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                    <path d="M2 6h12v3H2zM3 9h10v5H3zM8 6v8M8 6C8 4 6.5 2.5 5.3 3.3 4.2 4 5 6 8 6zM8 6c0-2 1.5-3.5 2.7-2.7C11.8 4 11 6 8 6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                                  </svg>
+                                  <span>{{ b.gifts_heading }}</span>
+                                </p>
+                                <ul class="nw-plan__gift-list">
+                                  {%- for i in (1..3) -%}
+                                    {%- assign img_key = 'gift_image_' | append: i -%}
+                                    {%- assign title_key = 'gift_title_' | append: i -%}
+                                    {%- if b[img_key] != blank or b[title_key] != blank -%}
+                                      <li class="nw-plan__gift">
+                                        <span class="nw-plan__gift-img">
+                                          {%- if b[img_key] != blank -%}
+                                            {{
+                                              b[img_key]
+                                              | image_url: width: 124
+                                              | image_tag: width: 62, height: 62, alt: '', loading: 'lazy'
+                                            }}
+                                          {%- endif -%}
+                                        </span>
+                                        <span class="nw-plan__gift-title">{{ b[title_key] }}</span>
+                                      </li>
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {%- comment -%} 1-month subscription card (selected by default) {%- endcomment -%}
+                        <div class="nw-plan">
+                          <input
+                            class="nw-plan__input"
+                            type="radio"
+                            name="nw-option-{{ section.id }}"
+                            aria-labelledby="nw-label-1m-{{ section.id }}"
+                            data-variant-id="{{ v_1m.id }}"
+                            data-selling-plan="{{ a_1m.selling_plan.id }}"
+                            data-price="{{ sub_price_1m | money | escape }}"
+                            checked
+                            {% unless v_1m.available %}
+                              disabled
+                            {% endunless %}
+                          >
+                          {%- if b.tag_1m != blank -%}
+                            <p class="nw-plan__tag">{{ b.tag_1m }}</p>
+                          {%- endif -%}
+                          <div class="nw-plan__main">
+                            <div class="nw-plan__head">
+                              <span class="nw-plan__radio" aria-hidden="true"></span>
+                              <span class="nw-plan__label" id="nw-label-1m-{{ section.id }}">{{ v_1m.title }}</span>
+                              <span class="nw-plan__price">
+                                <s class="nw-plan__old">{{ v_1m.price | money }}</s>
+                                <span class="nw-plan__new">{{ sub_price_1m | money }}</span>
+                              </span>
+                            </div>
+                            <div class="nw-plan__body">
+                              <ul class="nw-plan__benefits">
+                                {%- for i in (1..4) -%}
+                                  {%- assign text_key = 'benefit_' | append: i -%}
+                                  {%- assign icon_key = 'benefit_icon_' | append: i -%}
+                                  {%- if b[text_key] != blank -%}
+                                    <li class="nw-plan__benefit">
+                                      {%- if b[icon_key] != blank -%}
+                                        {{
+                                          b[icon_key]
+                                          | image_url: width: 40
+                                          | image_tag: width: 20, height: 20, alt: '', loading: 'lazy'
+                                        }}
+                                      {%- endif -%}
+                                      <span>{{ b[text_key] }}</span>
+                                    </li>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </ul>
+                              <div class="nw-plan__gifts">
+                                <p class="nw-plan__gifts-title">
+                                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                    <path d="M2 6h12v3H2zM3 9h10v5H3zM8 6v8M8 6C8 4 6.5 2.5 5.3 3.3 4.2 4 5 6 8 6zM8 6c0-2 1.5-3.5 2.7-2.7C11.8 4 11 6 8 6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                                  </svg>
+                                  <span>{{ b.gifts_heading }}</span>
+                                </p>
+                                <ul class="nw-plan__gift-list">
+                                  {%- for i in (1..3) -%}
+                                    {%- assign img_key = 'gift_image_' | append: i -%}
+                                    {%- assign title_key = 'gift_title_' | append: i -%}
+                                    {%- if b[img_key] != blank or b[title_key] != blank -%}
+                                      <li class="nw-plan__gift">
+                                        <span class="nw-plan__gift-img">
+                                          {%- if b[img_key] != blank -%}
+                                            {{
+                                              b[img_key]
+                                              | image_url: width: 124
+                                              | image_tag: width: 62, height: 62, alt: '', loading: 'lazy'
+                                            }}
+                                          {%- endif -%}
+                                        </span>
+                                        <span class="nw-plan__gift-title">{{ b[title_key] }}</span>
+                                      </li>
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <p class="nw-or"><span>OR</span></p>
+
+                        {%- comment -%} One-time purchase: 1-month variant, no selling plan {%- endcomment -%}
+                        <div class="nw-plan nw-plan--once">
+                          <input
+                            class="nw-plan__input"
+                            type="radio"
+                            name="nw-option-{{ section.id }}"
+                            aria-labelledby="nw-label-once-{{ section.id }}"
+                            data-variant-id="{{ v_1m.id }}"
+                            data-selling-plan=""
+                            data-price="{{ v_1m.price | money | escape }}"
+                            {% unless v_1m.available %}
+                              disabled
+                            {% endunless %}
+                          >
+                          <div class="nw-plan__main">
+                            <div class="nw-plan__head">
+                              <span class="nw-plan__radio" aria-hidden="true"></span>
+                              <span class="nw-plan__label" id="nw-label-once-{{ section.id }}">
+                                {{- b.one_time_label -}}
+                              </span>
+                              <span class="nw-plan__price"
+                                ><span class="nw-plan__new">{{ v_1m.price | money }}</span></span
+                              >
+                            </div>
+                          </div>
+                        </div>
+
+                        <product-form class="nw-purchase__form" data-section-id="{{ section.id }}">
+                          <div class="product-form__error-message-wrapper" role="alert" hidden>
+                            <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+                            <span class="product-form__error-message"></span>
+                          </div>
+                          {%- form 'product',
+                            product,
+                            id: product_form_id,
+                            class: 'form',
+                            novalidate: 'novalidate',
+                            data-type: 'add-to-cart-form'
+                          -%}
+                            <input type="hidden" name="id" value="{{ v_1m.id }}">
+                            <input
+                              type="hidden"
+                              name="selling_plan"
+                              value="{{ a_1m.selling_plan.id }}"
+                              {% unless a_1m %}
+                                disabled
+                              {% endunless %}
+                            >
+                            <button
+                              type="submit"
+                              name="add"
+                              class="nw-btn nw-btn--dark nw-product__buy"
+                              {% unless v_1m.available %}
+                                disabled
+                              {% endunless %}
+                            >
+                              <span>
+                                {{- b.button_label }} -
+                                <span class="nw-product__buy-price">{{ sub_price_1m | money }}</span>
+                              </span>
+                              <span class="loading__spinner hidden">{% render 'loading-spinner' %}</span>
+                            </button>
+                          {%- endform -%}
+                        </product-form>
+
+                        {%- if b.dispatch_text != blank -%}
+                          <p class="nw-purchase__dispatch">
+                            {%- if b.dispatch_icon != blank -%}
+                              {{
+                                b.dispatch_icon
+                                | image_url: width: 64
+                                | image_tag: width: 32, height: 32, alt: '', loading: 'lazy'
+                              }}
+                            {%- endif -%}
+                            <span>{{ b.dispatch_text }}</span>
+                          </p>
+                        {%- endif -%}
+                      </nw-purchase-options>
+                    {%- endif -%}
+                {%- endcase -%}
+              {%- endfor -%}
+              {% comment %}
+                <a
+                  {% if product == blank %}
+                    role="link" aria-disabled="true"
+                  {% else %}
+                    href="{{ product.url }}"
+                  {% endif %}
+                  class="link product__view-details animate-arrow"
+                >
+                  {{ 'products.product.view_full_details' | t }}
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                </a>
+              {% endcomment %}
+            </section>
+          </div>
         </div>
       </div>
       {% render 'product-media-modal', product: product, variant_images: variant_images %}
@@ -1387,6 +1786,77 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "nw_specs",
+      "name": "NW Specs",
+      "limit": 1,
+      "settings": [{ "type": "paragraph", "content": "Reads product.metafields.custom.specification" }]
+    },
+    {
+      "type": "nw_faq",
+      "name": "NW FAQ",
+      "limit": 1,
+      "settings": [{ "type": "paragraph", "content": "Reads product.metafields.custom.faqs" }]
+    },
+    {
+      "type": "nw_purchase",
+      "name": "NW Purchase options",
+      "limit": 1,
+      "settings": [
+        { "type": "header", "content": "Plans" },
+        { "type": "text", "id": "tag_6m", "label": "6-month tag", "default": "Best value - save 49%" },
+        { "type": "text", "id": "tag_1m", "label": "1-month tag", "default": "Most popular - save 10%" },
+        { "type": "text", "id": "one_time_label", "label": "One-time purchase label", "default": "One Time Purchase" },
+        { "type": "header", "content": "Subscription benefits" },
+        { "type": "text", "id": "benefit_1", "label": "Benefit 1", "default": "$0.90 per night" },
+        { "type": "image_picker", "id": "benefit_icon_1", "label": "Benefit 1 icon" },
+        { "type": "text", "id": "benefit_2", "label": "Benefit 2", "default": "Save an extra 10%" },
+        { "type": "image_picker", "id": "benefit_icon_2", "label": "Benefit 2 icon" },
+        {
+          "type": "text",
+          "id": "benefit_3",
+          "label": "Benefit 3",
+          "default": "1 bottle (60 capsules) delivered monthly"
+        },
+        { "type": "image_picker", "id": "benefit_icon_3", "label": "Benefit 3 icon" },
+        { "type": "text", "id": "benefit_4", "label": "Benefit 4", "default": "Adjust or cancel anytime" },
+        { "type": "image_picker", "id": "benefit_icon_4", "label": "Benefit 4 icon" },
+        { "type": "header", "content": "6-month benefits" },
+        { "type": "text", "id": "benefit_6m_1", "label": "6-month benefit 1", "default": "$0.76 per night" },
+        { "type": "text", "id": "benefit_6m_2", "label": "6-month benefit 2", "default": "Save an extra 49%" },
+        {
+          "type": "text",
+          "id": "benefit_6m_3",
+          "label": "6-month benefit 3",
+          "default": "6 bottles (360 capsules) for 6 months"
+        },
+        { "type": "text", "id": "benefit_6m_4", "label": "6-month benefit 4", "default": "Adjust or cancel anytime" },
+        { "type": "header", "content": "Free gifts" },
+        { "type": "text", "id": "gifts_heading", "label": "Heading", "default": "Get free gifts with subscription" },
+        { "type": "image_picker", "id": "gift_image_1", "label": "Gift 1 image" },
+        {
+          "type": "inline_richtext",
+          "id": "gift_title_1",
+          "label": "Gift 1 title",
+          "default": "MONTH 2|E-book",
+          "info": "Use | for a line break"
+        },
+        { "type": "image_picker", "id": "gift_image_2", "label": "Gift 2 image" },
+        { "type": "inline_richtext", "id": "gift_title_2", "label": "Gift 2 title", "default": "MONTH 3|Shilajit" },
+        { "type": "image_picker", "id": "gift_image_3", "label": "Gift 3 image" },
+        { "type": "text", "id": "gift_title_3", "label": "Gift 3 title", "default": "MONTH 4|Magnesium" },
+        { "type": "header", "content": "Buy button" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Buy now" },
+        {
+          "type": "text",
+          "id": "dispatch_text",
+          "label": "Dispatch text",
+          "default": "Order within 01:30 for same-day dispatch",
+          "info": "Static for now"
+        },
+        { "type": "image_picker", "id": "dispatch_icon", "label": "Dispatch icon" }
+      ]
     }
   ],
   "settings": [
@@ -1501,30 +1971,152 @@
       "default": false,
       "label": "t:sections.featured-product.settings.enable_video_looping.label"
     },
+    { "type": "header", "content": "Header" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Try your first month tonight" },
     {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h2"
     },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "<p>60 capsules. 2 capsules daily. 160mg elemental magnesium, backed by a 30-day guarantee</p>"
+    },
+    { "type": "range", "id": "star_count", "label": "Number of stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+    {
+      "type": "inline_richtext",
+      "id": "review_text",
+      "label": "Review text",
+      "default": "Rated <strong>5/5</strong> from <strong>1,229+</strong> reviews"
+    },
+
+    { "type": "header", "content": "Background" },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background type",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "color", "label": "Color" },
+        { "value": "gradient", "label": "Gradient" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "color"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F4F8F8",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
+    },
+
+    { "type": "header", "content": "Spacing" },
     {
       "type": "range",
       "id": "padding_top",
+      "label": "Padding top (desktop)",
       "min": 0,
-      "max": 100,
+      "max": 200,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
+      "default": 80
     },
     {
       "type": "range",
       "id": "padding_bottom",
+      "label": "Padding bottom (desktop)",
       "min": 0,
-      "max": 100,
+      "max": 200,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
-    }
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+
+    { "type": "header", "content": "Gallery" },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "Gallery layout (desktop)",
+      "options": [
+        { "value": "stacked", "label": "Stacked" },
+        { "value": "2_columns", "label": "2 columns" },
+        { "value": "thumbnail", "label": "Thumbnails" },
+        { "value": "thumbnail_slider", "label": "Thumbnail carousel" }
+      ],
+      "default": "thumbnail"
+    },
+
+    { "type": "header", "content": "Colors: header" },
+    { "type": "color", "id": "star_color", "label": "Star color", "default": "#D7A718" },
+    { "type": "color", "id": "review_text_color", "label": "Review text color", "default": "#1D7879" },
+    { "type": "color", "id": "review_bg_color", "label": "Review chip background", "default": "#F4F8F8" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#000000" },
+    { "type": "color", "id": "subtitle_color", "label": "Subtitle color", "default": "#000000" },
+    { "type": "header", "content": "Colors: gallery features and specs" },
+    { "type": "color", "id": "trust_title_color", "label": "Feature title color", "default": "#000000" },
+    { "type": "color", "id": "trust_text_color", "label": "Feature subtitle color", "default": "#000000" },
+    { "type": "color", "id": "spec_text_color", "label": "Spec text color", "default": "#000000" },
+    { "type": "color", "id": "spec_icon_color", "label": "Spec icon color", "default": "#1D7879" },
+    { "type": "header", "content": "Colors: plans" },
+    { "type": "color", "id": "accent_color", "label": "Accent (borders, radio, selected tag)", "default": "#1D7879" },
+    { "type": "color", "id": "tag_bg_color", "label": "Tag background (unselected)", "default": "#D5E4E4" },
+    { "type": "color", "id": "tag_text_color", "label": "Tag text color (unselected)", "default": "#000000" },
+    { "type": "color", "id": "tag_active_text_color", "label": "Tag text color (selected)", "default": "#FFFFFF" },
+    { "type": "color", "id": "plan_label_color", "label": "Plan label color", "default": "#212121" },
+    { "type": "color", "id": "plan_price_color", "label": "Price color", "default": "#212121" },
+    { "type": "color", "id": "plan_old_price_color", "label": "Old price color", "default": "#999999" },
+    { "type": "color", "id": "benefit_color", "label": "Benefit text color", "default": "#555555" },
+    { "type": "color", "id": "gifts_title_color", "label": "Free gifts heading color", "default": "#1D7879" },
+    { "type": "color", "id": "gift_text_color", "label": "Gift title color", "default": "#555555" },
+    { "type": "header", "content": "Colors: button" },
+    { "type": "color", "id": "button_bg_color", "label": "Button background", "default": "#000000" },
+    { "type": "color", "id": "button_text_color", "label": "Button text color", "default": "#FFFFFF" },
+    { "type": "color", "id": "dispatch_color", "label": "Dispatch text color", "default": "#000000" },
+    { "type": "header", "content": "Colors: FAQ" },
+    { "type": "color", "id": "faq_bg_color", "label": "FAQ background", "default": "#FAFAFA" },
+    { "type": "color", "id": "faq_border_color", "label": "FAQ border and divider", "default": "#E3E3E3" },
+    { "type": "color", "id": "faq_title_color", "label": "FAQ title color", "default": "#000000" },
+    { "type": "color", "id": "faq_text_color", "label": "FAQ content color", "default": "#000000" }
   ],
   "presets": [
     {

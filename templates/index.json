@@ -196,6 +196,106 @@
         "padding_bottom_mobile": 48
       }
     },
+    "featured_product_Ne6LVF": {
+      "type": "featured-product",
+      "blocks": {
+        "nw_specs_4JCnge": {
+          "type": "nw_specs",
+          "settings": {}
+        },
+        "nw_purchase_eEGrmR": {
+          "type": "nw_purchase",
+          "settings": {
+            "tag_6m": "Best value - save 49%",
+            "tag_1m": "Most popular - save 10%",
+            "one_time_label": "One Time Purchase",
+            "benefit_1": "$0.90 per night",
+            "benefit_icon_1": "shopify://shop_images/Frame_4b1e6bc6-7e97-47f5-9dd6-d1f52691b766.svg",
+            "benefit_2": "Save an extra 10%",
+            "benefit_icon_2": "shopify://shop_images/div.subscription-benefit-icon.svg",
+            "benefit_3": "1 bottle (60 capsules) delivered monthly",
+            "benefit_icon_3": "shopify://shop_images/div.subscription-benefit-icon_1.svg",
+            "benefit_4": "Adjust or cancel anytime",
+            "benefit_icon_4": "shopify://shop_images/div.subscription-benefit-icon_2.svg",
+            "benefit_6m_1": "$0.76 per night",
+            "benefit_6m_2": "Save an extra 49%",
+            "benefit_6m_3": "6 bottles (360 capsules) for 6 months",
+            "benefit_6m_4": "Adjust or cancel anytime",
+            "gifts_heading": "Get free gifts with subscription",
+            "gift_image_1": "shopify://shop_images/MONTH_2.png",
+            "gift_title_1": "MONTH 2|E-book",
+            "gift_image_2": "shopify://shop_images/MONTH_3.png",
+            "gift_title_2": "MONTH 3|Shilajit",
+            "gift_image_3": "shopify://shop_images/MONTH_4.png",
+            "gift_title_3": "MONTH 4|Magnesium",
+            "button_label": "Buy now",
+            "dispatch_text": "Order within 01:30 for same-day dispatch",
+            "dispatch_icon": "shopify://shop_images/div.subscription-benefit-icon_1.svg"
+          }
+        },
+        "nw_faq_W3d4H4": {
+          "type": "nw_faq",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "nw_specs_4JCnge",
+        "nw_purchase_eEGrmR",
+        "nw_faq_W3d4H4"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "dead-sea-magnesium",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "heading": "Try your first month tonight",
+        "heading_tag": "h2",
+        "subtitle": "<p>60 capsules. 2 capsules daily. 160mg elemental magnesium, backed by a 30-day guarantee</p>",
+        "star_count": 5,
+        "review_text": "Rated <strong>5/5</strong> from <strong>1,229+</strong> reviews",
+        "bg_type": "color",
+        "bg_color": "#ffffff",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "gallery_layout": "thumbnail",
+        "star_color": "#d7a718",
+        "review_text_color": "#1d7879",
+        "review_bg_color": "#f4f8f8",
+        "heading_color": "#000000",
+        "subtitle_color": "#000000",
+        "trust_title_color": "#000000",
+        "trust_text_color": "#000000",
+        "spec_text_color": "#000000",
+        "spec_icon_color": "#1d7879",
+        "accent_color": "#1d7879",
+        "tag_bg_color": "#d5e4e4",
+        "tag_text_color": "#000000",
+        "tag_active_text_color": "#ffffff",
+        "plan_label_color": "#212121",
+        "plan_price_color": "#212121",
+        "plan_old_price_color": "#999999",
+        "benefit_color": "#555555",
+        "gifts_title_color": "#1d7879",
+        "gift_text_color": "#555555",
+        "button_bg_color": "#000000",
+        "button_text_color": "#ffffff",
+        "dispatch_color": "#000000",
+        "faq_bg_color": "#fafafa",
+        "faq_border_color": "#e3e3e3",
+        "faq_title_color": "#000000",
+        "faq_text_color": "#000000"
+      }
+    },
     "nw_sourced_HFaeYR": {
       "type": "nw-sourced",
       "blocks": {
@@ -739,50 +839,6 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
-    },
-    "nw_metafield_practice_mBkpKN": {
-      "type": "nw-metafield-practice",
-      "name": "NW Metafield Practice",
-      "settings": {
-        "product": "ceramic-coffee-mug",
-        "heading": "Metafield Practice",
-        "subtitle": "<p>One card for each metafield type.</p>"
-      }
-    },
-    "nw_variant_practice_BkGPJz": {
-      "type": "nw-variant-practice",
-      "name": "NW Variant Practice",
-      "settings": {
-        "product": "pour-over-starter-kit",
-        "heading": "Variant Metafield Practice",
-        "subtitle": "<p>One card for each variant of the product.</p>"
-      }
-    },
-    "nw_ingredients_test_EMF3BH": {
-      "type": "nw-ingredients-test",
-      "name": "NW Ingredients (test)",
-      "settings": {
-        "heading": "What's inside",
-        "heading_color": "#000000",
-        "ingredients": [
-          "magnesium",
-          "glycine",
-          "dead-sea-salt"
-        ],
-        "card_bg": "#f4f8f8",
-        "name_color": "#000000",
-        "description_color": "#000000",
-        "benefit_color": "#1d7879",
-        "benefit_bg": "#ffffff",
-        "link_color": "#1d7879",
-        "bg_type": "color",
-        "bg_color": "#ffffff",
-        "bg_gradient": "",
-        "padding_top": 100,
-        "padding_bottom": 100,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
-      }
     }
   },
   "order": [
@@ -790,14 +846,12 @@
     "nw_hero_FrxmgK",
     "nw_benefits_LiDkBX",
     "nw_results_yFQTdL",
+    "featured_product_Ne6LVF",
     "nw_sourced_HFaeYR",
     "nw_tabs_reviews_r3Q7dq",
     "nw_research_LqJYHH",
     "nw_compare_cWL6Wf",
     "nw_testimonials_HriNpX",
-    "nw_faq_media_meMR7X",
-    "nw_metafield_practice_mBkpKN",
-    "nw_variant_practice_BkGPJz",
-    "nw_ingredients_test_EMF3BH"
+    "nw_faq_media_meMR7X"
   ]
 }
