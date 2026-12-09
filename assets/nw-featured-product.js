@@ -1,5 +1,3 @@
-/* NW Featured Product: purchase option selection.
-   Keeps the product form's hidden `id` and `selling_plan` inputs in sync with the selected card. */
 class NwPurchaseOptions extends HTMLElement {
   connectedCallback() {
     this.form = document.getElementById(this.dataset.formId);
@@ -25,7 +23,6 @@ class NwPurchaseOptions extends HTMLElement {
     this.planInput.value = sellingPlan || '';
     this.planInput.disabled = !sellingPlan;
 
-    // Show the selected card's price on the buy button
     const priceEl = this.querySelector('.nw-product__buy-price');
     if (priceEl && price) priceEl.textContent = price;
 
