@@ -10,7 +10,7 @@
     var price = Number(total.dataset.price);
     var compare = Math.max(Number(total.dataset.compare), price);
 
-    root.querySelectorAll('[data-nw-gift]').forEach(function (gift) {
+    root.querySelectorAll('[data-nw-gift].is-selected').forEach(function (gift) {
       compare += Number(gift.dataset.compare);
     });
 
@@ -44,6 +44,22 @@
     var isAdded = button.classList.toggle('is-added');
     button.setAttribute('aria-pressed', isAdded);
     updateTotal(button.closest('product-info'));
+  });
+  const toggleGift = (gift) => {
+    const selected = gift.classList.toggle('is-selected');
+    gift.setAttribute('aria-checked', selected);
+    updateTotal(gift.closest('product-info'));
+  };
+
+  document.addEventListener('click', (event) => {
+    const gift = event.target.closest('[data-nw-gift]');
+    if (gift) toggleGift(gift);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!event.target.matches('[data-nw-gift]') || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    toggleGift(event.target);
   });
 
   // kit changed

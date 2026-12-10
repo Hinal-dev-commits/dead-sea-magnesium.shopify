@@ -368,6 +368,24 @@
     text-align: center;
 }
 
+.nw-free-gifts__card[data-nw-gift] {
+    cursor: pointer;
+}
+
+.nw-free-gifts__card:not(.is-selected) .nw-free-gifts__check rect {
+    fill: #FFFFFF;
+    stroke: #BDBDBD;
+}
+
+.nw-free-gifts__card:not(.is-selected) .nw-free-gifts__check path {
+    display: none;
+}
+
+.nw-free-gifts__card:not(.is-selected) .nw-free-gifts__image,
+.nw-free-gifts__card:not(.is-selected) .nw-free-gifts__name {
+    opacity: 0.5;
+}
+
 .nw-free-gifts__check {
     position: absolute;
     top: 8px;

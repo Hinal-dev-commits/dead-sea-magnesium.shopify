@@ -917,11 +917,14 @@
 
                             {%- assign gift_variant = gift.selected_or_first_available_variant -%}
                             <li
-                              class="nw-free-gifts__card"
+                              class="nw-free-gifts__card{% if gift_variant.available %} is-selected{% endif %}"
                               {% if gift_variant.available %}
                                 data-nw-gift
                                 data-variant-id="{{ gift_variant.id }}"
                                 data-compare="{{ gift_value }}"
+                                role="checkbox"
+                                aria-checked="true"
+                                tabindex="0"
                               {% endif %}
                             >
                               <svg class="nw-free-gifts__check" viewBox="0 0 18 18" aria-hidden="true">

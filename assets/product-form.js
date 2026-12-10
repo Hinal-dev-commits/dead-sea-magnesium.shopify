@@ -45,8 +45,9 @@ if (!customElements.get('product-form')) {
         const variantId = formData.get('id');
         const quantity = parseInt(formData.get('quantity')) || 1;
 
-        const nwExtras = this.closest('product-info')?.querySelectorAll('[data-nw-gift], [data-nw-addon].is-added');
-
+        const nwExtras = this.closest('product-info')?.querySelectorAll(
+          '[data-nw-gift].is-selected, [data-nw-addon].is-added',
+        );
         if (nwExtras?.length) {
           const items = [{ id: variantId, quantity }];
           nwExtras.forEach((extra) => {
