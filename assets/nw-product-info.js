@@ -6,7 +6,6 @@
     var total = root.querySelector('[data-nw-total]');
     if (!total) return;
 
-    // prices are in cents
     var price = Number(total.dataset.price);
     var compare = Math.max(Number(total.dataset.compare), price);
 
@@ -36,7 +35,6 @@
     document.querySelectorAll('product-info').forEach(updateTotal);
   }
 
-  // add / remove an add-on
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-nw-addon]');
     if (!button) return;
@@ -60,9 +58,8 @@
     if (!event.target.matches('[data-nw-gift]') || !['Enter', ' '].includes(event.key)) return;
     event.preventDefault();
     toggleGift(event.target);
-  });
+  })
 
-  // kit changed
   subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
     var root = document.querySelector('product-info[data-section="' + event.data.sectionId + '"]');
     var total = root && root.querySelector('[data-nw-total]');
@@ -89,7 +86,6 @@
     document.querySelectorAll('[data-nw-countdown]').forEach(function (box) {
       var left = Math.floor(Number(box.dataset.end) - Date.now() / 1000);
 
-      // hide when there is no date or the sale is over
       box.hidden = !(left > 0);
       if (box.hidden) return;
 

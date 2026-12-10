@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap');
 
-/* ---------- NW Review Header (avatars + stars + heading) ---------- */
 .nw-review-header {
     display: flex;
     flex-direction: column;
@@ -17,7 +16,6 @@
     padding: 8.34px 0 6.05px;
 }
 
-/* 3 overlapping avatars */
 .nw-review-header__avatars {
     display: flex;
     align-items: center;
@@ -33,7 +31,6 @@
     border: 1px solid #fff;
     border-radius: 50%;
     background: #e2e2e2;
-    /* grey circle = placeholder when no image */
 }
 
 .nw-review-header__avatar+.nw-review-header__avatar {
@@ -51,7 +48,6 @@
     object-fit: cover;
 }
 
-/* stars: grey row underneath, orange row on top cut to the rating */
 .nw-review-header__stars {
     position: relative;
     display: inline-flex;
@@ -113,7 +109,6 @@
     color: #323232;
 }
 
-/* No mobile Figma, so this is a simple smaller size */
 @media screen and (max-width: 749px) {
     .nw-review-header__title {
         font-size: 24px;
@@ -121,7 +116,6 @@
     }
 }
 
-/* ---------- NW Variant Cards ---------- */
 .nw-variant-cards {
     display: block;
     width: 100%;
@@ -155,7 +149,6 @@
     color: #000;
 }
 
-/* the card (long selectors so Dawn's pill styles do not win) */
 .nw-variant-cards fieldset input[type='radio']+label.nw-variant-card {
     position: relative;
     display: flex;
@@ -182,20 +175,17 @@
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-/* selected card */
 .nw-variant-cards fieldset input[type='radio']:checked+label.nw-variant-card {
     border-color: #e04713;
     background: #fbe9e3;
     color: #323232;
 }
 
-/* keyboard focus */
 .nw-variant-cards fieldset input[type='radio']:focus-visible+label.nw-variant-card {
     outline: 2px solid #e04713;
     outline-offset: 2px;
 }
 
-/* sold out */
 .nw-variant-cards fieldset input[type='radio'].disabled+label.nw-variant-card {
     border-color: #e2e2e2;
     color: #323232;
@@ -204,7 +194,6 @@
     cursor: not-allowed;
 }
 
-/* "Best value" badge sits on the top border */
 .nw-variant-card__badge {
     position: absolute;
     top: -11px;
@@ -233,7 +222,6 @@
     height: 60px;
     border-radius: 4px;
     background: #f2f2f0;
-    /* placeholder when the variant has no image */
 }
 
 .nw-variant-card__image img {
@@ -281,7 +269,6 @@
     height: 100%;
 }
 
-/* grey dot when nw-check.svg is not uploaded yet */
 .nw-variant-card__check.is-missing {
     border-radius: 50%;
     background: #e2e2e2;
@@ -317,7 +304,6 @@
     color: #000;
 }
 
-/* No mobile Figma, so just tighter spacing */
 @media screen and (max-width: 749px) {
     .nw-variant-cards fieldset input[type='radio']+label.nw-variant-card {
         gap: 12px;
@@ -325,7 +311,6 @@
     }
 }
 
-/* ---------- NW Free Gifts ---------- */
 .nw-free-gifts {
     width: 100%;
     font-family: 'Public Sans', sans-serif;
@@ -445,7 +430,6 @@
     }
 }
 
-/* ---------- NW Add Ons ---------- */
 .nw-add-ons {
     width: 100%;
     font-family: 'Public Sans', sans-serif;
@@ -578,7 +562,6 @@
     cursor: not-allowed;
 }
 
-/* ---------- Add-on selected state ---------- */
 .nw-add-ons__label-add {
     display: inline-flex;
     align-items: center;
@@ -599,7 +582,6 @@
     display: inline;
 }
 
-/* ---------- Add to cart with total ---------- */
 .button.nw-atc {
     display: flex;
     justify-content: center;
@@ -663,7 +645,6 @@
     display: none;
 }
 
-/* ---------- NW Sale Timer ---------- */
 .nw-sale-timer {
     display: flex;
     flex-direction: column;
@@ -765,7 +746,6 @@
     stroke-linejoin: round;
 }
 
-/* ---------- Refill note ---------- */
 .nw-refill-note {
     margin: 0;
     font-family: 'Public Sans', sans-serif;
@@ -776,7 +756,6 @@
     color: #333232;
 }
 
-/* ---------- NW Specification ---------- */
 .nw-specification {
     display: flex;
     justify-content: center;
