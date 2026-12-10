@@ -1,0 +1,225 @@
+/* ---------- Gallery wrapper ---------- */
+.nw-product-gallery {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.nw-product-gallery__stage {
+    position: relative;
+}
+
+.nw-product-gallery__viewer {
+    width: 100%;
+    overflow: hidden;
+    background: #f2f2f0;
+}
+
+.nw-product-gallery__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nw-product-gallery__slide {
+    height: auto;
+}
+
+/* ---------- Same shape for every slide, full image visible ---------- */
+.nw-product-gallery .product-media-container {
+    position: relative;
+    aspect-ratio: 848 / 600;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    overflow: hidden;
+    background: #f2f2f0;
+}
+
+.nw-product-gallery .product__modal-opener {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.nw-product-gallery .product__modal-opener .product__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+}
+
+.nw-product-gallery .product__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transform: none;
+}
+
+/* ---------- No click / zoom on the image ---------- */
+.nw-product-gallery .product__modal-opener {
+    pointer-events: none;
+}
+
+.nw-product-gallery .product__media-toggle,
+.nw-product-gallery .product__media-icon {
+    display: none;
+}
+
+/* ---------- Dots + pause button (on the bottom of the image) ---------- */
+.nw-product-gallery__controls {
+    position: absolute;
+    left: 50%;
+    bottom: 15.75px;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* the grey pill that holds the dots */
+.nw-product-gallery__dots {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6.17px;
+    box-sizing: border-box;
+    width: auto;
+    height: 26px;
+    padding: 10px 12px;
+    background: #6f7678;
+    border-radius: 24.69px;
+}
+
+.nw-product-gallery__dot {
+    position: relative;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 12.36px;
+    cursor: pointer;
+    transition: width 0.3s ease;
+}
+
+/* active dot becomes a progress bar */
+.nw-product-gallery__dot--active {
+    width: 43px;
+}
+
+/* the white part that fills while the slider waits for the next slide */
+.nw-product-gallery__fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #fff;
+    border-radius: 12.36px;
+}
+
+/* ---------- Pause button ---------- */
+.nw-product-gallery__pause {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    padding: 8.67px;
+    border: 0;
+    border-radius: 15.53px;
+    background: #6f7678;
+    color: #fff;
+    cursor: pointer;
+}
+
+.nw-product-gallery__pause svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.nw-product-gallery__icon-play {
+    display: none;
+}
+
+.nw-product-gallery__pause.is-paused .nw-product-gallery__icon-play {
+    display: block;
+}
+
+.nw-product-gallery__pause.is-paused .nw-product-gallery__icon-pause {
+    display: none;
+}
+
+/* ---------- Highlights row under the gallery ---------- */
+.nw-gallery-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px 40px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nw-gallery-highlights__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.nw-gallery-highlights__icon {
+    display: block;
+    width: 24.69px;
+    height: 24.69px;
+}
+
+.nw-gallery-highlights__icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-gallery-highlights__text {
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 21px;
+    text-align: center;
+    color: #333232;
+}
+
+/* Mobile + tablet: 2 items per row (no mobile Figma, so this is my suggestion) */
+@media screen and (max-width: 749px) {
+    .nw-gallery-highlights {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 16px;
+    }
+
+    .nw-gallery-highlights__text {
+        font-size: 15px;
+        line-height: 18px;
+    }
+}
+
+@media screen and (min-width: 750px) {
+    .product__media-wrapper {
+        position: sticky;
+        top: 2rem;
+        align-self: start;
+    }
+}

@@ -1,0 +1,834 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap');
+
+/* ---------- NW Review Header (avatars + stars + heading) ---------- */
+.nw-review-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.nw-review-header__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8.34px 0 6.05px;
+}
+
+/* 3 overlapping avatars */
+.nw-review-header__avatars {
+    display: flex;
+    align-items: center;
+}
+
+.nw-review-header__avatar {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #e2e2e2;
+    /* grey circle = placeholder when no image */
+}
+
+.nw-review-header__avatar+.nw-review-header__avatar {
+    margin-left: -8px;
+}
+
+.nw-review-header__avatar+.nw-review-header__avatar+.nw-review-header__avatar {
+    margin-left: -6px;
+}
+
+.nw-review-header__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* stars: grey row underneath, orange row on top cut to the rating */
+.nw-review-header__stars {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+}
+
+.nw-review-header__stars-row {
+    display: flex;
+    gap: 2px;
+    color: #e2e2e2;
+}
+
+.nw-review-header__stars-row--filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: #e04713;
+}
+
+.nw-review-header__stars svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.nw-review-header__divider {
+    width: 1px;
+    height: 16px;
+    background: #e2e2e2;
+}
+
+.nw-review-header__reviews {
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: #e04713;
+    text-decoration: underline;
+}
+
+.nw-review-header__rated {
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+    color: #333232;
+}
+
+.nw-review-header__title {
+    margin: 0;
+    padding-top: 4px;
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 42px;
+    letter-spacing: 0;
+    color: #323232;
+}
+
+/* No mobile Figma, so this is a simple smaller size */
+@media screen and (max-width: 749px) {
+    .nw-review-header__title {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+/* ---------- NW Variant Cards ---------- */
+.nw-variant-cards {
+    display: block;
+    width: 100%;
+}
+
+.nw-variant-cards .nw-variant-cards__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.nw-variant-cards__heading {
+    float: none;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 0;
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    color: #666;
+}
+
+.nw-variant-cards__heading strong,
+.nw-variant-cards__heading b {
+    font-weight: 700;
+    color: #000;
+}
+
+/* the card (long selectors so Dawn's pill styles do not win) */
+.nw-variant-cards fieldset input[type='radio']+label.nw-variant-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 41px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 90px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+    color: #323232;
+    font-family: 'Public Sans', sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* selected card */
+.nw-variant-cards fieldset input[type='radio']:checked+label.nw-variant-card {
+    border-color: #e04713;
+    background: #fbe9e3;
+    color: #323232;
+}
+
+/* keyboard focus */
+.nw-variant-cards fieldset input[type='radio']:focus-visible+label.nw-variant-card {
+    outline: 2px solid #e04713;
+    outline-offset: 2px;
+}
+
+/* sold out */
+.nw-variant-cards fieldset input[type='radio'].disabled+label.nw-variant-card {
+    border-color: #e2e2e2;
+    color: #323232;
+    text-decoration: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* "Best value" badge sits on the top border */
+.nw-variant-card__badge {
+    position: absolute;
+    top: -11px;
+    right: 13.5px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: #e04713;
+    color: #fff;
+    font-weight: 700;
+    font-size: 10px;
+    line-height: 10px;
+    letter-spacing: 0.251px;
+    text-transform: uppercase;
+}
+
+.nw-variant-card__main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.nw-variant-card__image {
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 4px;
+    background: #f2f2f0;
+    /* placeholder when the variant has no image */
+}
+
+.nw-variant-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-variant-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nw-variant-card__name {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: #323232;
+}
+
+.nw-variant-card__list {
+    display: flex;
+    flex-direction: column;
+}
+
+.nw-variant-card__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 20px;
+}
+
+.nw-variant-card__check {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+.nw-variant-card__check img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* grey dot when nw-check.svg is not uploaded yet */
+.nw-variant-card__check.is-missing {
+    border-radius: 50%;
+    background: #e2e2e2;
+}
+
+.nw-variant-card__item-text {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: #333;
+}
+
+.nw-variant-card__prices {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.nw-variant-card__compare {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: right;
+    text-decoration: line-through;
+    color: #a2a2a2;
+}
+
+.nw-variant-card__price {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000;
+}
+
+/* No mobile Figma, so just tighter spacing */
+@media screen and (max-width: 749px) {
+    .nw-variant-cards fieldset input[type='radio']+label.nw-variant-card {
+        gap: 12px;
+        padding: 12px;
+    }
+}
+
+/* ---------- NW Free Gifts ---------- */
+.nw-free-gifts {
+    width: 100%;
+    font-family: 'Public Sans', sans-serif;
+    letter-spacing: 0;
+}
+
+.nw-free-gifts__heading {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 21px;
+    color: var(--nw-gift-subtitle);
+}
+
+.nw-free-gifts__heading strong {
+    font-weight: 700;
+    color: var(--nw-gift-title);
+}
+
+.nw-free-gifts__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 12px;
+    list-style: none;
+    border-radius: 8px;
+    background: #f9f6f3;
+}
+
+.nw-free-gifts__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 154px;
+    box-sizing: border-box;
+    padding: 14px 6px 8px;
+    border-radius: 6px;
+    background: #fff;
+    text-align: center;
+}
+
+.nw-free-gifts__check {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #e04713;
+    stroke-width: 2;
+}
+
+.nw-free-gifts__image {
+    display: block;
+    width: 100%;
+    height: 68px;
+    margin-bottom: 4px;
+}
+
+.nw-free-gifts__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-free-gifts__name {
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+    text-transform: capitalize;
+    color: var(--nw-gift-name);
+}
+
+.nw-free-gifts__prices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 5px;
+    margin-top: auto;
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.nw-free-gifts__compare {
+    color: var(--nw-gift-compare);
+}
+
+.nw-free-gifts__free {
+    font-weight: 700;
+    color: var(--nw-gift-free);
+}
+
+@media screen and (max-width: 479px) {
+    .nw-free-gifts__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- NW Add Ons ---------- */
+.nw-add-ons {
+    width: 100%;
+    font-family: 'Public Sans', sans-serif;
+    letter-spacing: 0;
+}
+
+.nw-add-ons__heading {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 21px;
+    color: var(--nw-addon-subtitle);
+}
+
+.nw-add-ons__heading strong {
+    font-weight: 700;
+    color: var(--nw-addon-title);
+}
+
+.nw-add-ons__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nw-add-ons__card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 100px;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+}
+
+.nw-add-ons__image {
+    flex: none;
+    width: 60px;
+    height: 60px;
+}
+
+.nw-add-ons__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-add-ons__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.nw-add-ons__name {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: var(--nw-addon-name);
+}
+
+.nw-add-ons__desc {
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--nw-addon-desc);
+}
+
+.nw-add-ons__side {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.nw-add-ons__prices {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 24px;
+}
+
+.nw-add-ons__compare {
+    font-size: 16px;
+    color: var(--nw-addon-compare);
+}
+
+.nw-add-ons__price {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--nw-addon-price);
+}
+
+.nw-add-ons__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 77px;
+    height: 34px;
+    padding: 4px 12px;
+    border: 1px solid var(--nw-addon-button);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--nw-addon-button);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.nw-add-ons__button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.67;
+    stroke-linecap: round;
+}
+
+.nw-add-ons__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Add-on selected state ---------- */
+.nw-add-ons__label-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.nw-add-ons__label-added,
+.nw-add-ons__button.is-added .nw-add-ons__label-add {
+    display: none;
+}
+
+.nw-add-ons__button.is-added {
+    background: var(--nw-addon-button);
+    color: #fff;
+}
+
+.nw-add-ons__button.is-added .nw-add-ons__label-added {
+    display: inline;
+}
+
+/* ---------- Add to cart with total ---------- */
+.button.nw-atc {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 30px;
+    background: #E04713;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 50px;
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.button.nw-atc::before,
+.button.nw-atc::after {
+    display: none;
+}
+
+.button.nw-atc.loading {
+    color: transparent;
+}
+
+.button.nw-atc.loading .nw-total,
+.button.nw-atc:disabled .nw-total {
+    visibility: hidden;
+}
+
+.nw-total {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nw-total:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nw-total::before {
+    content: '';
+    width: 2px;
+    height: 14px;
+    margin-right: 6px;
+    background: currentColor;
+}
+
+.nw-total s {
+    opacity: 0.7;
+}
+
+.nw-atc:disabled .nw-total {
+    display: none;
+}
+
+/* ---------- NW Sale Timer ---------- */
+.nw-sale-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 16px;
+    border-radius: 12px;
+    background: var(--nw-timer-bg);
+    font-family: 'Public Sans', sans-serif;
+    letter-spacing: 0;
+}
+
+.nw-sale-timer__countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.nw-sale-timer__countdown[hidden] {
+    display: none;
+}
+
+.nw-sale-timer__heading {
+    margin: 0;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 18px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--nw-timer-heading);
+}
+
+.nw-sale-timer__clock {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.nw-sale-timer__unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 26px;
+}
+
+.nw-sale-timer__number,
+.nw-sale-timer__colon {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-timer-number);
+}
+
+.nw-sale-timer__colon {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.nw-sale-timer__label {
+    font-weight: 300;
+    font-size: 10px;
+    line-height: 10px;
+    text-transform: uppercase;
+    color: var(--nw-timer-label);
+}
+
+.nw-sale-timer__shipping {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nw-sale-timer__shipping li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 15px;
+    color: var(--nw-timer-text);
+}
+
+.nw-sale-timer__shipping svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Refill note ---------- */
+.nw-refill-note {
+    margin: 0;
+    font-family: 'Public Sans', sans-serif;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-align: center;
+    color: #333232;
+}
+
+/* ---------- NW Specification ---------- */
+.nw-specification {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nw-specification__item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.nw-specification__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+}
+
+.nw-specification__icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nw-specification__text {
+    font-family: 'Public Sans', sans-serif;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-align: center;
+    color: var(--nw-spec-text);
+}
+
+.nw-warranty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    margin-top: 15px;
+    background: var(--nw-warranty-bg);
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Public Sans', sans-serif;
+}
+
+.nw-warranty__heading {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 0.2px;
+    color: var(--nw-warranty-heading);
+}
+
+.nw-warranty__text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--nw-warranty-text);
+}

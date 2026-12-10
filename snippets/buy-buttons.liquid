@@ -20,7 +20,7 @@
       endif
 
       assign show_dynamic_checkout = false
-      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false and nw_show_total != true
         assign show_dynamic_checkout = true
       endif
     -%}
@@ -77,7 +77,7 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            class="product-form__submit button button--full-width button--primary{% if nw_show_total %} nw-atc{% endif %}"
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or product.selected_or_first_available_variant == null
@@ -94,6 +94,20 @@
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
+            {%- if nw_show_total -%}
+              {%- assign nw_variant = product.selected_or_first_available_variant -%}
+              <span
+                class="nw-total"
+                data-nw-total
+                data-price="{{ nw_variant.price }}"
+                data-compare="{{ nw_variant.compare_at_price | default: nw_variant.price }}"
+                data-currency="{{ cart.currency.iso_code }}"
+                data-locale="{{ request.locale.iso_code }}"
+              >
+                <span data-nw-total-price>{{ nw_variant.price | money }}</span>
+                <s data-nw-total-compare></s>
+              </span>
+            {%- endif -%}
             {%- render 'loading-spinner' -%}
           </button>
           {%- if show_dynamic_checkout -%}
@@ -108,7 +122,7 @@
         <button
           type="submit"
           name="add"
-          class="product-form__submit button button--full-width button--primary"
+          class="product-form__submit button button--full-width button--primary {% if nw_show_total %}nw-atc{% endif %}"
           disabled
         >
           {{ 'products.product.sold_out' | t }}

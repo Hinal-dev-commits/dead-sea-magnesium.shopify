@@ -4,9 +4,10 @@
   endif
 -%}
 {%- if product != blank -%}
+  {% render 'nw-section-style', settings: section.settings, section_id: section.id %}
   <product-info
     id="MainProduct-{{ section.id }}"
-    class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+    class="nw-section gradient color-{{ section.settings.color_scheme }}"
     data-section="{{ section.id }}"
     data-product-id="{{ product.id }}"
     {% comment %} data-update-url="true" {% endcomment %}
@@ -24,6 +25,8 @@
     {{ 'component-rating.css' | asset_url | stylesheet_tag }}
     {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
     {{ 'nw-product-info.css' | asset_url | stylesheet_tag }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+    {{ 'nw-product-gallery.css' | asset_url | stylesheet_tag }}
 
     {% unless product.has_only_default_variant %}
       {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -33,20 +36,6 @@
     {%- if product.quantity_price_breaks_configured? -%}
       {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
-
-    {%- style -%}
-      .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-      }
-
-      @media screen and (min-width: 750px) {
-        .section-{{ section.id }}-padding {
-          padding-top: {{ section.settings.padding_top }}px;
-          padding-bottom: {{ section.settings.padding_bottom }}px;
-        }
-      }
-    {%- endstyle -%}
 
     <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
@@ -90,6 +79,25 @@
           <div class="grid__item product__media-wrapper">
             {% comment %} {% render 'product-media-gallery', variant_images: variant_images %} {% endcomment %}
             {% render 'product-media-gallery-v2', product: product, variant_images: variant_images %}
+            {%- assign pdp_features = product.metafields.custom.features.value -%}
+            {%- if pdp_features.size > 0 -%}
+              <ul class="nw-gallery-highlights">
+                {%- for feature in pdp_features -%}
+                  <li class="nw-gallery-highlights__item">
+                    {%- if feature.icon.value != blank -%}
+                      <span class="nw-gallery-highlights__icon">
+                        {{
+                          feature.icon.value
+                          | image_url: width: 80
+                          | image_tag: loading: 'lazy', widths: '40, 80', sizes: '25px', alt: ''
+                        }}
+                      </span>
+                    {%- endif -%}
+                    <span class="nw-gallery-highlights__text">{{ feature.text.value | escape }}</span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
           </div>
           <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
             <section
@@ -511,12 +519,16 @@
                       product_form_id: product_form_id
                     %}
                   {%- when 'buy_buttons' -%}
+                    <p class="nw-refill-note">
+                      Blades refill every 6 weeks for £19.99, so your shave stays sharp. Change or cancel anytime.
+                    </p>
                     {%- render 'buy-buttons',
                       block: block,
                       product: product,
                       product_form_id: product_form_id,
                       section_id: section.id,
-                      show_pickup_availability: true
+                      show_pickup_availability: true,
+                      nw_show_total: true
                     -%}
                   {%- when 'rating' -%}
                     {%- if product.metafields.reviews.rating.value != blank -%}
@@ -707,6 +719,429 @@
                     </product-recommendations>
                   {%- when 'icon-with-text' -%}
                     {% render 'icon-with-text', block: block %}
+                  {%- when 'nw_review_header' -%}
+                    {%- liquid
+                      assign nw_heading = block.settings.heading
+                      if nw_heading == blank
+                        assign nw_heading = product.title | escape
+                      endif
+                      assign nw_rating = block.settings.rating
+                    -%}
+
+                    {%- capture nw_stars -%}
+                      {%- for i in (1..5) -%}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      {%- endfor -%}
+                    {%- endcapture -%}
+
+                    <div class="nw-review-header" {{ block.shopify_attributes }}>
+                      <div class="nw-review-header__top">
+                        <div class="nw-review-header__avatars">
+                          {%- for i in (1..3) -%}
+                            {%- assign avatar_file = 'nw-reviewer-' | append: i | append: '.png' -%}
+                            <span class="nw-review-header__avatar">
+                              <img
+                                src="{{ avatar_file | asset_url }}"
+                                alt=""
+                                width="26"
+                                height="26"
+                                loading="lazy"
+                                onerror="this.style.display='none'"
+                              >
+                            </span>
+                          {%- endfor -%}
+                        </div>
+
+                        <span
+                          class="nw-review-header__stars"
+                          role="img"
+                          aria-label="{{ nw_rating }} out of 5 stars"
+                        >
+                          <span class="nw-review-header__stars-row">{{ nw_stars }}</span>
+                          <span
+                            class="nw-review-header__stars-row nw-review-header__stars-row--filled"
+                            style="width: {{ nw_rating | times: 20 }}%"
+                          >
+                            {{- nw_stars -}}
+                          </span>
+                        </span>
+
+                        <span class="nw-review-header__divider"></span>
+                        <span class="nw-review-header__reviews rte">{{ block.settings.review_text }}</span>
+                        <span class="nw-review-header__divider"></span>
+                        <span class="nw-review-header__rated">#1 Rated</span>
+                      </div>
+
+                      <h1 class="nw-review-header__title rte">{{ nw_heading }}</h1>
+                    </div>
+                  {%- when 'nw_variant_cards' -%}
+                    {%- unless product.has_only_default_variant -%}
+                      {%- assign nw_option = product.options_with_values | first -%}
+                      <variant-selects
+                        id="variant-selects-{{ section.id }}"
+                        class="nw-variant-cards"
+                        data-section="{{ section.id }}"
+                        data-product-handle="{{ product.handle }}"
+                        data-product-title="{{ product.title | escape }}"
+                        data-product-id="{{ product.id }}"
+                        data-currency-code="{{ cart.currency.iso_code }}"
+                        data-selected-price-amount="{{ product.selected_or_first_available_variant.price | default: 0 | money_amount | escape }}"
+                        {{ block.shopify_attributes }}
+                      >
+                        <fieldset class="js product-form__input product-form__input--pill nw-variant-cards__list">
+                          <legend class="nw-variant-cards__heading rte">{{ block.settings.heading }}</legend>
+
+                          {%- for value in nw_option.values -%}
+                            {%- liquid
+                              assign card_variant = value.variant
+                              if card_variant == blank
+                                assign card_variant = product.variants[forloop.index0]
+                              endif
+                              assign kit_includes = card_variant.metafields.custom.kit_includes.value
+                              assign kit_label = card_variant.metafields.custom.kit_label.value
+                            -%}
+
+                            {%- capture input_id -%}
+                              {{ section.id }}-{{ nw_option.position }}-{{ forloop.index0 -}}
+                            {%- endcapture -%}
+
+                            <input
+                              type="radio"
+                              id="{{ input_id }}"
+                              name="{{ nw_option.name | escape }}-{{ nw_option.position }}"
+                              value="{{ value | escape }}"
+                              form="{{ product_form_id }}"
+                              {% if value.selected %}
+                                checked
+                              {% endif %}
+                              {% unless value.available %}
+                                class="disabled"
+                              {% endunless %}
+                              data-product-url="{{ value.product_url }}"
+                              data-option-value-id="{{ value.id }}"
+                              data-option-name="{{ nw_option.name | escape }}"
+                            >
+                            <label for="{{ input_id }}" class="nw-variant-card">
+                              {%- if kit_label != blank -%}
+                                <span class="nw-variant-card__badge">{{ kit_label | escape }}</span>
+                              {%- endif -%}
+
+                              <span class="nw-variant-card__main">
+                                <span class="nw-variant-card__image">
+                                  {%- if card_variant.featured_image != blank -%}
+                                    {{
+                                      card_variant.featured_image
+                                      | image_url: width: 120
+                                      | image_tag: loading: 'lazy', widths: '60, 120', sizes: '60px', alt: ''
+                                    }}
+                                  {%- endif -%}
+                                </span>
+
+                                <span class="nw-variant-card__info">
+                                  <span class="nw-variant-card__name">{{ value }}</span>
+                                  {%- if kit_includes.size > 0 -%}
+                                    <span class="nw-variant-card__list">
+                                      {%- for item in kit_includes -%}
+                                        <span class="nw-variant-card__item">
+                                          <span class="nw-variant-card__check">
+                                            <img
+                                              src="{{ 'nw-check.svg' | asset_url }}"
+                                              alt=""
+                                              width="20"
+                                              height="20"
+                                              loading="lazy"
+                                              onerror="this.style.display='none';this.parentElement.classList.add('is-missing')"
+                                            >
+                                          </span>
+                                          <span class="nw-variant-card__item-text">{{ item | escape }}</span>
+                                        </span>
+                                      {%- endfor -%}
+                                    </span>
+                                  {%- endif -%}
+                                </span>
+                              </span>
+
+                              <span class="nw-variant-card__prices">
+                                {%- if card_variant.compare_at_price > card_variant.price -%}
+                                  <s class="nw-variant-card__compare">{{ card_variant.compare_at_price | money }}</s>
+                                {%- endif -%}
+                                <span class="nw-variant-card__price">{{ card_variant.price | money }}</span>
+                              </span>
+
+                              <span class="visually-hidden label-unavailable">
+                                {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+                              </span>
+                            </label>
+                          {%- endfor -%}
+                        </fieldset>
+
+                        <script type="application/json" data-selected-variant>
+                          {{ product.selected_or_first_available_variant | json }}
+                        </script>
+                      </variant-selects>
+                    {%- endunless -%}
+                  {%- when 'nw_free_gifts' -%}
+                    {%- assign nw_gifts = product.metafields.custom.gift_products.value -%}
+                    {%- if nw_gifts.size > 0 -%}
+                      {%- assign nw_gift_total = 0 -%}
+                      {%- for gift in nw_gifts -%}
+                        {%- assign gift_value = gift.price -%}
+                        {%- if gift.compare_at_price > gift.price -%}
+                          {%- assign gift_value = gift.compare_at_price -%}
+                        {%- endif -%}
+                        {%- assign nw_gift_total = nw_gift_total | plus: gift_value -%}
+                      {%- endfor -%}
+                      {%- assign nw_gift_total_money = nw_gift_total | money_without_trailing_zeros -%}
+
+                      <div
+                        class="nw-free-gifts"
+                        style="
+                          --nw-gift-title: {{ block.settings.title_color }};
+                          --nw-gift-subtitle: {{ block.settings.subtitle_color }};
+                          --nw-gift-name: {{ block.settings.name_color }};
+                          --nw-gift-compare: {{ block.settings.compare_color }};
+                          --nw-gift-free: {{ block.settings.free_color }};
+                        "
+                        {{ block.shopify_attributes }}
+                      >
+                        <p class="nw-free-gifts__heading">
+                          {{- block.settings.heading | replace: '[total]', nw_gift_total_money -}}
+                        </p>
+
+                        <ul class="nw-free-gifts__list">
+                          {%- for gift in nw_gifts -%}
+                            {%- assign gift_value = gift.price -%}
+                            {%- if gift.compare_at_price > gift.price -%}
+                              {%- assign gift_value = gift.compare_at_price -%}
+                            {%- endif -%}
+
+                            {%- assign gift_variant = gift.selected_or_first_available_variant -%}
+                            <li
+                              class="nw-free-gifts__card"
+                              {% if gift_variant.available %}
+                                data-nw-gift
+                                data-variant-id="{{ gift_variant.id }}"
+                                data-compare="{{ gift_value }}"
+                              {% endif %}
+                            >
+                              <svg class="nw-free-gifts__check" viewBox="0 0 18 18" aria-hidden="true">
+                                <rect x="1" y="1" width="16" height="16" rx="3"></rect>
+                                <path d="M5 9.2l2.7 2.7 5.5-5.5"></path>
+                              </svg>
+
+                              <span class="nw-free-gifts__image">
+                                {%- if gift.featured_image != blank -%}
+                                  {{
+                                    gift.featured_image
+                                    | image_url: width: 160
+                                    | image_tag: loading: 'lazy', widths: '80, 160', sizes: '80px'
+                                  }}
+                                {%- endif -%}
+                              </span>
+
+                              <span class="nw-free-gifts__name">{{ gift.title | escape }}</span>
+
+                              <span class="nw-free-gifts__prices">
+                                {%- if gift_value > 0 -%}
+                                  <s class="nw-free-gifts__compare">{{ gift_value | money_without_trailing_zeros }}</s>
+                                {%- endif -%}
+                                <span class="nw-free-gifts__free">{{ block.settings.free_text | escape }}</span>
+                              </span>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                  {%- when 'nw_add_ons' -%}
+                    {%- assign nw_addons = product.metafields.custom.add_on_products.value -%}
+                    {%- if nw_addons.size > 0 -%}
+                      <div
+                        class="nw-add-ons"
+                        style="
+                          --nw-addon-title: {{ block.settings.title_color }};
+                          --nw-addon-subtitle: {{ block.settings.subtitle_color }};
+                          --nw-addon-name: {{ block.settings.name_color }};
+                          --nw-addon-desc: {{ block.settings.desc_color }};
+                          --nw-addon-compare: {{ block.settings.compare_color }};
+                          --nw-addon-price: {{ block.settings.price_color }};
+                          --nw-addon-button: {{ block.settings.button_color }};
+                        "
+                        {{ block.shopify_attributes }}
+                      >
+                        <p class="nw-add-ons__heading">{{ block.settings.heading }}</p>
+
+                        <ul class="nw-add-ons__list">
+                          {%- for addon in nw_addons -%}
+                            {%- liquid
+                              assign addon_variant = addon.selected_or_first_available_variant
+                              assign addon_desc = addon.metafields.custom.short_description.value
+                              if addon_desc == blank
+                                assign addon_desc = addon.description | strip_html | truncatewords: 10
+                              endif
+                            -%}
+
+                            <li class="nw-add-ons__card">
+                              <span class="nw-add-ons__image">
+                                {%- if addon.featured_image != blank -%}
+                                  {{
+                                    addon.featured_image
+                                    | image_url: width: 120
+                                    | image_tag: loading: 'lazy', widths: '60, 120', sizes: '60px'
+                                  }}
+                                {%- endif -%}
+                              </span>
+
+                              <span class="nw-add-ons__info">
+                                <span class="nw-add-ons__name">{{ addon.title | escape }}</span>
+                                {%- if addon_desc != blank -%}
+                                  <span class="nw-add-ons__desc">{{ addon_desc | escape }}</span>
+                                {%- endif -%}
+                              </span>
+
+                              <span class="nw-add-ons__side">
+                                <span class="nw-add-ons__prices">
+                                  {%- if addon_variant.compare_at_price > addon_variant.price -%}
+                                    <s class="nw-add-ons__compare">{{ addon_variant.compare_at_price | money }}</s>
+                                  {%- endif -%}
+                                  <span class="nw-add-ons__price">{{ addon_variant.price | money }}</span>
+                                </span>
+
+                                <button
+                                  type="button"
+                                  class="nw-add-ons__button"
+                                  data-nw-addon
+                                  data-variant-id="{{ addon_variant.id }}"
+                                  data-price="{{ addon_variant.price }}"
+                                  data-compare="{{ addon_variant.compare_at_price }}"
+                                  aria-pressed="false"
+                                  aria-label="{{ block.settings.button_text | escape }} {{ addon.title | escape }}"
+                                  {% unless addon_variant.available %}
+                                    disabled
+                                  {% endunless %}
+                                >
+                                  {%- if addon_variant.available -%}
+                                    <span class="nw-add-ons__label-add">
+                                      <svg viewBox="0 0 18 18" aria-hidden="true">
+                                        <path d="M9 3v12M3 9h12"></path>
+                                      </svg>
+                                      {{ block.settings.button_text | escape }}
+                                    </span>
+                                    <span class="nw-add-ons__label-added">✓ Added</span>
+                                  {%- else -%}
+                                    {{ 'products.product.sold_out' | t }}
+                                  {%- endif -%}
+                                </button>
+                              </span>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                  {%- when 'nw_sale_timer' -%}
+                    {%- assign nw_end = '' -%}
+                    {%- if block.settings.end_date != blank -%}
+                      {%- assign nw_end = block.settings.end_date | date: '%s' -%}
+                    {%- endif -%}
+
+                    <div
+                      class="nw-sale-timer"
+                      style="
+                        --nw-timer-bg: {{ block.settings.bg_color }};
+                        --nw-timer-heading: {{ block.settings.heading_color }};
+                        --nw-timer-number: {{ block.settings.number_color }};
+                        --nw-timer-label: {{ block.settings.label_color }};
+                        --nw-timer-text: {{ block.settings.text_color }};
+                      "
+                      {{ block.shopify_attributes }}
+                    >
+                      <div class="nw-sale-timer__countdown" data-nw-countdown data-end="{{ nw_end }}" hidden>
+                        <p class="nw-sale-timer__heading">{{ block.settings.heading | escape }}</p>
+
+                        <div class="nw-sale-timer__clock" role="timer">
+                          <span class="nw-sale-timer__unit">
+                            <span class="nw-sale-timer__number" data-hours>00</span>
+                            <span class="nw-sale-timer__label">Hrs</span>
+                          </span>
+                          <span class="nw-sale-timer__colon" aria-hidden="true">:</span>
+                          <span class="nw-sale-timer__unit">
+                            <span class="nw-sale-timer__number" data-minutes>00</span>
+                            <span class="nw-sale-timer__label">Min</span>
+                          </span>
+                          <span class="nw-sale-timer__colon" aria-hidden="true">:</span>
+                          <span class="nw-sale-timer__unit">
+                            <span class="nw-sale-timer__number" data-seconds>00</span>
+                            <span class="nw-sale-timer__label">Sec</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <ul class="nw-sale-timer__shipping">
+                        <li>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 5h12v11H2zM14 9h4l4 4v3h-8"></path>
+                            <circle cx="7" cy="17.5" r="2"></circle>
+                            <circle cx="17" cy="17.5" r="2"></circle>
+                          </svg>
+                          <span
+                            data-nw-delivery
+                            data-template="{{ block.settings.standard_text | escape }}"
+                            data-min="{{ block.settings.standard_min }}"
+                            data-max="{{ block.settings.standard_max }}"
+                          ></span>
+                        </li>
+                        <li>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13 2L5 13h6l-1 9 9-12h-6z"></path>
+                          </svg>
+                          <span
+                            data-nw-delivery
+                            data-template="{{ block.settings.express_text | escape }}"
+                            data-days="{{ block.settings.express_days }}"
+                          ></span>
+                        </li>
+                      </ul>
+                    </div>
+                  {%- when 'nw_specification' -%}
+                    {%- assign nw_specs = product.metafields.custom.specification.value -%}
+                    {%- if nw_specs.size > 0 -%}
+                      <ul
+                        class="nw-specification"
+                        style="--nw-spec-text: {{ block.settings.text_color }};"
+                        {{ block.shopify_attributes }}
+                      >
+                        {%- for spec in nw_specs -%}
+                          <li class="nw-specification__item">
+                            {%- if spec.image.value != blank -%}
+                              <span class="nw-specification__icon">
+                                {{
+                                  spec.image.value
+                                  | image_url: width: 80
+                                  | image_tag: loading: 'lazy', widths: '40, 80', sizes: '32px', alt: ''
+                                }}
+                              </span>
+                            {%- endif -%}
+                            <span class="nw-specification__text">{{ spec.text.value | escape }}</span>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  {%- when 'nw_warranty' -%}
+                    <div
+                      class="nw-warranty"
+                      {{ block.shopify_attributes }}
+                      style="
+                        --nw-warranty-bg: {{ block.settings.bg_color }};
+                        --nw-warranty-heading: {{ block.settings.heading_color }};
+                        --nw-warranty-text: {{ block.settings.text_color }};
+                      "
+                    >
+                      {%- if block.settings.heading != blank -%}
+                        <p class="nw-warranty__heading">{{ block.settings.heading | escape }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.text != blank -%}
+                        <p class="nw-warranty__text">{{ block.settings.text | escape }}</p>
+                      {%- endif -%}
+                    </div>
                   {%- when 'nw_features' -%}
                     {%- assign nw_features = product.metafields.custom.features.value -%}
                     {%- if nw_features.size > 0 -%}
@@ -905,6 +1340,8 @@
         {%- if product.media.size > 0 -%}
           <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
           <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
+          <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js" defer="defer"></script>
+          <script src="{{ 'nw-product-gallery.js' | asset_url }}" defer="defer"></script>
         {%- endif -%}
 
         {%- if first_3d_model -%}
@@ -2334,6 +2771,164 @@
       "limit": 1
     },
     {
+      "type": "nw_variant_cards",
+      "name": "NW Variant Cards",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<strong>1. Your kit.</strong> Which one is right for you?"
+        }
+      ]
+    },
+    {
+      "type": "nw_review_header",
+      "name": "NW Review Header",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Leave empty to show the product title"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "review_text",
+          "label": "Review text",
+          "default": "2,407 Reviews"
+        }
+      ]
+    },
+    {
+      "type": "nw_free_gifts",
+      "name": "NW Free Gifts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Use [total] to show the total gift value",
+          "default": "<strong>2. Free Gifts.</strong> Worth [total], in both kits."
+        },
+        { "type": "text", "id": "free_text", "label": "Free label", "default": "FREE" },
+        { "type": "color", "id": "title_color", "label": "Heading bold color", "default": "#000000" },
+        { "type": "color", "id": "subtitle_color", "label": "Heading text color", "default": "#666666" },
+        { "type": "color", "id": "name_color", "label": "Gift name color", "default": "#333232" },
+        { "type": "color", "id": "compare_color", "label": "Old price color", "default": "#B3B1B1" },
+        { "type": "color", "id": "free_color", "label": "Free label color", "default": "#E04713" }
+      ]
+    },
+    {
+      "type": "nw_add_ons",
+      "name": "NW Add Ons",
+      "limit": 1,
+      "settings": [
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<strong>3. Add Ons.</strong>" },
+        { "type": "text", "id": "button_text", "label": "Button text", "default": "Add" },
+        { "type": "color", "id": "title_color", "label": "Heading bold color", "default": "#000000" },
+        { "type": "color", "id": "subtitle_color", "label": "Heading text color", "default": "#666666" },
+        { "type": "color", "id": "name_color", "label": "Product name color", "default": "#323232" },
+        { "type": "color", "id": "desc_color", "label": "Description color", "default": "#333333" },
+        { "type": "color", "id": "compare_color", "label": "Old price color", "default": "#A2A2A2" },
+        { "type": "color", "id": "price_color", "label": "Price color", "default": "#000000" },
+        { "type": "color", "id": "button_color", "label": "Button color", "default": "#E04713" }
+      ]
+    },
+    {
+      "type": "nw_sale_timer",
+      "name": "NW Sale Timer",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Summer sale ends soon" },
+        { "type": "text", "id": "end_date", "label": "Sale end date and time", "info": "Format: 2026-12-31 23:59" },
+        {
+          "type": "text",
+          "id": "standard_text",
+          "label": "Standard shipping text",
+          "default": "Free standard shipping, arrives [from] to [to]"
+        },
+        {
+          "type": "range",
+          "id": "standard_min",
+          "label": "Standard: minimum working days",
+          "min": 1,
+          "max": 15,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "standard_max",
+          "label": "Standard: maximum working days",
+          "min": 1,
+          "max": 15,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "express_text",
+          "label": "Express shipping text",
+          "default": "Express, arrives [date]"
+        },
+        {
+          "type": "range",
+          "id": "express_days",
+          "label": "Express: days",
+          "min": 1,
+          "max": 7,
+          "step": 1,
+          "default": 1
+        },
+        { "type": "color", "id": "bg_color", "label": "Background color", "default": "#031620" },
+        { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#FFFFFF" },
+        { "type": "color", "id": "number_color", "label": "Timer number color", "default": "#C97455" },
+        { "type": "color", "id": "label_color", "label": "Timer label color", "default": "#FFFFFF" },
+        { "type": "color", "id": "text_color", "label": "Shipping text color", "default": "#FFFFFF" }
+      ]
+    },
+    {
+      "type": "nw_specification",
+      "name": "NW Specification",
+      "limit": 1,
+      "settings": [{ "type": "color", "id": "text_color", "label": "Text color", "default": "#333232" }]
+    },
+    {
+      "type": "nw_warranty",
+      "name": "Warranty box",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Lifetime warranty"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Every TrimPod comes with a 1-year warranty, extended for life while your blade refill plan is active."
+        },
+        { "type": "color", "id": "bg_color", "label": "Background color", "default": "#FFF5F2" },
+        { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#333232" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#333232" }
+      ]
+    },
+    {
       "type": "nw_accordion",
       "name": "NW Accordion",
       "settings": [
@@ -2514,27 +3109,81 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section padding"
     },
     {
       "type": "range",
       "id": "padding_top",
       "min": 0,
-      "max": 100,
+      "max": 200,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
+      "label": "Padding top (desktop)",
+      "default": 80
     },
     {
       "type": "range",
       "id": "padding_bottom",
       "min": 0,
-      "max": 100,
+      "max": 200,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
+      "label": "Padding bottom (desktop)",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top (mobile)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom (mobile)",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background type",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "color", "label": "Color" },
+        { "value": "gradient", "label": "Gradient" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "visible_if": "{{ section.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background gradient",
+      "visible_if": "{{ section.settings.bg_type == 'gradient' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.bg_type == 'image' }}"
     }
   ],
   "presets": [

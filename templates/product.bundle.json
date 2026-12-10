@@ -12,19 +12,61 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "title_ebDiGE": {
-          "type": "title",
-          "settings": {}
-        },
-        "price_HG9znm": {
-          "type": "price",
-          "settings": {}
-        },
-        "variant_picker_yrfzrR": {
-          "type": "variant_picker",
+        "nw_review_header_BzeWdM": {
+          "type": "nw_review_header",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "rating": 5,
+            "heading": "",
+            "review_text": "2,407 Reviews"
+          }
+        },
+        "nw_variant_cards_hk3m9g": {
+          "type": "nw_variant_cards",
+          "settings": {
+            "heading": "<strong>1. Your kit.</strong> Which one is right for you?"
+          }
+        },
+        "nw_free_gifts_qiUe78": {
+          "type": "nw_free_gifts",
+          "settings": {
+            "heading": "<strong>2. Free Gifts.</strong> Worth [total], in both kits.",
+            "free_text": "FREE",
+            "title_color": "#000000",
+            "subtitle_color": "#666666",
+            "name_color": "#333232",
+            "compare_color": "#b3b1b1",
+            "free_color": "#e04713"
+          }
+        },
+        "nw_add_ons_rTtFtq": {
+          "type": "nw_add_ons",
+          "settings": {
+            "heading": "<strong>3. Add Ons.</strong>",
+            "button_text": "Add",
+            "title_color": "#000000",
+            "subtitle_color": "#666666",
+            "name_color": "#323232",
+            "desc_color": "#333333",
+            "compare_color": "#a2a2a2",
+            "price_color": "#000000",
+            "button_color": "#e04713"
+          }
+        },
+        "nw_sale_timer_Afgy6R": {
+          "type": "nw_sale_timer",
+          "settings": {
+            "heading": "Summer sale ends soon",
+            "end_date": "2026-12-10 7:59",
+            "standard_text": "Free standard shipping, arrives [from] to [to]",
+            "standard_min": 1,
+            "standard_max": 5,
+            "express_text": "Express, arrives [date]",
+            "express_days": 1,
+            "bg_color": "#031620",
+            "heading_color": "#ffffff",
+            "number_color": "#c97455",
+            "label_color": "#ffffff",
+            "text_color": "#ffffff"
           }
         },
         "buy_buttons_GGFdJe": {
@@ -34,13 +76,33 @@
             "show_gift_card_recipient": true,
             "show_physical_stores": true
           }
+        },
+        "nw_specification_AfAXjf": {
+          "type": "nw_specification",
+          "settings": {
+            "text_color": "#333232"
+          }
+        },
+        "nw_warranty_bVXWbc": {
+          "type": "nw_warranty",
+          "settings": {
+            "heading": "Lifetime warranty",
+            "text": "Every TrimPod comes with a 1-year warranty, extended for life while your blade refill plan is active.",
+            "bg_color": "#fff5f2",
+            "heading_color": "#333232",
+            "text_color": "#333232"
+          }
         }
       },
       "block_order": [
-        "title_ebDiGE",
-        "price_HG9znm",
-        "variant_picker_yrfzrR",
-        "buy_buttons_GGFdJe"
+        "nw_review_header_BzeWdM",
+        "nw_variant_cards_hk3m9g",
+        "nw_free_gifts_qiUe78",
+        "nw_add_ons_rTtFtq",
+        "nw_sale_timer_Afgy6R",
+        "buy_buttons_GGFdJe",
+        "nw_specification_AfAXjf",
+        "nw_warranty_bVXWbc"
       ],
       "settings": {
         "product": "trimpod-3-0-the-ultimate-shaver-for-men",
@@ -56,7 +118,12 @@
         "hide_variants": false,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "bg_type": "none",
+        "bg_color": "",
+        "bg_gradient": ""
       }
     }
   },
