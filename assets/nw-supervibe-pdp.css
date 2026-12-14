@@ -1,5 +1,4 @@
 :root {
-    /* Colors */
     --sv-color-background: #FFF1E0;
     --sv-color-surface: #FFFFFF;
     --sv-color-text: #000000;
@@ -11,11 +10,9 @@
     --sv-color-price-original: #4C4C4C;
     --sv-color-cta-price-original: #505050;
 
-    /* Font families */
     --sv-font-body: "Degular", Arial, sans-serif;
     --sv-font-display: "Obviously", Arial, sans-serif;
 
-    /* Font sizes */
     --sv-text-small: 16px;
     --sv-text-body: 18px;
     --sv-text-emphasis: 20px;
@@ -23,7 +20,6 @@
     --sv-text-cta: 24px;
     --sv-text-product-title: 32px;
 
-    /* Font weights */
     --sv-weight-regular: 400;
     --sv-weight-medium: 500;
     --sv-weight-semibold: 600;
@@ -31,9 +27,148 @@
     --sv-weight-display-semibold: 560;
 }
 
-/* Section background and default font (the editor background setting still wins) */
 .nw-section {
     background: var(--sv-color-background);
     color: var(--sv-color-text);
     font-family: var(--sv-font-body);
+}
+
+/* ===== PDP layout: gallery (left) and product info (right) ===== */
+:root {
+    --sv-pdp-max-width: 1160px;
+    /* Figma: 1440 frame minus 140px padding on each side */
+    --sv-pdp-gap: 48px;
+    /* Figma: gap between the two columns */
+}
+
+/* Mobile first: one column, gallery on top, info below */
+.nw-section .product.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    max-width: var(--sv-pdp-max-width);
+    margin: 0 auto;
+}
+
+.nw-section .product.grid .product__media-wrapper,
+.nw-section .product.grid .product__info-wrapper {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Tablet: still one column, but not stretched too wide */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+    .nw-section .product.grid .product__media-wrapper {
+        max-width: 560px;
+        margin-inline: auto;
+    }
+
+    .nw-section .product.grid .product__info-wrapper {
+        max-width: 640px;
+        margin-inline: auto;
+    }
+}
+
+/* Desktop: two columns, same ratio as Figma (525 : 568) */
+@media screen and (min-width: 990px) {
+    .nw-section .product.grid {
+        grid-template-columns: minmax(0, 525fr) minmax(0, 568fr);
+        column-gap: var(--sv-pdp-gap);
+    }
+}
+
+/* ===== Product head: review, title, features ===== */
+.nw-section .sv-head {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 24px;
+    letter-spacing: 0;
+}
+
+.sv-head__review {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sv-head-review);
+    font-size: var(--sv-text-emphasis);
+    line-height: 1.25;
+}
+
+.sv-stars {
+    position: relative;
+    display: inline-block;
+    flex: none;
+}
+
+.sv-stars__row {
+    display: flex;
+}
+
+.sv-stars__row svg {
+    width: 22px;
+    height: 22px;
+    margin-right: -1.5px;
+    fill: var(--sv-color-surface);
+    stroke: #000;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+.sv-stars__row--filled {
+    position: absolute;
+    inset: 0;
+}
+
+.sv-stars__row--filled svg {
+    fill: var(--sv-color-rating);
+}
+
+.nw-section .sv-head__title {
+    margin: 8px 0 16px;
+    color: var(--sv-head-title);
+    font-family: var(--sv-font-display);
+    font-size: var(--sv-text-product-title);
+    font-weight: var(--sv-weight-display-semibold);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+/* Fills top to bottom, then left to right, as in Figma */
+.sv-head__features {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    justify-content: start;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--sv-head-feature);
+    font-size: var(--sv-text-body);
+    line-height: 24px;
+}
+
+.sv-head__feature {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sv-head__icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 549px) {
+    .sv-head__features {
+        grid-auto-flow: row;
+        grid-template-rows: none;
+        grid-template-columns: 1fr;
+    }
 }

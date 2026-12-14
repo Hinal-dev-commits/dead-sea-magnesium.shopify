@@ -12,46 +12,28 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "sv_product_head_bkLxAm": {
+          "type": "sv_product_head",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "rating": 5,
+            "review_text": "243 + Reviews",
+            "review_color": "#000000",
+            "title_color": "#434b92",
+            "feature_color": "#000000",
+            "feature_image_1": "shopify://shop_images/Frame_120.png",
+            "feature_text_1": "No crash or jitters",
+            "feature_image_2": "shopify://shop_images/Frame_120.png",
+            "feature_text_2": "Provides energy & focus",
+            "feature_image_3": "shopify://shop_images/Frame_120.png",
+            "feature_text_3": "Made with organic superfoods",
+            "feature_image_4": "shopify://shop_images/Frame_120.png",
+            "feature_text_4": "No added sugars"
           }
-        },
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
-          }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true,
-            "show_physical_stores": true
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {}
         }
       },
-      "block_order": ["vendor", "title", "price", "variant_picker", "quantity_selector", "buy_buttons", "description"],
+      "block_order": [
+        "sv_product_head_bkLxAm"
+      ],
       "settings": {
         "product": "supervibe-energy-bar",
         "enable_sticky_info": true,
@@ -93,5 +75,8 @@
       }
     }
   },
-  "order": ["main", "related-products"]
+  "order": [
+    "main",
+    "related-products"
+  ]
 }

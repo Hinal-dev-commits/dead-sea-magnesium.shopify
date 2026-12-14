@@ -111,6 +111,71 @@
                 {%- case block.type -%}
                   {%- when '@app' -%}
                     {% render block %}
+                  {%- when 'sv_product_head' -%}
+                    {%- capture sv_star -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+  {%- endcapture -%}
+
+                    <div
+                      class="sv-head"
+                      style="
+                        --sv-head-review: {{ block.settings.review_color }};
+                        --sv-head-title: {{ block.settings.title_color }};
+                        --sv-head-feature: {{ block.settings.feature_color }};
+                      "
+                      {{ block.shopify_attributes }}
+                    >
+                      <div class="sv-head__review">
+                        <span class="sv-stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
+                          <span class="sv-stars__row">
+                            {%- for i in (1..5) -%}
+                              {{ sv_star }}
+                            {%- endfor -%}
+                          </span>
+                          <span
+                            class="sv-stars__row sv-stars__row--filled"
+                            style="clip-path: inset(0 calc(100% - {{ block.settings.rating | times: 20 }}%) 0 0);"
+                          >
+                            {%- for i in (1..5) -%}
+                              {{ sv_star }}
+                            {%- endfor -%}
+                          </span>
+                        </span>
+                        {%- if block.settings.review_text != blank -%}
+                          <span class="sv-head__review-text">{{ block.settings.review_text | escape }}</span>
+                        {%- endif -%}
+                      </div>
+
+                      <h1 class="sv-head__title">{{ product.title | escape }}</h1>
+
+                      <ul class="sv-head__features">
+                        {%- for i in (1..4) -%}
+                          {%- liquid
+                            assign image_key = 'feature_image_' | append: i
+                            assign text_key = 'feature_text_' | append: i
+                            assign feature_image = block.settings[image_key]
+                            assign feature_text = block.settings[text_key]
+                          -%}
+                          {%- if feature_text != blank -%}
+                            <li class="sv-head__feature">
+                              {%- if feature_image != blank -%}
+                                {{
+                                  feature_image
+                                  | image_url: width: 72
+                                  | image_tag:
+                                    class: 'sv-head__icon',
+                                    loading: 'lazy',
+                                    widths: '24, 48, 72',
+                                    sizes: '24px',
+                                    alt: ''
+                                }}
+                              {%- endif -%}
+                              <span>{{ feature_text | escape }}</span>
+                            </li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
                   {%- when 'text' -%}
                     <p
                       class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
@@ -1378,6 +1443,29 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "sv_product_head",
+      "name": "SV Product Head",
+      "limit": 1,
+      "settings": [
+        { "type": "header", "content": "Review" },
+        { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 0.1, "default": 5 },
+        { "type": "text", "id": "review_text", "label": "Review text", "default": "243 + Reviews" },
+        { "type": "color", "id": "review_color", "label": "Review text color", "default": "#000000" },
+        { "type": "header", "content": "Title" },
+        { "type": "color", "id": "title_color", "label": "Title color", "default": "#434B92" },
+        { "type": "header", "content": "Features" },
+        { "type": "color", "id": "feature_color", "label": "Feature text color", "default": "#000000" },
+        { "type": "image_picker", "id": "feature_image_1", "label": "Icon 1 (left top)" },
+        { "type": "text", "id": "feature_text_1", "label": "Text 1", "default": "No crash or jitters" },
+        { "type": "image_picker", "id": "feature_image_2", "label": "Icon 2 (left bottom)" },
+        { "type": "text", "id": "feature_text_2", "label": "Text 2", "default": "Provides energy & focus" },
+        { "type": "image_picker", "id": "feature_image_3", "label": "Icon 3 (right top)" },
+        { "type": "text", "id": "feature_text_3", "label": "Text 3", "default": "Made with organic superfoods" },
+        { "type": "image_picker", "id": "feature_image_4", "label": "Icon 4 (right bottom)" },
+        { "type": "text", "id": "feature_text_4", "label": "Text 4", "default": "No added sugars" }
+      ]
     },
     {
       "type": "text",
