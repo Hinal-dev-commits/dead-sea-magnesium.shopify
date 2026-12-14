@@ -24,9 +24,10 @@
     {{ 'component-slider.css' | asset_url | stylesheet_tag }}
     {{ 'component-rating.css' | asset_url | stylesheet_tag }}
     {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
-    {{ 'nw-product-info.css' | asset_url | stylesheet_tag }}
+    {% comment %} {{ 'nw-product-info.css' | asset_url | stylesheet_tag }} {% endcomment %}
+    {{ 'nw-supervibe-pdp.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
-    {{ 'nw-product-gallery.css' | asset_url | stylesheet_tag }}
+    {% comment %} {{ 'nw-product-gallery.css' | asset_url | stylesheet_tag }} {% endcomment %}
 
     {% unless product.has_only_default_variant %}
       {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -39,7 +40,7 @@
 
     <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'nw-product-info.js' | asset_url }}" defer="defer"></script>
+    {% comment %} <script src="{{ 'nw-product-info.js' | asset_url }}" defer="defer"></script> {% endcomment %}
     {%- if product.quantity_price_breaks_configured? -%}
       <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
       <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -77,8 +78,8 @@
       <div class="page-width nw-container">
         <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
           <div class="grid__item product__media-wrapper">
-            {% comment %} {% render 'product-media-gallery', variant_images: variant_images %} {% endcomment %}
-            {% render 'product-media-gallery-v2', product: product, variant_images: variant_images %}
+            {% render 'product-media-gallery', variant_images: variant_images %}
+            {% comment %} {% render 'product-media-gallery-v2', product: product, variant_images: variant_images %} {% endcomment %}
             {%- assign pdp_features = product.metafields.custom.features.value -%}
             {%- if pdp_features.size > 0 -%}
               <ul class="nw-gallery-highlights">
@@ -1344,7 +1345,7 @@
           <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
           <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
           <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js" defer="defer"></script>
-          <script src="{{ 'nw-product-gallery.js' | asset_url }}" defer="defer"></script>
+          {% comment %} <script src="{{ 'nw-product-gallery.js' | asset_url }}" defer="defer"></script> {% endcomment %}
         {%- endif -%}
 
         {%- if first_3d_model -%}

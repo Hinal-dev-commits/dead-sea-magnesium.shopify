@@ -1,0 +1,39 @@
+:root {
+    /* Colors */
+    --sv-color-background: #FFF1E0;
+    --sv-color-surface: #FFFFFF;
+    --sv-color-text: #000000;
+    --sv-color-border: #000000;
+    --sv-color-heading: #434B92;
+    --sv-color-accent: #69C6C1;
+    --sv-color-selected: #E6C7F2;
+    --sv-color-rating: #FFD321;
+    --sv-color-price-original: #4C4C4C;
+    --sv-color-cta-price-original: #505050;
+
+    /* Font families */
+    --sv-font-body: "Degular", Arial, sans-serif;
+    --sv-font-display: "Obviously", Arial, sans-serif;
+
+    /* Font sizes */
+    --sv-text-small: 16px;
+    --sv-text-body: 18px;
+    --sv-text-emphasis: 20px;
+    --sv-text-section-label: 22px;
+    --sv-text-cta: 24px;
+    --sv-text-product-title: 32px;
+
+    /* Font weights */
+    --sv-weight-regular: 400;
+    --sv-weight-medium: 500;
+    --sv-weight-semibold: 600;
+    --sv-weight-bold: 700;
+    --sv-weight-display-semibold: 560;
+}
+
+/* Section background and default font (the editor background setting still wins) */
+.nw-section {
+    background: var(--sv-color-background);
+    color: var(--sv-color-text);
+    font-family: var(--sv-font-body);
+}

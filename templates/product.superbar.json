@@ -42,18 +42,13 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": true,
+            "show_physical_stores": true
           }
         },
         "description": {
           "type": "description",
           "settings": {}
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
-          }
         }
       },
       "block_order": [
@@ -63,10 +58,10 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
-        "description",
-        "share"
+        "description"
       ],
       "settings": {
+        "product": "supervibe-energy-bar",
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_size": "large",
@@ -79,14 +74,12 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 12
-      }
-    },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "padding_bottom": 12,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "bg_type": "none",
+        "bg_color": "",
+        "bg_gradient": ""
       }
     },
     "related-products": {
@@ -108,5 +101,8 @@
       }
     }
   },
-  "order": ["main", "disclosures", "related-products"]
+  "order": [
+    "main",
+    "related-products"
+  ]
 }
