@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Archivo:wdth,wght@112,500..800&display=swap");
+
 :root {
     --sv-color-background: #FFF1E0;
     --sv-color-surface: #FFFFFF;
@@ -10,8 +12,10 @@
     --sv-color-price-original: #4C4C4C;
     --sv-color-cta-price-original: #505050;
 
-    --sv-font-body: "Degular", Arial, sans-serif;
-    --sv-font-display: "Obviously", Arial, sans-serif;
+    /* --sv-font-body: "Degular", Arial, sans-serif;
+    --sv-font-display: "Obviously", Arial, sans-serif; */
+    --sv-font-body: "DM Sans", Arial, sans-serif;
+    --sv-font-display: "Archivo", Arial, sans-serif;
 
     --sv-text-small: 16px;
     --sv-text-body: 18px;
@@ -291,13 +295,14 @@
 .sv-flavour__info {
     flex: 1 0 auto;
     min-width: min-content;
+    max-width: 30px;
 }
 
 .sv-flavour__image {
     flex: 0 1 74px;
     align-self: flex-end;
     width: 74px;
-    min-width: 44px;
+    min-width: 70px;
     height: 61px;
     object-fit: contain;
 }
@@ -318,7 +323,7 @@
 }
 
 .sv-flavour__desc {
-    font-size: var(--sv-text-small);
+    font-size: 15px;
     font-weight: var(--sv-weight-medium);
     line-height: 1.15;
 }
@@ -330,6 +335,13 @@
     width: 150px;
     height: 111px;
 }
+/* .nw-section .sv-flavour__card--featured .sv-flavour__image {
+    position: absolute;
+    top: -29px;
+    right: 10px;
+    width: 136px;
+    height: 128px;
+} */
 
 .sv-flavour__badge {
     position: absolute;
@@ -341,7 +353,7 @@
     border: 1px solid var(--sv-color-border);
     border-radius: 2px;
     font-size: var(--sv-text-small);
-    font-weight: var(--sv-weight-semibold);
+    font-weight: var(--sv-weight-medium);
     line-height: 1.2;
 }
 
@@ -450,7 +462,7 @@
     color: var(--sv-color-text);
     font-family: var(--sv-font-body);
     font-size: var(--sv-text-emphasis);
-    font-weight: var(--sv-weight-semibold);
+    font-weight: var(--sv-weight-medium);
     line-height: 1.2;
     letter-spacing: 0;
     text-align: center;
@@ -479,7 +491,7 @@
 
 .sv-quantity__price {
     font-size: var(--sv-text-emphasis);
-    font-weight: var(--sv-weight-semibold);
+    font-weight: var(--sv-weight-medium);
 }
 
 .sv-quantity__badge {
@@ -493,7 +505,7 @@
     border-radius: 2px;
     color: var(--sv-color-text);
     font-size: var(--sv-text-small);
-    font-weight: var(--sv-weight-semibold);
+    font-weight: var(--sv-weight-medium);
     line-height: 1.2;
     white-space: nowrap;
 }
@@ -655,7 +667,7 @@
 
 .sv-plan__price {
     font-size: var(--sv-text-emphasis);
-    font-weight: var(--sv-weight-semibold);
+    font-weight: var(--sv-weight-medium);
 }
 
 .sv-plan__badge {
@@ -667,7 +679,7 @@
     border: 1px solid var(--sv-color-border);
     border-radius: 2px;
     font-size: var(--sv-text-small);
-    font-weight: var(--sv-weight-semibold);
+    font-weight: var(--sv-weight-medium);
     line-height: 1.2;
 }
 
