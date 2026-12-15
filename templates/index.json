@@ -9,78 +9,259 @@
  */
 {
   "sections": {
-    "featured_product_fUHzwz": {
-      "type": "featured-product",
+    "nw_hero_FRAEFq": {
+      "type": "nw-hero",
+      "name": "NW Hero Product",
+      "settings": {
+        "image_position": "left",
+        "image_bg_color": "#ffffff",
+        "badge_text": "160 MG",
+        "badge_text_color": "#1d7879",
+        "badge_border_color": "#1d7879",
+        "star_count": 5,
+        "star_color": "#d7a718",
+        "review_text": "<strong>5/5 stars | 1,229+ reviews |</strong> 100,000+ customers served",
+        "text_color": "#000000",
+        "heading": "<em>Sleep's hard.</em> Based makes it easy.",
+        "heading_tag": "h1",
+        "heading_color": "#000000",
+        "heading_size": 50,
+        "heading_size_mobile": 32,
+        "purchase_text": "<strong>329+</strong> purchased in the last 24 hours",
+        "purchase_text_color": "#000000",
+        "purchase_bg_color": "#d5e4e4",
+        "purchase_dot_color": "#1d7879",
+        "button_label": "<p>Get 49% off + Free Delivery</p>",
+        "button_link": "",
+        "button_style": "dark",
+        "guarantee_text": "Try It Risk-Free for 30 Days",
+        "bg_type": "color",
+        "bg_color": "#f4f8f8",
+        "bg_gradient": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_benefits_qKTaUF": {
+      "type": "nw-benefits",
       "blocks": {
-        "text_4HQ4id": {
-          "type": "text",
+        "benefit_hPn8jP": {
+          "type": "benefit",
           "settings": {
-            "text": "{{ section.settings.product.vendor }}",
-            "text_style": "uppercase"
+            "title": "Sleep & Calm",
+            "description": "<p>Magnesium bound to glycine, an amino acid your body already uses to quiet nerve signalling. Two calming compounds in one molecule, gentle enough to take every night.</p>",
+            "subtitle": "Bisglycinate · Glycine",
+            "open_by_default": false
           }
         },
-        "title_XGwCwR": {
-          "type": "title",
+        "benefit_b4nzLW": {
+          "type": "benefit",
           "settings": {
-            "heading_size": "h1"
+            "title": "Muscle & Recovery",
+            "description": "<p>Relaxation is an active process, not the absence of contraction. Magnesium is what muscle fibres use to let go, which is why cramps and twitching ease as stores refill.</p>",
+            "subtitle": "Cramps · Night Twitching",
+            "open_by_default": false
           }
         },
-        "price_PVycB3": {
-          "type": "price",
-          "settings": {}
-        },
-        "variant_picker_w8AQYc": {
-          "type": "variant_picker",
+        "benefit_jFDXmB": {
+          "type": "benefit",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "title": "Energy & Focus",
+            "description": "<p>Magnesium bound to glycine, an amino acid your body already uses to support energy production and mental clarity. Two supportive compounds in one molecule, gentle enough for daily use.</p>",
+            "subtitle": "Energy Production · Mental Clarity",
+            "open_by_default": false
           }
         },
-        "quantity_selector_yHBcXL": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons_xnPdP8": {
-          "type": "buy_buttons",
+        "benefit_VmbXQQ": {
+          "type": "benefit",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "share_yKXcjR": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
+            "title": "Stress Response",
+            "description": "<p>Magnesium has a stabilising role in the nervous system. That is the mechanism behind the clenched jaw easing and the shoulders finally dropping.</p>",
+            "subtitle": "Nervous System · Tension",
+            "open_by_default": false
           }
         }
       },
       "block_order": [
-        "text_4HQ4id",
-        "title_XGwCwR",
-        "price_PVycB3",
-        "variant_picker_w8AQYc",
-        "quantity_selector_yHBcXL",
-        "buy_buttons_xnPdP8",
-        "share_yKXcjR"
+        "benefit_hPn8jP",
+        "benefit_b4nzLW",
+        "benefit_jFDXmB",
+        "benefit_VmbXQQ"
       ],
-      "name": "t:sections.featured-product.presets.name",
+      "name": "NW Benefits",
       "settings": {
-        "product": "supervibe-energy-bar",
-        "color_scheme": "",
-        "secondary_background": false,
-        "media_size": "medium",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "media_position": "left",
-        "image_zoom": "lightbox",
-        "hide_variants": false,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "heading": "Dead Sea <em>Magnesium</em> Glycinate",
+        "subtitle": "<p>One mineral, fully chelated. We obsess over what goes in, and what stays out.</p>",
+        "enable_float": true,
+        "float_distance": 16,
+        "float_duration": 4,
+        "button_label": "<p>View Supplements Facts</p>",
+        "button_link": "",
+        "button_style": "light",
+        "guarantee_text": "",
+        "bg_type": "color",
+        "bg_color": "#FFFFFF",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_compare_xRUd4Y": {
+      "type": "nw-compare",
+      "blocks": {
+        "row_pcpg8D": {
+          "type": "row",
+          "settings": {
+            "label": "Cost per night",
+            "price_row": true,
+            "col1_type": "text",
+            "col1_text": "$1.20",
+            "col1_stars": 5,
+            "col2_type": "text",
+            "col2_text": "$3.20",
+            "col2_stars": 5,
+            "col3_type": "text",
+            "col3_text": "$1.52",
+            "col3_stars": 5
+          }
+        },
+        "row_KfmTUe": {
+          "type": "row",
+          "settings": {
+            "label": "Gentle nightly?",
+            "price_row": false,
+            "col1_type": "stars",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "stars",
+            "col2_text": "add text",
+            "col2_stars": 3,
+            "col3_type": "stars",
+            "col3_text": "add text",
+            "col3_stars": 2
+          }
+        },
+        "row_LXCzG3": {
+          "type": "row",
+          "settings": {
+            "label": "Fully chelated?",
+            "price_row": false,
+            "col1_type": "check",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "text",
+            "col2_text": "Partial",
+            "col2_stars": 5,
+            "col3_type": "cross",
+            "col3_text": "add text",
+            "col3_stars": 5
+          }
+        },
+        "row_eG38CE": {
+          "type": "row",
+          "settings": {
+            "label": "Named source?",
+            "price_row": false,
+            "col1_type": "check",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "cross",
+            "col2_text": "add text",
+            "col2_stars": 5,
+            "col3_type": "cross",
+            "col3_text": "add text",
+            "col3_stars": 5
+          }
+        },
+        "row_tCYQKR": {
+          "type": "row",
+          "settings": {
+            "label": "Elemental magnesium (160mg)",
+            "price_row": false,
+            "col1_type": "text",
+            "col1_text": "160mg",
+            "col1_stars": 5,
+            "col2_type": "text",
+            "col2_text": "Not stated",
+            "col2_stars": 5,
+            "col3_type": "text",
+            "col3_text": "Poorly absorbed",
+            "col3_stars": 5
+          }
+        },
+        "row_CL9mpX": {
+          "type": "row",
+          "settings": {
+            "label": "COA published?",
+            "price_row": false,
+            "col1_type": "check",
+            "col1_text": "add text",
+            "col1_stars": 5,
+            "col2_type": "cross",
+            "col2_text": "add text",
+            "col2_stars": 5,
+            "col3_type": "cross",
+            "col3_text": "add text",
+            "col3_stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "row_pcpg8D",
+        "row_KfmTUe",
+        "row_LXCzG3",
+        "row_eG38CE",
+        "row_tCYQKR",
+        "row_CL9mpX"
+      ],
+      "name": "NW Compare",
+      "settings": {
+        "heading": "US VS. THEM",
+        "subtitle": "<p>How we stack up against the alternatives.</p>",
+        "product_1_name": "BASED DEAD SEA",
+        "product_2_name": "BUFFERED GLYCINATE",
+        "product_3_name": "OXIDE BLEND",
+        "bg_type": "color",
+        "bg_color": "#FFFFFF",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "nw_research_XP77X7": {
+      "type": "nw-research",
+      "name": "NW Research",
+      "settings": {
+        "image_position": "left",
+        "heading": "Tested for those who test themselves.",
+        "heading_color": "#000000",
+        "description": "<p>We set the bar for quality. From sourcing and chelation through to manufacturing and batch testing, every capsule is backed by protocols designed to make the label claim checkable rather than trusted.</p><p>Every batch is tested by an accredited third-party lab for heavy metals, and the certificate is published in full.</p>",
+        "description_color": "#000000",
+        "button_label": "<p>Our Certificate of Analysis</p>",
+        "button_link": "",
+        "button_style": "light",
+        "guarantee_text": "",
+        "guarantee_color": "#000000",
+        "bg_type": "color",
+        "bg_color": "#FFFFFF",
+        "bg_gradient": "",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     }
   },
   "order": [
-    "featured_product_fUHzwz"
+    "nw_hero_FRAEFq",
+    "nw_benefits_qKTaUF",
+    "nw_research_XP77X7",
+    "nw_compare_xRUd4Y"
   ]
 }
