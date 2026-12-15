@@ -1001,8 +1001,12 @@
     visibility: visible;
 }
 
+.nw-section .sv-accordion__content p {
+    margin: 0;
+}
+
 .nw-section .sv-accordion__content {
-    padding: 0 16px 18px;
+    padding: 0 16px 0;
     font-size: var(--sv-text-body);
     font-weight: var(--sv-weight-regular);
     line-height: 1.4;
