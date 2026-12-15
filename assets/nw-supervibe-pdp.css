@@ -328,20 +328,22 @@
     line-height: 1.15;
 }
 
-.nw-section .sv-flavour__card--featured .sv-flavour__image {
+/* .nw-section .sv-flavour__card--featured .sv-flavour__image {
     position: absolute;
     top: -19px;
     right: 10px;
     width: 150px;
     height: 111px;
-}
-/* .nw-section .sv-flavour__card--featured .sv-flavour__image {
-    position: absolute;
-    top: -29px;
-    right: 10px;
-    width: 136px;
-    height: 128px;
 } */
+
+.nw-section .sv-flavour__card--featured .sv-flavour__image {
+    position: absolute;
+    top: 0px;
+    right: -31px;
+    width: 180px;
+    min-width: 0;
+    /* height: auto; */
+}
 
 .sv-flavour__badge {
     position: absolute;
@@ -405,6 +407,11 @@
 
     .sv-flavour__badge {
         right: 16px;
+    }
+
+    .nw-section .sv-flavour__card--featured .sv-flavour__image {
+        width: 120px;
+        height: auto;
     }
 }
 
