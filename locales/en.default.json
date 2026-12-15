@@ -389,6 +389,16 @@
       "min_error": "This item has a minimum of {{ min }}",
       "max_error": "This item has a maximum of {{ max }}",
       "step_error": "You can only add this item in increments of {{ step }}"
+    },
+    "main-product": {
+      "blocks": {
+        "buy_buttons": {
+          "refill_note": "Blades refill every 6 weeks for £19.99, so your shave stays sharp. Change or cancel anytime."
+        },
+        "nw_review_header": {
+          "rated": "#1 Rated"
+        }
+      }
     }
   },
   "localization": {

@@ -29,10 +29,59 @@
             "feature_image_4": "shopify://shop_images/Frame_120.png",
             "feature_text_4": "No added sugars"
           }
+        },
+        "sv_variant_picker_J3zPtx": {
+          "type": "sv_variant_picker",
+          "settings": {
+            "flavour_option_name": "Flavours",
+            "flavour_label": "Flavour:",
+            "flavour_text": "<p><strong>Blueberry Bliss</strong> (like a blueberry pancake), <strong>Chocolate Dream</strong> (fudgy but not too sweet), and <strong>Matcha Magic</strong> (smooth, mellow, and clean).</p>",
+            "featured_value": "SuperSampler",
+            "featured_text": "2x Blueberry bliss, 2x Chocolate dream, 2x Matcha magic",
+            "featured_badge": "Bestseller!",
+            "quantity_option_name": "Quantity",
+            "quantity_label": "Quantity:",
+            "save_label": "Save"
+          }
+        },
+        "sv_subscribe_QKfEnF": {
+          "type": "sv_subscribe",
+          "settings": {
+            "frequency_heading": "Frequency:",
+            "once_value": "One time",
+            "subscribe_title": "Subscribe & save",
+            "save_label": "Save",
+            "default_subscribe": true,
+            "default_plan": 2,
+            "benefit_1": "Early Access to new products",
+            "benefit_2": "Pause or Cancel anytime",
+            "benefit_3": "Free shipping",
+            "quantity_option_name": "Quantity",
+            "once_title": "One time purchase"
+          }
+        },
+        "buy_buttons_fFCMHh": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_physical_stores": true
+          }
+        },
+        "sv_accordion_jFHLew": {
+          "type": "sv_accordion",
+          "settings": {
+            "open_first": false,
+            "single_open": true
+          }
         }
       },
       "block_order": [
-        "sv_product_head_bkLxAm"
+        "sv_product_head_bkLxAm",
+        "sv_variant_picker_J3zPtx",
+        "sv_subscribe_QKfEnF",
+        "buy_buttons_fFCMHh",
+        "sv_accordion_jFHLew"
       ],
       "settings": {
         "product": "supervibe-energy-bar",

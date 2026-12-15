@@ -1,3 +1,14 @@
+{% doc %}
+  Renders the main product page section.
+
+  Displays product media, variant picker, buy buttons, and all product info blocks.
+  Handles both the product template (uses the page's own product) and other
+  templates (uses the section's product setting).
+
+  @example
+  {% section 'main-product' %}
+{% enddoc %}
+
 {%- liquid
   if template.name != 'product'
     assign product = section.settings.product
@@ -10,7 +21,6 @@
     class="nw-section gradient color-{{ section.settings.color_scheme }}"
     data-section="{{ section.id }}"
     data-product-id="{{ product.id }}"
-    {% comment %} data-update-url="true" {% endcomment %}
     data-update-url="{% if template.name == 'product' %}true{% else %}false{% endif %}"
     data-url="{{ product.url }}"
 
@@ -24,11 +34,9 @@
     {{ 'component-slider.css' | asset_url | stylesheet_tag }}
     {{ 'component-rating.css' | asset_url | stylesheet_tag }}
     {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
-    {% comment %} {{ 'nw-product-info.css' | asset_url | stylesheet_tag }} {% endcomment %}
     {{ 'nw-supervibe-pdp.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'nw-supervibe-pdp.js' | asset_url }}" defer="defer"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
-    {% comment %} {{ 'nw-product-gallery.css' | asset_url | stylesheet_tag }} {% endcomment %}
-
     {% unless product.has_only_default_variant %}
       {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
       {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
@@ -40,7 +48,6 @@
 
     <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-    {% comment %} <script src="{{ 'nw-product-info.js' | asset_url }}" defer="defer"></script> {% endcomment %}
     {%- if product.quantity_price_breaks_configured? -%}
       <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
       <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -74,12 +81,10 @@
 
     {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
     <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-      {% comment %} <div class="page-width"> {% endcomment %}
       <div class="page-width nw-container">
         <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
           <div class="grid__item product__media-wrapper">
             {% render 'product-media-gallery', variant_images: variant_images %}
-            {% comment %} {% render 'product-media-gallery-v2', product: product, variant_images: variant_images %} {% endcomment %}
             {%- assign pdp_features = product.metafields.custom.features.value -%}
             {%- if pdp_features.size > 0 -%}
               <ul class="nw-gallery-highlights">
@@ -112,10 +117,6 @@
                   {%- when '@app' -%}
                     {% render block %}
                   {%- when 'sv_product_head' -%}
-                    {%- capture sv_star -%}
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-  {%- endcapture -%}
-
                     <div
                       class="sv-head"
                       style="
@@ -126,21 +127,7 @@
                       {{ block.shopify_attributes }}
                     >
                       <div class="sv-head__review">
-                        <span class="sv-stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
-                          <span class="sv-stars__row">
-                            {%- for i in (1..5) -%}
-                              {{ sv_star }}
-                            {%- endfor -%}
-                          </span>
-                          <span
-                            class="sv-stars__row sv-stars__row--filled"
-                            style="clip-path: inset(0 calc(100% - {{ block.settings.rating | times: 20 }}%) 0 0);"
-                          >
-                            {%- for i in (1..5) -%}
-                              {{ sv_star }}
-                            {%- endfor -%}
-                          </span>
-                        </span>
+                        {% render 'star-rating', rating: block.settings.rating, classes: ' sv-stars' %}
                         {%- if block.settings.review_text != blank -%}
                           <span class="sv-head__review-text">{{ block.settings.review_text | escape }}</span>
                         {%- endif -%}
@@ -176,6 +163,430 @@
                         {%- endfor -%}
                       </ul>
                     </div>
+                  {%- when 'sv_variant_picker' -%}
+                    {%- unless product.has_only_default_variant -%}
+                      {%- assign sv_flavours = product.metafields.custom.flavours.value -%}
+                      {%- assign featured_key = block.settings.featured_value | strip | downcase -%}
+
+                      <variant-selects
+                        id="variant-selects-{{ section.id }}"
+                        class="sv-variants"
+                        data-section="{{ section.id }}"
+                        data-product-handle="{{ product.handle }}"
+                        data-product-title="{{ product.title | escape }}"
+                        data-product-id="{{ product.id }}"
+                        data-currency-code="{{ cart.currency.iso_code }}"
+                        data-selected-price-amount="{{ product.selected_or_first_available_variant.price | default: 0 | money_amount | escape }}"
+                        {{ block.shopify_attributes }}
+                      >
+                        {%- for option in product.options_with_values -%}
+                          {%- if option.name == block.settings.flavour_option_name -%}
+                            <fieldset class="js product-form__input sv-flavour">
+                              <legend class="sv-flavour__heading">
+                                {{ block.settings.flavour_label | escape }}
+                                <span class="sv-flavour__current" data-selected-value>
+                                  {{- option.selected_value | escape -}}
+                                </span>
+                              </legend>
+
+                              {%- if block.settings.flavour_text != blank -%}
+                                <div class="sv-flavour__text rte">{{ block.settings.flavour_text }}</div>
+                              {%- endif -%}
+
+                              <div class="sv-flavour__cards">
+                                {%- for value in option.values -%}
+                                  {%- capture value_name -%}{{ value }}{%- endcapture -%}
+                                  {%- assign value_key = value_name | strip | downcase -%}
+                                  {%- assign is_featured = false -%}
+                                  {%- if value_key == featured_key -%}
+                                    {%- assign is_featured = true -%}
+                                  {%- endif -%}
+
+                                  {%- comment -%} Image: first from the Flavour entry, then from the variant {%- endcomment -%}
+                                  {%- assign card_image = null -%}
+                                  {%- for item in sv_flavours -%}
+                                    {%- capture item_name -%}{{ item.name.value | default: item.name }}{%- endcapture -%}
+                                    {%- assign item_key = item_name | strip | downcase -%}
+                                    {%- if item_key == value_key -%}
+                                      {%- assign card_image = item.image.value | default: item.image -%}
+                                      {%- break -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                  {%- if card_image == blank -%}
+                                    {%- for item in product.variants -%}
+                                      {%- if item.options contains value_name and item.featured_image != blank -%}
+                                        {%- assign card_image = item.featured_image -%}
+                                        {%- break -%}
+                                      {%- endif -%}
+                                    {%- endfor -%}
+                                  {%- endif -%}
+
+                                  {%- capture input_id -%}
+                                    {{ section.id }}-{{ option.position }}-{{ forloop.index0 }}
+                                  {%- endcapture -%}
+
+                                  <input
+                                    type="radio"
+                                    id="{{ input_id }}"
+                                    class="sv-flavour__input{% unless value.available %} disabled{% endunless %}"
+                                    name="{{ option.name | escape }}"
+                                    value="{{ value | escape }}"
+                                    form="{{ product_form_id }}"
+                                    {% if value.selected %}
+                                      checked
+                                    {% endif %}
+                                    data-product-url="{{ value.product_url }}"
+                                    data-option-value-id="{{ value.id }}"
+                                  >
+                                  <label
+                                    for="{{ input_id }}"
+                                    class="sv-flavour__card{% if is_featured %} sv-flavour__card--featured{% endif %}"
+                                  >
+                                    {%- if is_featured and block.settings.featured_badge != blank -%}
+                                      <span class="sv-flavour__badge">
+                                        {{- block.settings.featured_badge | escape -}}
+                                      </span>
+                                    {%- endif -%}
+
+                                    <span class="sv-flavour__info">
+                                      <span class="sv-flavour__name">{{ value }}</span>
+                                      {%- if is_featured and block.settings.featured_text != blank -%}
+                                        <span class="sv-flavour__desc">
+                                          {{- block.settings.featured_text | escape -}}
+                                        </span>
+                                      {%- endif -%}
+                                    </span>
+
+                                    {%- if card_image != blank -%}
+                                      {{
+                                        card_image
+                                        | image_url: width: 240
+                                        | image_tag:
+                                          class: 'sv-flavour__image',
+                                          loading: 'lazy',
+                                          widths: '120, 240',
+                                          sizes: '120px',
+                                          alt: ''
+                                      }}
+                                    {%- endif -%}
+
+                                    <span class="visually-hidden label-unavailable">
+                                      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+                                    </span>
+                                  </label>
+                                {%- endfor -%}
+                              </div>
+                            </fieldset>
+                          {%- elsif option.name == block.settings.quantity_option_name -%}
+                            <fieldset class="js product-form__input sv-quantity">
+                              <legend class="sv-quantity__heading">
+                                {{ block.settings.quantity_label | escape }}
+                                <span class="sv-quantity__current" data-selected-value>
+                                  {{- option.selected_value | escape -}}
+                                </span>
+                              </legend>
+
+                              <div class="sv-quantity__list">
+                                {%- for value in option.values -%}
+                                  {%- capture value_name -%}{{ value }}{%- endcapture -%}
+
+                                  {%- comment -%} Pack count from the name: "3-pack" gives 3 {%- endcomment -%}
+                                  {%- assign pack_count = value_name | split: '-' | first | plus: 0 -%}
+                                  {%- if pack_count < 1 -%}
+                                    {%- assign pack_count = 1 -%}
+                                  {%- endif -%}
+                                  {%- assign pack_count_float = pack_count | times: 1.0 -%}
+
+                                  {%- comment -%} Variant of this pack size (all flavours have the same price) {%- endcomment -%}
+                                  {%- assign pack_variant = null -%}
+                                  {%- for item in product.variants -%}
+                                    {%- if item.options contains value_name -%}
+                                      {%- assign pack_variant = item -%}
+                                      {%- break -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+
+                                  {%- comment -%} Price of ONE pack, and the saving {%- endcomment -%}
+                                  {%- assign per_pack_price = pack_variant.price
+                                    | divided_by: pack_count_float
+                                    | round
+                                  -%}
+                                  {%- assign per_pack_compare = 0 -%}
+                                  {%- assign save_percent = 0 -%}
+                                  {%- if pack_variant.compare_at_price > pack_variant.price -%}
+                                    {%- assign per_pack_compare = pack_variant.compare_at_price
+                                      | divided_by: pack_count_float
+                                      | round
+                                    -%}
+                                    {%- assign save_percent = pack_variant.compare_at_price
+                                      | minus: pack_variant.price
+                                      | times: 100.0
+                                      | divided_by: pack_variant.compare_at_price
+                                      | round
+                                    -%}
+                                  {%- endif -%}
+
+                                  {%- capture input_id -%}
+                                    {{ section.id }}-{{ option.position }}-{{ forloop.index0 }}
+                                  {%- endcapture -%}
+
+                                  <input
+                                    type="radio"
+                                    id="{{ input_id }}"
+                                    class="sv-quantity__input{% unless value.available %} disabled{% endunless %}"
+                                    name="{{ option.name | escape }}"
+                                    value="{{ value | escape }}"
+                                    form="{{ product_form_id }}"
+                                    {% if value.selected %}
+                                      checked
+                                    {% endif %}
+                                    data-product-url="{{ value.product_url }}"
+                                    data-option-value-id="{{ value.id }}"
+                                  >
+                                  <label for="{{ input_id }}" class="sv-quantity__card">
+                                    {%- if save_percent > 0 -%}
+                                      <span class="sv-quantity__badge">
+                                        {{- block.settings.save_label | escape }}
+                                        {{ save_percent }}%</span
+                                      >
+                                    {%- endif -%}
+
+                                    <span class="sv-quantity__name">{{ value }}</span>
+
+                                    <span class="sv-quantity__prices">
+                                      {%- if per_pack_compare > 0 -%}
+                                        <s class="sv-quantity__compare">{{ per_pack_compare | money }}</s>
+                                      {%- endif -%}
+                                      <span class="sv-quantity__price">{{ per_pack_price | money }}</span>
+                                    </span>
+
+                                    <span class="visually-hidden label-unavailable">
+                                      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+                                    </span>
+                                  </label>
+                                {%- endfor -%}
+                              </div>
+                            </fieldset>
+                          {%- else -%}
+                            {%- comment -%} Other options (Quantity) stay as normal pills for now {%- endcomment -%}
+                            <fieldset class="js product-form__input product-form__input--pill">
+                              <legend class="form__label">{{ option.name | escape }}</legend>
+                              {% render 'product-variant-options',
+                                option: option,
+                                block: block,
+                                picker_type: 'button'
+                              %}
+                            </fieldset>
+                          {%- endif -%}
+                        {%- endfor -%}
+
+                        <script type="application/json" data-selected-variant>
+                          {{ product.selected_or_first_available_variant | json }}
+                        </script>
+                      </variant-selects>
+                    {%- endunless -%}
+                  {%- when 'sv_subscribe' -%}
+                    {%- assign sv_group = product.selling_plan_groups | first -%}
+                    {%- if sv_group != blank and sv_group.selling_plans.size > 0 -%}
+                      {%- assign default_pos = block.settings.default_plan | at_most: sv_group.selling_plans.size -%}
+
+                      {%- comment -%} Frequency buttons. Label comes from the plan name: "Deliver every 2 weeks, 15% off" gives "Every 2 weeks" {%- endcomment -%}
+                      {%- capture freq_buttons -%}
+                        {%- for plan in sv_group.selling_plans -%}
+                          {%- assign freq_name = plan.name | split: ',' | first | downcase -%}
+                          {%- assign freq_text = freq_name | split: 'every' | last | strip -%}
+                          {%- assign freq_label = 'Every ' | append: freq_text -%}
+                          {%- if forloop.index == default_pos -%}
+                            {%- assign default_plan_id = plan.id -%}
+                            {%- assign default_label = freq_label -%}
+                          {%- endif -%}
+                          <label class="sv-plan__freq">
+                            <input
+                              type="radio"
+                              class="sv-plan__freq-input"
+                              name="sv-frequency-{{ section.id }}"
+                              value="{{ plan.id }}"
+                              data-label="{{ freq_label | escape }}"
+                              {% if forloop.index == default_pos %}
+                                checked
+                              {% endif %}
+                            >
+                            <span class="sv-plan__freq-text">{{ freq_label | escape }}</span>
+                          </label>
+                        {%- endfor -%}
+                      {%- endcapture -%}
+
+                      {%- capture sv_check -%}
+                        <img 
+  src="{{ 'check-white.svg' | asset_url }}" 
+  alt="{{ shop.name }}" 
+  width="24" 
+  height="24" 
+  loading="lazy"
+>
+
+                      {%- endcapture -%}
+
+                      <fieldset
+                        class="sv-plan"
+                        data-sv-plan
+                        data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                        data-locale="{{ request.locale.iso_code }}"
+                        data-currency="{{ cart.currency.iso_code }}"
+                        data-save-label="{{ block.settings.save_label | escape }}"
+                        data-once-text="{{ block.settings.once_value | escape }}"
+                        {{ block.shopify_attributes }}
+                      >
+                        <legend class="sv-plan__heading">
+                          {{ block.settings.frequency_heading | escape }}
+                          <span class="sv-plan__current" data-sv-current>
+                            {%- if block.settings.default_subscribe -%}
+                              {{ default_label | escape }}
+                            {%- else -%}
+                              {{ block.settings.once_value | escape }}
+                            {%- endif -%}
+                          </span>
+                        </legend>
+
+                        <div class="sv-plan__box sv-plan__box--subscribe">
+                          <span class="sv-plan__badge" data-sv-badge hidden></span>
+
+                          <div class="sv-plan__top">
+                            <label class="sv-plan__choice">
+                              <input
+                                type="radio"
+                                class="sv-plan__type"
+                                name="sv-purchase-{{ section.id }}"
+                                value="subscribe"
+                                {% if block.settings.default_subscribe %}
+                                  checked
+                                {% endif %}
+                              >
+                              <span class="sv-plan__radio" aria-hidden="true"></span>
+                              <span class="sv-plan__title">{{ block.settings.subscribe_title | escape }}</span>
+                            </label>
+                            <span class="sv-plan__prices">
+                              <s class="sv-plan__compare" data-sv-compare></s>
+                              <span class="sv-plan__price" data-sv-price></span>
+                            </span>
+                          </div>
+
+                          <div class="sv-plan__more">
+                            <div class="sv-plan__more-inner">
+                              <div class="sv-plan__freqs">{{ freq_buttons }}</div>
+
+                              <ul class="sv-plan__benefits">
+                                {%- for i in (1..3) -%}
+                                  {%- assign benefit_key = 'benefit_' | append: i -%}
+                                  {%- assign benefit_text = block.settings[benefit_key] -%}
+                                  {%- if benefit_text != blank -%}
+                                    <li class="sv-plan__benefit">
+                                      <span class="sv-plan__check">{{ sv_check }}</span>
+                                      <span>{{ benefit_text | escape }}</span>
+                                    </li>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="sv-plan__box sv-plan__box--once">
+                          <label class="sv-plan__choice">
+                            <input
+                              type="radio"
+                              class="sv-plan__type"
+                              name="sv-purchase-{{ section.id }}"
+                              value="once"
+                              {% unless block.settings.default_subscribe %}
+                                checked
+                              {% endunless %}
+                            >
+                            <span class="sv-plan__radio" aria-hidden="true"></span>
+                            <span class="sv-plan__title">{{ block.settings.once_title | escape }}</span>
+                          </label>
+                        </div>
+
+                        {%- comment -%} This input sends the chosen plan to the cart {%- endcomment -%}
+                        <input
+                          type="hidden"
+                          name="selling_plan"
+                          value="{{ default_plan_id }}"
+                          form="{{ product_form_id }}"
+                          data-sv-selling-plan
+                          {% unless block.settings.default_subscribe %}
+                            disabled
+                          {% endunless %}
+                        >
+
+                        {%- comment -%} Price of every variant for every plan, used by the script {%- endcomment -%}
+                        <script type="application/json" data-sv-plan-data>
+                          {
+                            {%- for item in product.variants -%}
+                              {%- assign packs = 1 -%}
+                              {%- for opt_name in product.options -%}
+                                {%- if opt_name == block.settings.quantity_option_name -%}
+                                  {%- assign packs = item.options[forloop.index0] | split: '-' | first | plus: 0 -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                              {%- if packs < 1 -%}
+                                {%- assign packs = 1 -%}
+                              {%- endif -%}
+                              "{{ item.id }}": {
+                                "price": {{ item.price }},
+                                "packs": {{ packs }},
+                                "plans": {
+                                  {%- for alloc in item.selling_plan_allocations -%}
+                                    "{{ alloc.selling_plan.id }}": {{ alloc.price }}{% unless forloop.last %},{% endunless %}
+                                  {%- endfor -%}
+                                }
+                              }{% unless forloop.last %},{% endunless %}
+                            {%- endfor -%}
+                          }
+                        </script>
+                      </fieldset>
+                    {%- endif -%}
+                  {%- when 'sv_accordion' -%}
+                    {%- assign sv_items = product.metafields.custom.accordions.value -%}
+                    {%- if sv_items.size > 0 -%}
+                      <div
+                        class="sv-accordion"
+                        data-sv-accordion
+                        data-single="{{ block.settings.single_open }}"
+                        {{ block.shopify_attributes }}
+                      >
+                        {%- for item in sv_items -%}
+                          {%- capture item_title -%}{{ item.title.value | default: item.title }}{%- endcapture -%}
+                          {%- assign panel_id = 'sv-acc-' | append: section.id | append: '-' | append: forloop.index -%}
+                          {%- assign is_open = false -%}
+                          {%- if block.settings.open_first and forloop.first -%}
+                            {%- assign is_open = true -%}
+                          {%- endif -%}
+
+                          <div class="sv-accordion__item{% if is_open %} is-open{% endif %}">
+                            <button
+                              type="button"
+                              class="sv-accordion__button"
+                              aria-expanded="{{ is_open }}"
+                              aria-controls="{{ panel_id }}"
+                            >
+                              <span class="sv-accordion__title">{{ item_title | strip | escape }}</span>
+                              <span class="sv-accordion__icon" aria-hidden="true">
+                                <svg viewBox="0 0 20 20">
+                                  <path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+
+                            <div class="sv-accordion__panel" id="{{ panel_id }}" role="region">
+                              <div class="sv-accordion__panel-inner">
+                                <div class="sv-accordion__content rte">{{ item.content | metafield_tag }}</div>
+                              </div>
+                            </div>
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
                   {%- when 'text' -%}
                     <p
                       class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
@@ -585,9 +996,7 @@
                       product_form_id: product_form_id
                     %}
                   {%- when 'buy_buttons' -%}
-                    <p class="nw-refill-note">
-                      Blades refill every 6 weeks for £19.99, so your shave stays sharp. Change or cancel anytime.
-                    </p>
+                    {% comment %} <p class="nw-refill-note">{{ 'sections.main-product.blocks.buy_buttons.refill_note' | t }}</p> {% endcomment %}
                     {%- render 'buy-buttons',
                       block: block,
                       product: product,
@@ -794,12 +1203,6 @@
                       assign nw_rating = block.settings.rating
                     -%}
 
-                    {%- capture nw_stars -%}
-                      {%- for i in (1..5) -%}
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                      {%- endfor -%}
-                    {%- endcapture -%}
-
                     <div class="nw-review-header" {{ block.shopify_attributes }}>
                       <div class="nw-review-header__top">
                         <div class="nw-review-header__avatars">
@@ -823,19 +1226,21 @@
                           role="img"
                           aria-label="{{ nw_rating }} out of 5 stars"
                         >
-                          <span class="nw-review-header__stars-row">{{ nw_stars }}</span>
+                          {% render 'star-rating', rating: nw_rating, classes: ' nw-review-header__stars-row' %}
                           <span
                             class="nw-review-header__stars-row nw-review-header__stars-row--filled"
                             style="width: {{ nw_rating | times: 20 }}%"
                           >
-                            {{- nw_stars -}}
+                            {% render 'star-rating', rating: nw_rating, classes: ' nw-review-header__stars-row' %}
                           </span>
                         </span>
 
                         <span class="nw-review-header__divider"></span>
                         <span class="nw-review-header__reviews rte">{{ block.settings.review_text }}</span>
                         <span class="nw-review-header__divider"></span>
-                        <span class="nw-review-header__rated">#1 Rated</span>
+                        <span class="nw-review-header__rated">
+                          {{- 'sections.main-product.blocks.nw_review_header.rated' | t -}}
+                        </span>
                       </div>
 
                       <h1 class="nw-review-header__title rte">{{ nw_heading }}</h1>
@@ -1465,6 +1870,109 @@
         { "type": "text", "id": "feature_text_3", "label": "Text 3", "default": "Made with organic superfoods" },
         { "type": "image_picker", "id": "feature_image_4", "label": "Icon 4 (right bottom)" },
         { "type": "text", "id": "feature_text_4", "label": "Text 4", "default": "No added sugars" }
+      ]
+    },
+    {
+      "type": "sv_variant_picker",
+      "name": "SV Variant Picker",
+      "limit": 1,
+      "settings": [
+        { "type": "header", "content": "Flavour" },
+        {
+          "type": "text",
+          "id": "flavour_option_name",
+          "label": "Option name on the product",
+          "default": "Flavours",
+          "info": "Must be exactly the option name in Shopify admin."
+        },
+        { "type": "text", "id": "flavour_label", "label": "Heading", "default": "Flavour:" },
+        {
+          "type": "richtext",
+          "id": "flavour_text",
+          "label": "Description",
+          "default": "<p><strong>Blueberry Bliss</strong> (like a blueberry pancake), <strong>Chocolate Dream</strong> (fudgy but not too sweet), and <strong>Matcha Magic</strong> (smooth, mellow, and clean).</p>"
+        },
+        { "type": "header", "content": "Wide card" },
+        {
+          "type": "text",
+          "id": "featured_value",
+          "label": "Flavour shown as the wide card",
+          "default": "SuperSampler"
+        },
+        {
+          "type": "text",
+          "id": "featured_text",
+          "label": "Wide card text",
+          "default": "2x Blueberry bliss, 2x Chocolate dream, 2x Matcha magic"
+        },
+        { "type": "text", "id": "featured_badge", "label": "Badge text", "default": "Bestseller!" },
+        { "type": "header", "content": "Quantity" },
+        {
+          "type": "text",
+          "id": "quantity_option_name",
+          "label": "Option name on the product",
+          "default": "Quantity",
+          "info": "Must be exactly the option name in Shopify admin."
+        },
+        { "type": "text", "id": "quantity_label", "label": "Heading", "default": "Quantity:" },
+        {
+          "type": "text",
+          "id": "save_label",
+          "label": "Saving badge text",
+          "default": "Save",
+          "info": "Shows as: Save 10%"
+        }
+      ]
+    },
+    {
+      "type": "sv_subscribe",
+      "name": "SV Subscribe",
+      "limit": 1,
+      "settings": [
+        { "type": "header", "content": "Heading" },
+        { "type": "text", "id": "frequency_heading", "label": "Heading", "default": "Frequency:" },
+        { "type": "text", "id": "once_value", "label": "Heading value for one time purchase", "default": "One time" },
+        { "type": "header", "content": "Subscribe & save" },
+        { "type": "text", "id": "subscribe_title", "label": "Title", "default": "Subscribe & save" },
+        {
+          "type": "text",
+          "id": "save_label",
+          "label": "Saving badge text",
+          "default": "Save",
+          "info": "Shows as: Save 15%"
+        },
+        { "type": "checkbox", "id": "default_subscribe", "label": "Subscribe selected first", "default": true },
+        {
+          "type": "range",
+          "id": "default_plan",
+          "label": "Frequency selected first",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 2,
+          "info": "1 is the first plan in the list. 2 is Every 1 month."
+        },
+        { "type": "text", "id": "benefit_1", "label": "Benefit 1", "default": "Early Access to new products" },
+        { "type": "text", "id": "benefit_2", "label": "Benefit 2", "default": "Pause or Cancel anytime" },
+        { "type": "text", "id": "benefit_3", "label": "Benefit 3", "default": "Free shipping" },
+        {
+          "type": "text",
+          "id": "quantity_option_name",
+          "label": "Quantity option name",
+          "default": "Quantity",
+          "info": "Same name as in SV Variant Picker. Used to show the price of one pack."
+        },
+        { "type": "header", "content": "One time purchase" },
+        { "type": "text", "id": "once_title", "label": "Title", "default": "One time purchase" }
+      ]
+    },
+    {
+      "type": "sv_accordion",
+      "name": "SV Accordion",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "open_first", "label": "Open the first item at start", "default": false },
+        { "type": "checkbox", "id": "single_open", "label": "Keep only one item open", "default": true }
       ]
     },
     {
